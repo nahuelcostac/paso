@@ -115,6 +115,16 @@ describe('simple Excalidraw elements', () => {
       expect(element.width).toBeCloseTo(measureText(String(element.text), 24, 9).width);
     }
   });
+  it('keeps custom line heights when remeasuring text and labels with fallback glyphs', () => {
+    const step = addElements(drawing(), [{ type: 'text', id: 'caption', x: 0, y: 0, text: 'Caption' }]);
+    const caption = step.elements.find((element) => element.id === 'caption')!;
+    const label = step.elements.find((element) => element.containerId === 'left')!;
+    caption.lineHeight = 1.5;
+    label.lineHeight = 2;
+    const changed = updateElements(step, [{ id: 'caption', text: 'ΔW = (α/r)·BA\ns ≈ 0.0157', fontSize: 32 }, { id: 'left', label: 'x² + y²', fontSize: 40 }]);
+    expect(changed.elements.find((element) => element.id === caption.id)).toMatchObject({ lineHeight: 1.5, height: 96 });
+    expect(changed.elements.find((element) => element.id === label.id)).toMatchObject({ lineHeight: 2, height: 80 });
+  });
   it('measures characters from distinct Excalifont subsets and rejects missing characters', () => {
     expect(measureText('Hola Ā Ж α', 24).width).toBeGreaterThan(0);
     expect(measureText('áéíóúüñ ÁÉÍÓÚÜÑ ¿¡ “” –—…• 0123456789 %€+=×', 24).height).toBe(30);

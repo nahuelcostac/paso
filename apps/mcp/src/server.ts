@@ -67,13 +67,13 @@ export function createBoardMcp(config: Configuration) {
   tool('update_elements', `Patch properties by element id. Omitted fields stay unchanged, including unknown Excalidraw data. Use label:null to remove a shape label. Text uses text; shape labels use label. Geometry edits also move bound labels and straight center-bound arrows. Rotated, locked, grouped, framed or complex bound elements must be edited in Paso. ${conventions} ${stale}`, { ...targetShape, revision: revisionSchema, elements: z.array(elementPatch).min(1).max(200) }, false, ({ revision, elements, ...target }) => edit(target, revision, (step) => updateElements(step, elements)));
   tool('delete_elements', `Delete only elements in this step, leaving tombstones. Deleting a shape also deletes its bound labels and connected arrows. Clean reciprocal bindings. Other steps stay unchanged. ${stale}`, { ...targetShape, revision: revisionSchema, ids: z.array(z.string().min(1).max(256)).min(1).max(200) }, false, ({ revision, ids, ...target }) => edit(target, revision, (step) => deleteElements(step, ids)), true);
   server.registerTool('get_step_image', {
-    description: 'Get a PNG of the current step from the real local Excalidraw exporter, at most 2048 pixels on the longest side. No Paso window is needed. Requires the host to configure PASO_MCP_BROWSER_EXECUTABLE with installed Chromium. No browser is downloaded. If unavailable, returns an error plus the read_step layout with positions and potential overlaps. Images and layout refer to the included revision, which may change later.',
-    inputSchema: z.object(targetShape).strict(), annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, _meta,
-  }, async (target) => {
+    description: 'Get a PNG of the current step from the real local Excalidraw exporter, at most 2048 pixels on the longest side. The theme defaults to light. No Paso window is needed. Requires the host to configure PASO_MCP_BROWSER_EXECUTABLE with installed Chromium. No browser is downloaded. If unavailable, returns an error plus the read_step layout with positions and potential overlaps. Images and layout refer to the included revision, which may change later.',
+    inputSchema: z.object({ ...targetShape, theme: z.enum(['light', 'dark']).default('light') }).strict(), annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, _meta,
+  }, async ({ theme, ...target }) => {
     let current: Envelope<Step> | undefined;
     try {
       current = await api.readStep(target);
-      const data = await renderStep(api, target.projectId, current.document);
+      const data = await renderStep(api, target.projectId, current.document, theme);
       return { content: [{ type: 'text', text: JSON.stringify({ revision: current.revision, stepId: current.document.id }) }, { type: 'image', data, mimeType: 'image/png' }] };
     } catch (error) {
       return { isError: true, content: [{ type: 'text', text: JSON.stringify({ error: error instanceof Error ? error.message : 'IMAGE_UNAVAILABLE. Use read_step or open the step in Paso.', ...(current ? { layout: describeStep(current.document, current.revision) } : {}) }) }] };

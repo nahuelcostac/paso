@@ -41,5 +41,7 @@ describe.skipIf(!runnable)('offline desktop fonts', () => {
     }
     expect(result.embedded).toBe(true);
     expect(result.remoteSvg).toBe(false);
+    expect(result.fallbackEmbedded).toBe(true);
+    expect(result.fonts).toEqual([expect.objectContaining({ familyName: 'Liberation Sans', isCustomFont: true, glyphCount: 1 })]);
   }, 180_000);
 });
