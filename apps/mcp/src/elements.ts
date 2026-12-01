@@ -1,11 +1,12 @@
 import { randomInt, randomUUID } from 'node:crypto';
 import { generateKeyBetween } from 'fractional-indexing';
-import type { ExcalidrawElement as Element, Step } from '@paso/shared';
+import { DEFAULT_FORMULA_SIZE, FORMULA_MIME_TYPE, formulaImage, readFormula, type Formula, type ExcalidrawElement as Element, type Step } from '@paso/shared';
 import { lineHeightForFont, measureText } from './font.js';
 import type { ElementInput, ElementPatch } from './input.js';
 
 type Binding = { elementId: string; focus: number; gap: number };
 type Bound = { id: string; type: string; [key: string]: unknown };
+export type FormulaAssets = ReadonlyMap<string, Formula & { fileId: string; created: number }>;
 const shapes = new Set(['rectangle', 'ellipse', 'diamond']);
 const number = (element: Element, key: string) => {
   const value = element[key];
@@ -49,7 +50,7 @@ function remeasure(element: Element, text: string, fontSize: number) {
   Object.assign(element, measured, { fontSize, lineHeight, originalText: measured.text, autoResize: true });
 }
 function editable(element: Element) {
-  if (!shapes.has(element.type) && element.type !== 'text' && element.type !== 'arrow') throw new Error(`UNSUPPORTED_ELEMENT. Edit ${element.type} in the Paso app. Other elements are preserved.`);
+  if (!shapes.has(element.type) && element.type !== 'text' && element.type !== 'arrow' && !readFormula(element)) throw new Error(`UNSUPPORTED_ELEMENT. Edit ${element.type} in the Paso app. Other elements are preserved.`);
   if (element.angle !== 0 || element.frameId || (element.groupIds as unknown[] | undefined)?.length || element.locked) {
     throw new Error(`UNSUPPORTED_ELEMENT. ${element.id} is rotated, grouped, framed or locked. Edit it in the Paso app.`);
   }
@@ -133,7 +134,22 @@ function finalize(before: Step, elements: Element[]) {
   return { ...before, elements };
 }
 
-export function addElements(step: Step, inputs: ElementInput[]): Step {
+function setFormula(element: Element, formula: Formula, widthScale: number, heightScale = widthScale) {
+  const { customData, width, height } = formulaImage(formula, widthScale, heightScale);
+  if (width > 20_000 || height > 20_000) throw new Error('INVALID_SIZE. A formula cannot exceed 20,000 pixels in either dimension.');
+  Object.assign(element, { width, height, customData: { ...element.customData as object, ...customData } });
+}
+
+function withFormulaAssets(step: Step, assets?: FormulaAssets): Step {
+  if (!assets?.size) return step;
+  const files = { ...step.files };
+  for (const { fileId, created } of assets.values()) {
+    files[fileId] = { path: `assets/${fileId}.svg`, mimeType: FORMULA_MIME_TYPE, created };
+  }
+  return { ...step, files };
+}
+
+export function addElements(step: Step, inputs: ElementInput[], assets?: FormulaAssets): Step {
   unique(inputs.map((input) => input.id));
   const elements = structuredClone(step.elements);
   for (const input of inputs) {
@@ -141,16 +157,22 @@ export function addElements(step: Step, inputs: ElementInput[]): Step {
     const { id, type, ...properties } = input;
     if (input.type === 'arrow') elements.push({ ...base(id, type), points: [[0, 0], [0, 0]], lastCommittedPoint: null, startBinding: null, endBinding: null, startArrowhead: null, endArrowhead: 'arrow', elbowed: false });
     else if (input.type === 'text') elements.push({ ...textElement(id, input.text, input.fontSize ?? 24, null), x: input.x, y: input.y });
-    else elements.push({ ...base(id, type), x: input.x, y: input.y, width: input.width ?? 180, height: input.height ?? 90 });
+    else if (input.type === 'formula') {
+      const asset = assets?.get(id);
+      if (!asset) throw new Error('INVALID_LATEX. Could not render the formula.');
+      const element = { ...base(id, 'image'), x: input.x, y: input.y, status: 'saved', fileId: asset.fileId, scale: [1, 1], crop: null };
+      setFormula(element, asset, input.size ?? DEFAULT_FORMULA_SIZE);
+      elements.push(element);
+    } else elements.push({ ...base(id, type), x: input.x, y: input.y, width: input.width ?? 180, height: input.height ?? 90 });
     const element = elements.at(-1)!;
     for (const key of ['strokeColor', 'backgroundColor', 'strokeWidth', 'opacity'] as const) if (key in properties) element[key] = properties[key as keyof typeof properties];
   }
   for (const input of inputs) if (shapes.has(input.type) && 'label' in input && input.label) setLabel(elements, live(elements, input.id), input.label, input.fontSize);
   for (const input of inputs) if (input.type === 'arrow') connect(elements, live(elements, input.id), input.fromId, input.toId);
-  return finalize(step, elements);
+  return withFormulaAssets(finalize(step, elements), assets);
 }
 
-export function updateElements(step: Step, patches: ElementPatch[]): Step {
+export function updateElements(step: Step, patches: ElementPatch[], assets?: FormulaAssets): Step {
   unique(patches.map((patch) => patch.id));
   const elements = structuredClone(step.elements);
   const movedShapes = new Set<string>();
@@ -158,9 +180,11 @@ export function updateElements(step: Step, patches: ElementPatch[]): Step {
     const element = live(elements, patch.id);
     editable(element);
     const isShape = shapes.has(element.type);
+    const formula = readFormula(element);
     for (const key of Object.keys(patch).filter((key) => key !== 'id')) {
-      const allowed = ['strokeColor', 'strokeWidth', 'opacity', ...(element.type === 'arrow' ? ['fromId', 'toId'] : ['x', 'y', 'backgroundColor', 'fontSize', ...(isShape ? ['width', 'height', 'label'] : ['text'])])];
-      if (!allowed.includes(key)) throw new Error(`INVALID_PROPERTY. ${key} cannot be changed on ${element.type}.`);
+      const allowed = formula ? ['x', 'y', 'latex', 'size', 'opacity'] :
+        ['strokeColor', 'strokeWidth', 'opacity', ...(element.type === 'arrow' ? ['fromId', 'toId'] : ['x', 'y', 'backgroundColor', 'fontSize', ...(isShape ? ['width', 'height', 'label'] : ['text'])])];
+      if (!allowed.includes(key)) throw new Error(`INVALID_PROPERTY. ${key} cannot be changed on ${formula ? 'formula' : element.type}.`);
     }
     if (element.type === 'text' && element.containerId) throw new Error('BOUND_LABEL. Update the parent shape using label and fontSize, not its bound text ID.');
     for (const key of ['x', 'y', 'width', 'height', 'strokeColor', 'backgroundColor', 'strokeWidth', 'opacity'] as const) if (patch[key] !== undefined) element[key] = patch[key];
@@ -175,6 +199,11 @@ export function updateElements(step: Step, patches: ElementPatch[]): Step {
       if (['x', 'y', 'width', 'height', 'label', 'fontSize'].some((key) => Object.hasOwn(patch, key))) movedShapes.add(element.id);
     } else if (element.type === 'text' && (patch.text !== undefined || patch.fontSize !== undefined)) {
       remeasure(element, patch.text ?? String(element.originalText ?? element.text), patch.fontSize ?? number(element, 'fontSize'));
+    } else if (formula && (patch.latex !== undefined || patch.size !== undefined)) {
+      const asset = assets?.get(element.id);
+      if (patch.latex !== undefined && !asset) throw new Error('INVALID_LATEX. Could not render the formula.');
+      setFormula(element, asset ?? formula, patch.size ?? number(element, 'width') / formula.width, patch.size ?? number(element, 'height') / formula.height);
+      if (asset) Object.assign(element, { fileId: asset.fileId, crop: null });
     }
   }
   for (const arrow of elements.filter((element) => element.type === 'arrow' && !element.isDeleted)) {
@@ -186,7 +215,7 @@ export function updateElements(step: Step, patches: ElementPatch[]): Step {
       connect(elements, arrow, fromId, toId);
     }
   }
-  return finalize(step, elements);
+  return withFormulaAssets(finalize(step, elements), assets);
 }
 
 export function deleteElements(step: Step, ids: string[]): Step {
@@ -205,14 +234,18 @@ export function deleteElements(step: Step, ids: string[]): Step {
 
 export function describeStep(step: Step, revision: string) {
   const elements = step.elements.filter((element) => !element.isDeleted);
-  const boxes = elements.filter((element) => !element.containerId).map((element) => ({
-    id: element.id, type: element.type, x: element.x, y: element.y, width: element.width, height: element.height,
-    angle: element.angle, text: element.text, fontSize: element.fontSize,
-    strokeColor: element.strokeColor, backgroundColor: element.backgroundColor, opacity: element.opacity,
-    label: elements.find((candidate) => candidate.type === 'text' && candidate.containerId === element.id)?.text,
-    fromId: binding(element, 'startBinding')?.elementId, toId: binding(element, 'endBinding')?.elementId,
-    editable: (shapes.has(element.type) || element.type === 'text' || element.type === 'arrow') && element.angle === 0 && !element.frameId && !(element.groupIds as unknown[] | undefined)?.length && !element.locked,
-  }));
+  const boxes = elements.filter((element) => !element.containerId).map((element) => {
+    const formula = readFormula(element);
+    return {
+      id: element.id, type: formula ? 'formula' : element.type, x: element.x, y: element.y, width: element.width, height: element.height,
+      angle: element.angle, text: element.text, fontSize: element.fontSize,
+      ...(formula ? { latex: formula.latex, size: Number(element.height) / formula.height } : {}),
+      strokeColor: element.strokeColor, backgroundColor: element.backgroundColor, opacity: element.opacity,
+      label: elements.find((candidate) => candidate.type === 'text' && candidate.containerId === element.id)?.text,
+      fromId: binding(element, 'startBinding')?.elementId, toId: binding(element, 'endBinding')?.elementId,
+      editable: (formula !== undefined || shapes.has(element.type) || element.type === 'text' || element.type === 'arrow') && element.angle === 0 && !element.frameId && !(element.groupIds as unknown[] | undefined)?.length && !element.locked,
+    };
+  });
   const overlaps: string[][] = [];
   const containers = elements.filter((element) => shapes.has(element.type));
   for (let first = 0; first < containers.length; first++) for (let second = first + 1; second < containers.length; second++) {

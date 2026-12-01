@@ -650,7 +650,7 @@ describe('the gear in the activity bar', () => {
     await user.click(settings);
     let menu = await screen.findByRole('menu', { name: 'Settings' });
     expect([...menu.querySelectorAll('[role^="menuitem"]')].map((item) => item.getAttribute('aria-label'))).toEqual([
-      'Export image…', 'Show grid', 'Zen mode', 'View mode', 'Light theme', 'Dark theme', 'System theme',
+      'Export image…', 'Insert formula…', 'Show grid', 'Zen mode', 'View mode', 'Light theme', 'Dark theme', 'System theme',
       'Library', 'White', 'Light grey', 'Light blue', 'Light yellow', 'Light rose', 'Other colour…',
     ]);
     expect(menu.querySelector('[aria-disabled="true"]')).toBeNull();
@@ -662,8 +662,17 @@ describe('the gear in the activity bar', () => {
     await user.click(within(menu).getByRole('menuitem', { name: 'Export image…' }));
     expect(screen.queryByRole('menu', { name: 'Settings' })).not.toBeInTheDocument();
     await user.click(settings);
+    menu = await screen.findByRole('menu', { name: 'Settings' });
+    const viewMode = within(menu).getByRole('menuitemcheckbox', { name: 'View mode' });
+    const insert = within(menu).getByRole('menuitem', { name: 'Insert formula…' });
+    await user.click(viewMode);
+    expect(insert).toHaveAttribute('aria-disabled', 'true');
+    await user.click(viewMode);
+    await user.click(insert);
+    expect(screen.getByTestId('canvas-asked')).toHaveTextContent('export,formula');
+    await user.click(settings);
     await user.click(within(await screen.findByRole('menu', { name: 'Settings' })).getByRole('menuitem', { name: 'Library' }));
-    expect(screen.getByTestId('canvas-asked')).toHaveTextContent('export,library');
+    expect(screen.getByTestId('canvas-asked')).toHaveTextContent('export,formula,library');
     await user.click(settings);
     menu = await screen.findByRole('menu', { name: 'Settings' });
     await user.click(within(menu).getByRole('menuitemradio', { name: 'Dark theme' }));
@@ -677,7 +686,7 @@ describe('the gear in the activity bar', () => {
     await user.click(settings);
     menu = await screen.findByRole('menu', { name: 'Settings' });
     const note = within(menu).getByText('Open a step on the Canvas to use the drawing options.');
-    for (const name of ['Export image…', 'Library']) expect(within(menu).getByRole('menuitem', { name })).toHaveAttribute('aria-disabled', 'true');
+    for (const name of ['Export image…', 'Insert formula…', 'Library']) expect(within(menu).getByRole('menuitem', { name })).toHaveAttribute('aria-disabled', 'true');
     expect(within(menu).getByRole('menuitemcheckbox', { name: 'Show grid' })).toHaveAttribute('aria-disabled', 'true');
     expect(within(menu).getByRole('menuitemradio', { name: 'White' })).toHaveAccessibleDescription(note.textContent!);
     expect(within(menu).getByRole('menuitemradio', { name: 'Light theme' })).not.toHaveAttribute('aria-disabled');

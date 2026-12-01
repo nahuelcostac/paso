@@ -111,6 +111,7 @@ Document bodies never contain revision fields.
 | Method | Route | Input or result |
 | --- | --- | --- |
 | GET | `/health` | `{ status: "ok" }` |
+| POST | `/formulas/render` | `{ latex }` returns `{ latex, width, height, svgBase64 }` with intrinsic dimensions in ems |
 | GET | `/projects` | `{ projects: [{ id, document, revision } or { id, error }] }` |
 | POST | `/projects` | `{ name, id?, icon? }`, returns 201 |
 | GET, PATCH, DELETE | `/projects/:p` | Read, change with `{ name?, icon? }`, or delete recursively |
@@ -118,6 +119,7 @@ Document bodies never contain revision fields.
 | GET, PATCH, DELETE | `/projects/:p/scenes/:s` | Read, rename with `{ name }`, or delete recursively |
 | GET, POST, PUT | `/projects/:p/scenes/:s/steps` | List `{ steps: [...] }`, create a snapshot, or reorder `{ ids }` |
 | GET, PUT, DELETE | `/projects/:p/scenes/:s/steps/:t` | Read, replace a complete versioned step, or delete |
+| PUT | `/projects/:p/scenes/:s/steps/:t/formulas` | `{ document, formulaFileIds }` and the step's `If-Match` replace the step and generate its listed formula assets |
 | POST | `/projects/:p/scenes/:s/steps/:t/duplicate` | `{ id? }`, returns 201 with the copy appended |
 | POST | `/projects/:p/scenes/:s/move` | `{ projectId, index? }` and the scene's `If-Match`: moves the scene into another project, or `_loose`, last or at `index`; returns `{ projectId, document, revision }` |
 | GET, PUT, DELETE | `/projects/:p/assets/:fileId.:ext` | Read binary bytes, upload immutable bytes, or delete an unused asset |

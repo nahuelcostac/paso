@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { idSchema, isLooseProject } from '@paso/shared';
 import { WebSocketServer, WebSocket } from 'ws';
+import { z } from 'zod';
 import { assetName } from './disk.js';
 import { ApiError, errorResponse } from './errors.js';
 import { authorize } from './security.js';
@@ -200,6 +201,11 @@ export async function startServer(options: StartServerOptions) {
         return JSON.parse(raw.toString('utf8')) as unknown;
       };
       if (rawPath === '/api/health' && method === 'GET') { send(response, 200, { status: 'ok' }); return; }
+      if (rawPath === '/api/formulas/render' && method === 'POST') {
+        const input = await json(false, Math.min(options.maxJsonBytes ?? 32_000, 32_000)) as { latex?: unknown } | null;
+        const { renderFormula } = await import('./formula.js');
+        send(response, 200, renderFormula(input?.latex)); return;
+      }
       if (parts[0] === 'api' && parts[1] === 'harnesses') {
         if (parts.length === 3 && parts[2] === 'codex-models' && method === 'GET') { send(response, 200, { models: await harnesses.codexModels(new URL(request.url ?? '/', 'http://127.0.0.1').searchParams.get('refresh') === '1') }); return; }
         if (parts.length === 3 && parts[2] === 'detect' && method === 'GET') { send(response, 200, await harnesses.detect()); return; }
@@ -345,6 +351,11 @@ export async function startServer(options: StartServerOptions) {
               const stepId = idSchema.parse(parts[6]);
               if (parts.length === 8 && parts[7] === 'duplicate' && method === 'POST') {
                 result = await store.mutate(projectId, 'duplicate', await json(), revision, sceneId, stepId, actor); status = 201;
+              } else if (parts.length === 8 && parts[7] === 'formulas' && method === 'PUT') {
+                const { document, formulaFileIds } = z.strictObject({
+                  document: z.unknown(), formulaFileIds: z.array(idSchema).min(1).max(200),
+                }).parse(await json());
+                result = await store.mutate(projectId, 'updateStep', document, revision, sceneId, stepId, actor, formulaFileIds);
               } else if (parts.length === 7) {
                 if (method === 'GET') result = await store.read(projectId, sceneId, stepId);
                 else if (method === 'PUT') result = await store.mutate(projectId, 'updateStep', await json(), revision, sceneId, stepId, actor);

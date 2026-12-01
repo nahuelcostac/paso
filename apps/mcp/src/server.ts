@@ -1,8 +1,9 @@
+import { randomUUID } from 'node:crypto';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { idSchema, PREVIOUS_CAMERA, resolveStepCamera, type Scene, type Project, type Step } from '@paso/shared';
+import { idSchema, PREVIOUS_CAMERA, resolveStepCamera, type Formula, type Scene, type Project, type Step } from '@paso/shared';
 import { BoardApi, scenePath, stepPath, type Configuration, type Envelope } from './api.js';
-import { addElements, updateElements, deleteElements, describeStep } from './elements.js';
+import { addElements, updateElements, deleteElements, describeStep, type FormulaAssets } from './elements.js';
 import { elementInput, elementPatch, revisionSchema, targetShape, type Target } from './input.js';
 import { renderStep } from './image.js';
 
@@ -57,14 +58,25 @@ export function createBoardMcp(config: Configuration) {
     return api.request(stepPath(target), 'PUT', next, revision);
   });
   tool('delete_step', `Delete a step and its snapshot. ${stale}`, { ...targetShape, revision: revisionSchema }, false, ({ revision, ...target }) => api.request(stepPath(target), 'DELETE', undefined, revision), true);
-  async function edit(target: Target, revision: string, change: (step: Step) => Step) {
+  async function edit(target: Target, revision: string, change: (step: Step, assets: FormulaAssets) => Step, inputs: { id: string; latex?: string }[] = []) {
     const current = await api.readStep(target);
     if (current.revision !== revision) throw new Error('REVISION_CONFLICT. The step changed. Call read_step again and reconsider your edits. No change was written.');
-    const saved = await api.request<Envelope<Step>>(stepPath(target), 'PUT', change(current.document), revision);
+    const assets = new Map<string, Formula & { fileId: string; created: number }>();
+    for (const { id, latex } of inputs) {
+      if (latex === undefined || assets.has(id)) continue;
+      const { width, height } = await api.request<Formula>('/api/formulas/render', 'POST', { latex });
+      assets.set(id, { latex, width, height, fileId: randomUUID(), created: Date.now() });
+    }
+    const document = change(current.document, assets);
+    const formulaFileIds = [...assets.values()].map(({ fileId }) => fileId);
+    const path = stepPath(target);
+    const saved = await (formulaFileIds.length
+      ? api.request<Envelope<Step>>(`${path}/formulas`, 'PUT', { document, formulaFileIds }, revision)
+      : api.request<Envelope<Step>>(path, 'PUT', document, revision));
     return describeStep(saved.document, saved.revision);
   }
-  tool('add_elements', `Add up to 200 shapes, labels, text and straight arrows in one step write. Supply each new element’s id. Arrows use fromId and toId, which may refer to shapes added in the same batch, in any order. Shape defaults are 180×90 and fontSize 24. ${conventions} ${stale}`, { ...targetShape, revision: revisionSchema, elements: z.array(elementInput).min(1).max(200) }, false, ({ revision, elements, ...target }) => edit(target, revision, (step) => addElements(step, elements)));
-  tool('update_elements', `Patch properties by element id. Omitted fields stay unchanged, including unknown Excalidraw data. Use label:null to remove a shape label. Text uses text; shape labels use label. Geometry edits also move bound labels and straight center-bound arrows. Rotated, locked, grouped, framed or complex bound elements must be edited in Paso. ${conventions} ${stale}`, { ...targetShape, revision: revisionSchema, elements: z.array(elementPatch).min(1).max(200) }, false, ({ revision, elements, ...target }) => edit(target, revision, (step) => updateElements(step, elements)));
+  tool('add_elements', `Add up to 200 shapes, labels, text, formulas and straight arrows in one step write. Supply each new element’s id. A formula uses type formula, latex without math delimiters, x and y, and optional size (pixels per em, 12 to 96, default 36). Arrows use fromId and toId, which may refer to shapes added in the same batch, in any order. Shape defaults are 180×90 and fontSize 24. ${conventions} ${stale}`, { ...targetShape, revision: revisionSchema, elements: z.array(elementInput).min(1).max(200) }, false, ({ revision, elements, ...target }) => edit(target, revision, (step, assets) => addElements(step, elements, assets), elements.filter((element) => element.type === 'formula')));
+  tool('update_elements', `Patch properties by element id. Omitted fields stay unchanged, including unknown Excalidraw data. Use label:null to remove a shape label. Text uses text; shape labels use label. Formulas use latex and size, plus x, y and opacity. Geometry edits also move bound labels and straight center-bound arrows. Rotated, locked, grouped, framed or complex bound elements must be edited in Paso. ${conventions} ${stale}`, { ...targetShape, revision: revisionSchema, elements: z.array(elementPatch).min(1).max(200) }, false, ({ revision, elements, ...target }) => edit(target, revision, (step, assets) => updateElements(step, elements, assets), elements));
   tool('delete_elements', `Delete only elements in this step, leaving tombstones. Deleting a shape also deletes its bound labels and connected arrows. Clean reciprocal bindings. Other steps stay unchanged. ${stale}`, { ...targetShape, revision: revisionSchema, ids: z.array(z.string().min(1).max(256)).min(1).max(200) }, false, ({ revision, ids, ...target }) => edit(target, revision, (step) => deleteElements(step, ids)), true);
   server.registerTool('get_step_image', {
     description: 'Get a PNG of the current step from the real local Excalidraw exporter, at most 2048 pixels on the longest side. The theme defaults to light. No Paso window is needed. Requires the host to configure PASO_MCP_BROWSER_EXECUTABLE with installed Chromium. No browser is downloaded. If unavailable, returns an error plus the read_step layout with positions and potential overlaps. Images and layout refer to the included revision, which may change later.',

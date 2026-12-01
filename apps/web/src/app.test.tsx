@@ -773,6 +773,8 @@ describe('the board and its overview', () => {
     expect(settings).toHaveAttribute('aria-expanded', 'true');
     expect(within(menu).getByRole('menuitem', { name: 'Export image…' })).toHaveFocus();
     await user.keyboard('{ArrowDown}');
+    expect(within(menu).getByRole('menuitem', { name: 'Insert formula…' })).toHaveFocus();
+    await user.keyboard('{ArrowDown}');
     expect(within(menu).getByRole('menuitemcheckbox', { name: 'Show grid' })).toHaveFocus();
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('menu', { name: 'Settings' })).not.toBeInTheDocument();

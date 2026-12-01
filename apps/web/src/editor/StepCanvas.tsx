@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { CaptureUpdateAction, Excalidraw, MainMenu, restore } from '@excalidraw/excalidraw';
+import { CaptureUpdateAction, convertToExcalidrawElements, Excalidraw, MainMenu, newElementWith, restore } from '@excalidraw/excalidraw';
 import '@excalidraw/excalidraw/index.css';
 import type { AppState, ExcalidrawImperativeAPI, ExcalidrawInitialDataState } from '@excalidraw/excalidraw/types';
-import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
+import type { ExcalidrawElement, FileId } from '@excalidraw/excalidraw/element/types';
+import { DEFAULT_FORMULA_SIZE, FORMULA_MIME_TYPE, formulaImage, readFormula, type RenderedFormula } from '@paso/shared';
 import { chooseTheme } from '../lib/theme';
 import { canvasElements, canvasFiles, loadDrawingFonts } from './excalidraw-runtime';
 import { loadFiles } from './assets';
@@ -15,6 +16,7 @@ import { clearHistory, finishTyping, swapStep } from './step-swap';
 import { Loading } from './Loading';
 import { canvasStepKey } from './step-keys';
 import type { CanvasMenu, CanvasModes } from './canvas-menu';
+import { FormulaDialog, formulaDataURL } from './FormulaDialog';
 import '../styles/editor.css';
 
 /** Zen and view mode are how the person is looking, not part of a step: they carry over from one step to the next.
@@ -56,6 +58,8 @@ export default function StepCanvas({ api, store, session, theme, keepFocus, came
   /** The step on screen, which the canvas's changes belong to. It changes in the same moment as the drawing. */
   const shownRef = useRef<Session>(undefined);
   const [shown, setShown] = useState<Session>();
+  const [formulaEditor, setFormulaEditor] = useState<{ owner: Session; element?: ExcalidrawElement; latex?: string }>();
+  const pointerHit = useRef<string>(undefined);
   /** Excalidraw has finished starting. Before then a swap would be overwritten by its own initial scene. */
   const ready = useRef(false);
   const mounts = useRef(0);
@@ -78,13 +82,59 @@ export default function StepCanvas({ api, store, session, theme, keepFocus, came
         excalidraw.updateScene({ appState: { gridModeEnabled: next.grid, zenModeEnabled: next.zen, viewModeEnabled: next.view } });
       },
       exportImage: () => excalidraw.updateScene({ appState: { openDialog: { name: 'imageExport' } } }),
+      insertFormula: () => {
+        const owner = shownRef.current;
+        if (owner && ready.current && !excalidraw.getAppState().viewModeEnabled) {
+          finishTyping(wrapper.current);
+          setFormulaEditor({ owner });
+        }
+      },
       toggleLibrary: () => excalidraw.toggleSidebar({ name: 'default', tab: 'library' }),
       // As Excalidraw's own picker does: one step back with undo, saved with the step.
       setBackground: (color) => excalidraw.updateScene({ appState: { viewBackgroundColor: color }, captureUpdate: CaptureUpdateAction.IMMEDIATELY }),
     });
   }, [menu, excalidraw, modes, background]);
   useEffect(() => () => menu?.set(undefined), [menu, excalidraw]);
-  const show = (next: Session | undefined) => { shownRef.current = next; setShown(next); onShowRef.current?.(next); };
+  const show = (next: Session | undefined) => {
+    shownRef.current = next; setShown(next); onShowRef.current?.(next);
+    setFormulaEditor((editor) => editor?.owner === next ? editor : undefined);
+  };
+  const saveFormula = (rendered: RenderedFormula) => {
+    const app = excalidrawRef.current;
+    if (!app || !formulaEditor || shownRef.current !== formulaEditor.owner || session !== formulaEditor.owner || app.getAppState().viewModeEnabled) {
+      throw new Error('The step changed. Close the editor and try again.');
+    }
+    const state = app.getAppState();
+    const elements = app.getSceneElementsIncludingDeleted();
+    const original = formulaEditor.element;
+    const current = original && elements.find((element) => element.id === original.id && !element.isDeleted);
+    const previous = current && readFormula(current);
+    if (original && (!current || !previous || current.type !== 'image' || current.locked || current.version !== original.version || current.versionNonce !== original.versionNonce)) {
+      throw new Error('The formula changed. Reopen it to edit the latest version.');
+    }
+    if (previous?.latex === rendered.latex) { setFormulaEditor(undefined); return; }
+    const fileId = crypto.randomUUID() as FileId;
+    const widthScale = current && previous ? current.width / previous.width : DEFAULT_FORMULA_SIZE;
+    const heightScale = current && previous ? current.height / previous.height : DEFAULT_FORMULA_SIZE;
+    const image = formulaImage(rendered, widthScale, heightScale);
+    if (image.width > 20_000 || image.height > 20_000) throw new Error('This formula is too large for the canvas.');
+    const updated = current?.type === 'image' ? newElementWith(current, {
+      ...image, customData: { ...current.customData, ...image.customData }, fileId, crop: null, status: 'saved',
+    }) : convertToExcalidrawElements([{
+      type: 'image', fileId, status: 'saved', ...image,
+      x: state.width / (2 * state.zoom.value) - state.scrollX - image.width / 2,
+      y: state.height / (2 * state.zoom.value) - state.scrollY - image.height / 2,
+    }])[0];
+    app.addFiles(Object.values(canvasFiles({
+      [fileId]: { id: fileId, dataURL: formulaDataURL(rendered), mimeType: FORMULA_MIME_TYPE, created: Date.now() },
+    })));
+    app.updateScene({
+      elements: current ? elements.map((element) => element.id === current.id ? updated : element) : [...elements, updated],
+      appState: { selectedElementIds: { [updated.id]: true } },
+      captureUpdate: CaptureUpdateAction.IMMEDIATELY,
+    });
+    setFormulaEditor(undefined);
+  };
   /** Hands the store what the canvas holds now, so the step being left keeps its last edit even if Excalidraw has not reported it yet. */
   const capture = (app: ExcalidrawImperativeAPI, owner: Session) => {
     try { store.change(owner, app.getSceneElementsIncludingDeleted(), app.getAppState(), app.getFiles()); }
@@ -169,10 +219,23 @@ export default function StepCanvas({ api, store, session, theme, keepFocus, came
   }, [onStepKey]);
   if (error) return <div className="editor-message" role="alert">{error}<button className="btn" onClick={() => { setError(undefined); setRetry((value) => value + 1); }}>Retry</button></div>;
   if (!data) return <Loading>Loading drawing…</Loading>;
-  return <div className="step-canvas" ref={wrapper} data-step-id={shown?.target.stepId}>
+  return <div className="step-canvas" ref={wrapper} data-step-id={shown?.target.stepId}
+    onDoubleClickCapture={(event) => {
+      if (!(event.target instanceof HTMLCanvasElement) || !event.target.matches('.interactive')) return;
+      const app = excalidrawRef.current;
+      const owner = shownRef.current;
+      if (!app || !owner || owner !== session || app.getAppState().viewModeEnabled) return;
+      const element = app.getSceneElements().find((element) => element.id === pointerHit.current);
+      const formula = element && readFormula(element);
+      if (!formula || element?.locked) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setFormulaEditor({ owner, element, latex: formula.latex });
+    }}>
     <Excalidraw key={data.key} initialData={data.initial} theme={theme} langCode="en" autoFocus={focusCanvas.current} handleKeyboardGlobally={false}
       validateEmbeddable={false} UIOptions={{ canvasActions: { loadScene: false, saveToActiveFile: false, toggleTheme: true, export: false } }} /* toggleTheme: Alt+Shift+D */
       excalidrawAPI={(instance) => { excalidrawRef.current = instance; setExcalidraw(instance); }}
+      onPointerDown={(tool, pointer) => { pointerHit.current = tool.type === 'selection' ? pointer.hit.element?.id : undefined; }}
       onChange={(elements, appState, files) => {
         const owner = shownRef.current;
         if (!mounted.current || !owner) return;
@@ -204,5 +267,6 @@ export default function StepCanvas({ api, store, session, theme, keepFocus, came
           links) out, and its button is hidden (app.css). */}
       <MainMenu />
     </Excalidraw>
+    {formulaEditor && <FormulaDialog api={api} initial={formulaEditor.latex} onSave={saveFormula} onClose={() => setFormulaEditor(undefined)} />}
   </div>;
 }
