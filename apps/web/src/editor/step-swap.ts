@@ -6,12 +6,14 @@ import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
  * Moving to another step keeps the one Excalidraw on screen and hands it the next step's drawing, so nothing is
  * mounted again and nothing flickers. What a new canvas would start with comes from the step: its drawing, its grid
  * and background, and an empty selection, menus and edits. What belongs to the window or to the person carries over:
- * the size, the theme, the camera, the open sidebar, the tool and its styles. Excalidraw would reset those last ones
+ * the size, the theme, the camera, the open sidebar, the tool and its styles, and whether an exported image has the
+ * canvas background (which restore() would turn back on). Excalidraw would reset those last ones
  * on a new mount; keeping them is what moving from one page of a drawing to the next feels like.
  */
 const CARRIED: ReadonlyArray<keyof AppState> = [
   'width', 'height', 'offsetLeft', 'offsetTop', 'theme', 'isLoading', 'scrollX', 'scrollY', 'zoom',
   'openSidebar', 'defaultSidebarDockedPreference', 'penMode', 'penDetected', 'objectsSnapModeEnabled', 'showWelcomeScreen', 'name',
+  'exportBackground',
 ];
 
 /** The next step's app state: `restored` is what Excalidraw's restore() made of the step, `current` what is on screen. */

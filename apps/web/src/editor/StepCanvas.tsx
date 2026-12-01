@@ -186,7 +186,8 @@ export default function StepCanvas({ api, store, session, theme, keepFocus, came
       session.baseline = undefined;
       setModes({ grid: Boolean(restored.appState.gridModeEnabled), ...looking });
       setBackground(restored.appState.viewBackgroundColor);
-      setData({ key: ++mounts.current, initial: { ...restored, appState: { ...restored.appState, ...opening, zenModeEnabled: looking.zen, viewModeEnabled: looking.view }, scrollToContent: !opening } });
+      // The export dialog starts without the canvas background, so an exported image is transparent unless asked.
+      setData({ key: ++mounts.current, initial: { ...restored, appState: { ...restored.appState, ...opening, zenModeEnabled: looking.zen, viewModeEnabled: looking.view, exportBackground: false }, scrollToContent: !opening } });
       show(session);
     })().catch(() => {
       if (cancelled) return;
