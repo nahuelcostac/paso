@@ -5,3 +5,4 @@ export * from './camera.js';
 export * from './domain.js';
 export * from './loose.js';
 export * from './brand.js';
+export * from './excalifont-fallback.js';

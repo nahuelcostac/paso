@@ -112,7 +112,7 @@ IDs for projects, scenes and steps are service IDs, not names or paths.
 | `add_elements` | Step target, `revision`, `elements`. Adds one batch and returns the saved revision and layout. |
 | `update_elements` | Step target, `revision`, `elements` containing patches by `id`. Returns the saved revision and layout. |
 | `delete_elements` | Step target, `revision`, `ids`. Tombstones elements in this step. Deleting a shape also deletes bound labels and connected arrows. Cleans reciprocal bindings. |
-| `get_step_image` | Step target. Returns an MCP `image/png` content block and its source revision, or `isError` with a useful layout fallback. |
+| `get_step_image` | Step target with optional `theme` (`light` by default or `dark`). Returns an MCP `image/png` content block and its source revision, or `isError` with a useful layout fallback. |
 
 There are deliberately no tools to create or delete a project, delete a scene,
 access harness credentials, or read or write arbitrary files. Project
@@ -142,8 +142,11 @@ Font size is 12 to 96. A batch contains at most 200 elements or patches.
   is an integer from 0 to 100. New elements use solid fills and roughness 1. Text and labels use Excalifont.
 - Text has a 4,000-character limit. Use explicit `\n` line breaks. There is no
   automatic wrapping. Text is normalized to NFC, LF line endings and eight
-  spaces per tab. The four arrows `→ ← ↑ ↓` use bundled Liberation Sans glyphs. Unsupported glyphs and control characters are rejected,
-  rather than measured with an unknown fallback font.
+  spaces per tab. Excalifont supplies characters it covers, such as `α τ Σ · ± ×`.
+  Bundled Liberation Sans supplies `Δ Ω ¹ ² ³ ⁿ ′ ″ √ ∞ ∫ ≈ ≠ ≤ ≥ ← ↑ → ↓`
+  and other characters in Paso's [fallback ranges](../packages/shared/src/excalifont-fallback.ts).
+  Unsupported characters such as `∈ ℝ ∥ ₀ ᵢ` and control characters return
+  `UNSUPPORTED_TEXT`.
 
 For example, pass this array to `add_elements` with the step target and its
 current revision.
@@ -198,15 +201,19 @@ real font metrics or a reliable exporter.
 
 The MCP adapter therefore constructs the supported full elements in Node.
 `fontkit` reads the **bundled Excalifont WOFF2 subsets** that Excalidraw uses
-for font family 5. Unicode ranges select the same subset as the browser.
-The four arrow glyphs use the bundled Liberation Sans font in the canvas and exports. Existing Liberation Sans text keeps its font when edited. It measures glyph advance widths, not character counts.
+for font family 5. The browser and MCP share the fallback ranges. These ranges
+contain selected glyphs in the Liberation Sans character map that are absent
+from every Excalifont subset. Excalidraw registers them under Excalifont for
+the editor, thumbnails, Present, exports and step images. SVGs embed the fonts
+with their ranges. MCP selects a font for each character and measures the
+advance of each run in that font. Edits preserve the element's line height
+and font family.
 Shapes receive extra label padding, with the ellipse and diamond inner-area
 rules accounted for. Bindings are reciprocal. Fractional drawing indexes,
 seeds and metadata are internal to the adapter.
 
 This lets creation and editing work offline with no app window or browser.
-It uses one predictable font instead of depending on OS fonts. The tradeoff is
-an explicit glyph set and a limited editing subset. Changes to Excalidraw or
+Measurement uses bundled fonts and an explicit glyph set. Changes to Excalidraw or
 its bundled font require rerunning real-browser checks, not just unit tests.
 
 ### Images without an app window

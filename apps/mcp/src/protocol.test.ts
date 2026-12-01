@@ -328,19 +328,28 @@ describe('compiled stdio MCP with a compiled local service', () => {
       expect(JSON.stringify(result)).toContain('read_step');
     } finally { await other.client.close(); await other.transport.close(); }
   });
-  it.runIf(Boolean(process.env.PASO_MCP_TEST_BROWSER))('returns a PNG through the real protocol with no app window', async () => {
+  it.runIf(Boolean(process.env.PASO_MCP_TEST_BROWSER))('renders mixed math text in both themes with no app window', async () => {
     const other = connection(url, token, process.env.PASO_MCP_TEST_BROWSER);
     try {
       await other.client.connect(other.transport);
-      const result = await call('get_step_image', target(), other.client);
-      expect(result.isError, JSON.stringify(result)).not.toBe(true);
-      const image = result.content.find((item) => item.type === 'image');
-      expect(image?.type).toBe('image');
-      if (image?.type !== 'image') throw new Error('Image missing.');
-      const bytes = Buffer.from(image.data, 'base64');
-      expect(bytes.subarray(1, 4).toString()).toBe('PNG');
-      expect(bytes.readUInt32BE(16)).toBeLessThanOrEqual(2048);
-      expect(bytes.readUInt32BE(20)).toBeLessThanOrEqual(2048);
+      const current = await api<Envelope<Step>>(path());
+      const added = await call('add_elements', { ...target(), revision: current.revision, elements: [
+        { type: 'text', id: 'math-light-dark', x: 0, y: -160, text: 'ΔW = (α/r)·BA\ns ≈ 0.0157\nx² + y²', fontSize: 32 },
+      ] }, other.client);
+      expect(added.isError, JSON.stringify(added)).not.toBe(true);
+      const images = [];
+      for (const theme of ['light', 'dark']) {
+        const result = await call('get_step_image', { ...target(), theme }, other.client);
+        expect(result.isError, JSON.stringify(result)).not.toBe(true);
+        const image = result.content.find((item) => item.type === 'image');
+        if (image?.type !== 'image') throw new Error('Image missing.');
+        const bytes = Buffer.from(image.data, 'base64');
+        expect(bytes.subarray(1, 4).toString()).toBe('PNG');
+        expect(bytes.readUInt32BE(16)).toBeLessThanOrEqual(2048);
+        expect(bytes.readUInt32BE(20)).toBeLessThanOrEqual(2048);
+        images.push(image.data);
+      }
+      expect(images[0]).not.toBe(images[1]);
     } finally { await other.client.close(); await other.transport.close(); }
   }, 45_000);
   it('rejects wrong tokens and never logs the session token', async () => {

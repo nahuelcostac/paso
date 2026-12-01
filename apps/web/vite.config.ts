@@ -4,6 +4,7 @@ import { cp, readFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { brandFaviconHref } from '@paso/shared';
+import { excalifontFallback } from '../../scripts/excalifont-fallback';
 
 const require = createRequire(import.meta.url);
 const webPort = Number(process.env.PASO_WEB_PORT ?? 5173);
@@ -25,7 +26,7 @@ export default defineConfig(({ command }) => ({
       },
     },
   },
-  plugins: [react(), {
+  plugins: [react(), excalifontFallback(), {
     name: 'paso-no-external-excalidraw-fonts',
     apply: 'build',
     enforce: 'pre',

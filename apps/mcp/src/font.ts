@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { openSync, type Font } from 'fontkit';
+import { hasExcalifontFallbackGlyph, LIBERATION_SANS_FILE } from '@paso/shared';
 
 const bundledFonts = fileURLToPath(new URL('../web/excalidraw/fonts/', import.meta.url));
 export const fontDirectory = existsSync(bundledFonts) ? bundledFonts : join(dirname(createRequire(import.meta.url).resolve('@excalidraw/excalidraw')), 'fonts');
@@ -29,7 +30,7 @@ export const normalizeText = (text: string) => text.replace(/\r\n?/g, '\n').repl
 // Excalidraw 0.18.1 fonts/FontMetadata.ts.
 export const lineHeightForFont = (family: number) => family === 5 ? 1.25 : 1.15;
 
-export function measureText(text: string, fontSize: number, family = 5) {
+export function measureText(text: string, fontSize: number, family = 5, lineHeight = lineHeightForFont(family)) {
   if (family !== 5 && family !== 9) throw new Error('UNSUPPORTED_FONT. Edit this text in the Paso app.');
   const normalized = normalizeText(text);
   const lines = normalized.split('\n');
@@ -42,9 +43,11 @@ export function measureText(text: string, fontSize: number, family = 5) {
     for (const character of line || ' ') {
       const code = character.codePointAt(0)!;
       const subset = family === 5 ? subsets.find(({ ranges }) => ranges.some(([start, end]) => code >= start && code <= end)) : undefined;
-      const font = family === 9 || (family === 5 && code >= 0x2190 && code <= 0x2193) ? loadFont('Liberation/LiberationSans-Regular.woff2') : subset ? loadFont(`Excalifont/Excalifont-Regular-${subset.hash}.woff2`) : undefined;
+      const font = family === 9 || hasExcalifontFallbackGlyph(code)
+        ? loadFont(LIBERATION_SANS_FILE)
+        : subset && loadFont(`Excalifont/Excalifont-Regular-${subset.hash}.woff2`);
       if (/\p{Cc}|\p{Cf}/u.test(character) || !font?.hasGlyphForCodePoint(code)) {
-        throw new Error(`UNSUPPORTED_TEXT. The bundled ${family === 5 ? 'Excalifont' : 'Liberation Sans'} font cannot measure this character (U+${code.toString(16).toUpperCase()}). Use supported text, or add it in the Paso app. No system-font fallback is used.`);
+        throw new Error(`UNSUPPORTED_TEXT. ${family === 5 ? 'Excalifont and its bundled Liberation Sans fallback do' : 'Bundled Liberation Sans does'} not support this character (U+${code.toString(16).toUpperCase()}). Use supported text, or add it in the Paso app.`);
       }
       if (font !== current) { flush(); current = font; }
       run += character;
@@ -52,5 +55,5 @@ export function measureText(text: string, fontSize: number, family = 5) {
     flush();
     return width * fontSize;
   });
-  return { text: normalized, width: Math.max(...widths), height: lines.length * fontSize * lineHeightForFont(family) };
+  return { text: normalized, width: Math.max(...widths), height: lines.length * fontSize * lineHeight };
 }

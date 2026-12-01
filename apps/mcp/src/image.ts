@@ -9,7 +9,7 @@ import type { BoardApi } from './api.js';
 import { chromiumImage } from './chromium.js';
 import { fontDirectory } from './font.js';
 
-export async function renderStep(api: BoardApi, projectId: string, step: Step): Promise<string> {
+export async function renderStep(api: BoardApi, projectId: string, step: Step, theme: 'light' | 'dark'): Promise<string> {
   if (!api.config.browserExecutable) throw new Error('IMAGE_UNAVAILABLE. No browser is configured. The host can set PASO_MCP_BROWSER_EXECUTABLE to an installed Chromium executable and restart MCP. No download is automatic. Use read_step for positions, labels, connections and potential overlaps, or open this step in Paso for a visual check.');
   const root = fileURLToPath(new URL('./renderer/', import.meta.url));
   const prefix = `/${randomBytes(32).toString('hex')}/`;
@@ -24,7 +24,7 @@ export async function renderStep(api: BoardApi, projectId: string, step: Step): 
     response.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'");
     if (request.method !== 'GET' || request.headers.host !== `127.0.0.1:${port}` || !request.url?.startsWith(prefix)) { response.writeHead(404).end(); return; }
     const path = request.url.slice(prefix.length) || 'index.html';
-    if (path === 'snapshot') { response.setHeader('Content-Type', 'application/json'); response.end(JSON.stringify({ step, files })); return; }
+    if (path === 'snapshot') { response.setHeader('Content-Type', 'application/json'); response.end(JSON.stringify({ step, files, theme })); return; }
     if (!/^(index\.html|assets\/[A-Za-z0-9_.-]+|fonts\/[A-Za-z]+\/[A-Za-z0-9_-]+\.woff2)$/.test(path)) { response.writeHead(404).end(); return; }
     const file = path.startsWith('fonts/') ? join(fontDirectory, path.slice('fonts/'.length)) : join(root, path);
     void readFile(file).then((bytes) => {

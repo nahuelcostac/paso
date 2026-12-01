@@ -34,11 +34,19 @@ function base(id: string, type: string): Element {
   };
 }
 function textElement(id: string, text: string, fontSize: number, containerId: string | null): Element {
+  const measured = measureText(text, fontSize);
   return {
-    ...base(id, 'text'), ...measureText(text, fontSize), fontSize, fontFamily: 5,
+    ...base(id, 'text'), ...measured, fontSize, fontFamily: 5,
     textAlign: containerId ? 'center' : 'left', verticalAlign: containerId ? 'middle' : 'top',
-    containerId, originalText: measureText(text, fontSize).text, autoResize: true, lineHeight: 1.25,
+    containerId, originalText: measured.text, autoResize: true, lineHeight: lineHeightForFont(5),
   };
+}
+function remeasure(element: Element, text: string, fontSize: number) {
+  const family = number(element, 'fontFamily');
+  const lineHeight = typeof element.lineHeight === 'number' && Number.isFinite(element.lineHeight) && element.lineHeight > 0
+    ? element.lineHeight : lineHeightForFont(family);
+  const measured = measureText(text, fontSize, family, lineHeight);
+  Object.assign(element, measured, { fontSize, lineHeight, originalText: measured.text, autoResize: true });
 }
 function editable(element: Element) {
   if (!shapes.has(element.type) && element.type !== 'text' && element.type !== 'arrow') throw new Error(`UNSUPPORTED_ELEMENT. Edit ${element.type} in the Paso app. Other elements are preserved.`);
@@ -67,10 +75,7 @@ function setLabel(elements: Element[], shape: Element, text: string | null, font
     return;
   }
   if (label) {
-    const size = fontSize ?? number(label, 'fontSize');
-    const family = number(label, 'fontFamily');
-    const measured = measureText(text, size, family);
-    Object.assign(label, measured, { fontSize: size, lineHeight: lineHeightForFont(family), originalText: measured.text, autoResize: true });
+    remeasure(label, text, fontSize ?? number(label, 'fontSize'));
   }
   else {
     label = textElement(randomUUID(), text, fontSize ?? 24, shape.id);
@@ -169,9 +174,7 @@ export function updateElements(step: Step, patches: ElementPatch[]): Step {
       layoutLabel(elements, element);
       if (['x', 'y', 'width', 'height', 'label', 'fontSize'].some((key) => Object.hasOwn(patch, key))) movedShapes.add(element.id);
     } else if (element.type === 'text' && (patch.text !== undefined || patch.fontSize !== undefined)) {
-      const family = number(element, 'fontFamily');
-      const measured = measureText(patch.text ?? String(element.originalText ?? element.text), patch.fontSize ?? number(element, 'fontSize'), family);
-      Object.assign(element, measured, { originalText: measured.text, fontSize: patch.fontSize ?? element.fontSize, lineHeight: lineHeightForFont(family), autoResize: true });
+      remeasure(element, patch.text ?? String(element.originalText ?? element.text), patch.fontSize ?? number(element, 'fontSize'));
     }
   }
   for (const arrow of elements.filter((element) => element.type === 'arrow' && !element.isDeleted)) {
