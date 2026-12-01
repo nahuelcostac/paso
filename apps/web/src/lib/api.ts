@@ -1,4 +1,4 @@
-import type { Project, Scene, Step } from '@paso/shared';
+import type { Project, RenderedFormula, Scene, Step } from '@paso/shared';
 import type { Target, Binaries } from '../editor/step-store';
 import type { DesktopBridge } from './desktop';
 
@@ -144,12 +144,13 @@ export function configFromPage(): ClientConfig {
 export class ApiClient {
   constructor(readonly config: ClientConfig) {}
 
-  private async request<T>(path: string, init: { method?: string; body?: unknown; revision?: string; keepalive?: boolean } = {}): Promise<T> {
+  private async request<T>(path: string, init: { method?: string; body?: unknown; revision?: string; keepalive?: boolean; signal?: AbortSignal } = {}): Promise<T> {
     let response: Response;
     try {
       response = await fetch(`${this.config.baseUrl}/api${path}`, {
         method: init.method ?? 'GET',
         keepalive: init.keepalive,
+        signal: init.signal,
         headers: {
           Authorization: `Bearer ${this.config.token}`,
           ...(init.body === undefined ? {} : { 'Content-Type': 'application/json' }),
@@ -263,9 +264,19 @@ export class ApiClient {
     for (const [id, binary] of Object.entries(binaries)) {
       const entry = document.files[id];
       if (!entry) continue;
-      const blob = await (await fetch(binary.dataURL)).blob();
-      await this.asset(target.projectId, entry.path, { method: 'PUT', body: blob, keepalive });
+      // Desktop's connect-src blocks fetch(data:...). Decode the canvas image locally.
+      const match = /^data:([^,]*),([\s\S]*)$/i.exec(binary.dataURL);
+      if (!match) throw new Error('Invalid image data URL.');
+      const [, header, data] = match;
+      const content = /;base64$/i.test(header)
+        ? Uint8Array.from(atob(decodeURIComponent(data)), (character) => character.charCodeAt(0))
+        : decodeURIComponent(data);
+      await this.asset(target.projectId, entry.path, { method: 'PUT', body: new Blob([content], { type: binary.mimeType }), keepalive });
     }
+  }
+
+  renderFormula(latex: string, signal: AbortSignal) {
+    return this.request<RenderedFormula>('/formulas/render', { method: 'POST', body: { latex }, signal });
   }
 
   async codexModels(refresh = false) {

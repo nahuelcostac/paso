@@ -10,10 +10,11 @@
     "typecheck": "tsc"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@paso/shared": "workspace:*",
+    "mathjax-full": "3.2.2",
     "ws": "^8.22.1",
-    "zod": "^4.6.7",
-    "@modelcontextprotocol/sdk": "^1.32.2"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/ws": "^8.18.2",

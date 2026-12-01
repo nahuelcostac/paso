@@ -170,6 +170,11 @@ the manifest and keeps its paths, without copying binaries. Later adapters
 can load each asset into Excalidraw's `BinaryFileData` using the manifest key
 as `id` and the loaded bytes as `dataURL`.
 
+A formula is an image with an SVG asset and a `customData.pasoFormula` object.
+That object contains `latex` and the intrinsic `width` and `height` in ems.
+These dimensions let Paso keep the image scale when the source changes.
+An edit uses a new file ID. Duplicates share the original asset until edited.
+
 ## Shared API and validation
 
 `@paso/shared` exports the Zod schemas and inferred types `Project`, `Scene`,

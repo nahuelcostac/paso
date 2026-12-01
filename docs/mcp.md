@@ -132,6 +132,11 @@ Font size is 12 to 96. A batch contains at most 200 elements or patches.
   Optional `label` is bound text. Labels can grow a shape to fit.
 - Text uses `type` of `text`, `id`, `x`, `y`, `text` and optional `fontSize`.
   Its measured dimensions are automatic. The default font size is 24.
+- Formulas use `type` of `formula`, `id`, `x`, `y` and `latex` without math
+  delimiters. `size` sets the scale in canvas pixels per em, from 12 to 96,
+  and defaults to 36. Formulas also accept `opacity`. Use `update_elements`
+  with `latex`, `size`, `x`, `y` or `opacity` to edit an existing formula.
+  The local service renders the SVG from LaTeX with bundled MathJax.
 - Arrows use `type` of `arrow`, `id`, `fromId` and `toId`. They are straight,
   with a single end arrowhead and an eight-pixel gap. Both ends bind the shape
   borders on a center-to-center line. Connected shapes must have different

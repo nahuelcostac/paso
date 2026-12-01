@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { idSchema } from '@paso/shared';
+import { formulaSourceSchema, idSchema } from '@paso/shared';
 
 const coordinate = z.number().finite().min(-1_000_000).max(1_000_000);
 const size = z.number().finite().min(1).max(20_000);
@@ -23,11 +23,13 @@ export const elementInput = z.discriminatedUnion('type', [
   z.object({ type: z.literal('diamond'), ...shape }).strict(),
   z.object({ type: z.literal('text'), id: idSchema, x: coordinate, y: coordinate, text, fontSize: fontSize.optional(), ...style }).strict(),
   z.object({ type: z.literal('arrow'), id: idSchema, fromId: idSchema, toId: idSchema, strokeColor: color.optional(), strokeWidth: style.strokeWidth, opacity: style.opacity }).strict(),
+  z.object({ type: z.literal('formula'), id: idSchema, x: coordinate, y: coordinate, latex: formulaSourceSchema, size: fontSize.optional(), opacity: style.opacity }).strict(),
 ]);
 export const elementPatch = z.object({
   id: z.string().min(1).max(256), x: coordinate.optional(), y: coordinate.optional(),
   width: size.optional(), height: size.optional(), label: text.nullable().optional(),
-  text: text.optional(), fontSize: fontSize.optional(), fromId: idSchema.optional(), toId: idSchema.optional(), ...style,
+  text: text.optional(), fontSize: fontSize.optional(), fromId: idSchema.optional(), toId: idSchema.optional(),
+  latex: formulaSourceSchema.optional(), size: fontSize.optional(), ...style,
 }).strict().refine((patch) => Object.keys(patch).length > 1, 'Supply at least one property to change.');
 export const targetShape = { projectId: idSchema, sceneId: idSchema, stepId: idSchema };
 export const revisionSchema = z.string().regex(/^[a-f0-9]{64}$/, 'Use the unquoted revision from read_step. Read again after REVISION_CONFLICT.');

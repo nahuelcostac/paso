@@ -318,6 +318,49 @@ describe('compiled stdio MCP with a compiled local service', () => {
     expect(fallback.layout.elements.some((element: { id: string }) => element.id === 'input')).toBe(true);
     expect(fallback.layout.overlaps).toBeDefined();
   });
+  it('creates and edits formulas as immutable SVG assets in duplicated snapshots', async () => {
+    const projectId = 'formulas';
+    const projectPath = `/api/projects/${projectId}`;
+    const stepsPath = `${projectPath}/scenes/math/steps`;
+    const args = { projectId, sceneId: 'math', stepId: 'original' };
+    const latex = String.raw`\hat{x} = s(q - z_0)`;
+    const fraction = String.raw`\frac{a}{b}`;
+    const formula = { type: 'formula', id: 'equation', x: 20, y: 30, latex, size: 40 };
+    await api('/api/projects', 'POST', { id: projectId, name: 'Formulas' });
+    await api(`${projectPath}/scenes`, 'POST', { id: 'math', name: 'Math' });
+    const empty = await api<Envelope<Step>>(stepsPath, 'POST', { id: args.stepId });
+    const invalid = await call('add_elements', { ...args, revision: empty.revision, elements: [
+      formula, { ...formula, id: 'invalid', latex: String.raw`\frac{a}{` },
+    ] });
+    expect(invalid.isError).toBe(true);
+    expect(JSON.stringify(invalid)).toContain('INVALID_LATEX');
+    expect(await api(`${stepsPath}/${args.stepId}`)).toEqual(empty);
+    const assetsDir = join(dataDir, projectId, 'assets');
+    expect(await readdir(assetsDir).catch((error: NodeJS.ErrnoException) => {
+      if (error.code === 'ENOENT') return [];
+      throw error;
+    })).toEqual([]);
+
+    const added = await value<{ revision: string; elements: unknown[] }>('add_elements', { ...args, revision: empty.revision, elements: [formula] });
+    expect(added.elements).toMatchObject([{ ...formula, editable: true }]);
+    const original = await api<Envelope<Step>>(`${stepsPath}/${args.stepId}`);
+    const [image] = original.document.elements;
+    expect(image).toMatchObject({ type: 'image', customData: { pasoFormula: { latex } } });
+    const originalAsset = original.document.files[image.fileId!];
+    expect(originalAsset).toMatchObject({ path: `assets/${image.fileId}.svg`, mimeType: 'image/svg+xml' });
+    const svg = await readFile(join(dataDir, projectId, originalAsset.path), 'utf8');
+    expect(svg).toContain('<path');
+
+    const copy = await value<Envelope<Step>>('duplicate_step', { ...args, revision: added.revision, id: 'copy' });
+    expect(copy.document.elements).toEqual(original.document.elements);
+    expect(copy.document.files).toEqual(original.document.files);
+    const edited = await value<{ elements: unknown[] }>('update_elements', { ...args, stepId: 'copy', revision: copy.revision, elements: [{ id: formula.id, latex: fraction }] });
+    expect(edited.elements).toMatchObject([{ ...formula, latex: fraction }]);
+    const changed = await api<Envelope<Step>>(`${stepsPath}/copy`);
+    expect(changed.document.elements[0].fileId).not.toBe(image.fileId);
+    expect(await api(`${stepsPath}/${args.stepId}`)).toEqual(original);
+    expect(await readFile(join(dataDir, projectId, originalAsset.path), 'utf8')).toBe(svg);
+  });
   it('returns a clear fallback if the configured browser cannot start', async () => {
     const other = connection(url, token, join(dataDir, 'missing-browser'));
     try {
@@ -328,13 +371,14 @@ describe('compiled stdio MCP with a compiled local service', () => {
       expect(JSON.stringify(result)).toContain('read_step');
     } finally { await other.client.close(); await other.transport.close(); }
   });
-  it.runIf(Boolean(process.env.PASO_MCP_TEST_BROWSER))('renders mixed math text in both themes with no app window', async () => {
+  it.runIf(Boolean(process.env.PASO_MCP_TEST_BROWSER))('renders formulas and mixed math text in both themes with no app window', async () => {
     const other = connection(url, token, process.env.PASO_MCP_TEST_BROWSER);
     try {
       await other.client.connect(other.transport);
       const current = await api<Envelope<Step>>(path());
       const added = await call('add_elements', { ...target(), revision: current.revision, elements: [
         { type: 'text', id: 'math-light-dark', x: 0, y: -160, text: 'ΔW = (α/r)·BA\ns ≈ 0.0157\nx² + y²', fontSize: 32 },
+        { type: 'formula', id: 'formula-light-dark', x: 220, y: -160, latex: String.raw`\hat{x} = s(q - z_0)` },
       ] }, other.client);
       expect(added.isError, JSON.stringify(added)).not.toBe(true);
       const images = [];

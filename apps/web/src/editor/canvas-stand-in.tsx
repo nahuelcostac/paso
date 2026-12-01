@@ -24,7 +24,8 @@ export default function CanvasStandIn({ store, session, onStepKey, view, onShow,
     if (!menu || !shown) return;
     menu.set({
       modes, background, toggle: (mode) => setModes((now) => ({ ...now, [mode]: !now[mode] })),
-      exportImage: () => setAsked((now) => [...now, 'export']), toggleLibrary: () => setAsked((now) => [...now, 'library']), setBackground,
+      exportImage: () => setAsked((now) => [...now, 'export']), insertFormula: () => setAsked((now) => [...now, 'formula']),
+      toggleLibrary: () => setAsked((now) => [...now, 'library']), setBackground,
     });
   }, [menu, shown, modes, background]);
   useEffect(() => () => menu?.set(undefined), [menu]);

@@ -1,5 +1,5 @@
 import { useId, useRef, type ReactNode } from 'react';
-import { Check, Eye, Focus, Grid3x3, ImageDown, Library, Monitor, Moon, Pipette, Sun } from 'lucide-react';
+import { Check, Eye, Focus, Grid3x3, ImageDown, Library, Monitor, Moon, Pipette, Sigma, Sun } from 'lucide-react';
 import { Popover, useMenuKeys } from './Popover';
 import { chooseTheme, useThemeChoice, type ThemeChoice } from '../lib/theme';
 import { CANVAS_BACKGROUNDS, type CanvasMenuHandle } from '../editor/canvas-menu';
@@ -31,10 +31,11 @@ export function SettingsMenu({ anchor, onClose, canvas }: { anchor: HTMLElement;
   // A render helper, not a component: a component made here would be a new type on every render, and the item with
   // focus would be replaced when a check changes.
   // Excalidraw's own shortcut shows on the right, and is announced as the item's shortcut rather than read in its name.
-  const item = ({ icon, label, shortcut, onSelect, checked }: { icon: ReactNode; label: string; shortcut?: [string, string]; onSelect: () => void; checked?: boolean }) => (
+  const item = ({ icon, label, shortcut, onSelect, checked, disabled }: { icon: ReactNode; label: string; shortcut?: [string, string]; onSelect: () => void; checked?: boolean; disabled?: boolean }) => (
     <button
       type="button" role={checked === undefined ? 'menuitem' : 'menuitemcheckbox'} aria-checked={checked} aria-label={label}
-      aria-keyshortcuts={shortcut?.[1]} {...off} onClick={onSelect} className="settings-menu__item"
+      aria-keyshortcuts={shortcut?.[1]} {...off} aria-disabled={disabled || off['aria-disabled']}
+      onClick={disabled ? undefined : onSelect} className="settings-menu__item"
     >
       <span className="menu__check" aria-hidden="true">{checked ? <Check className="i" /> : icon}</span>
       <span className="menu__label">{label}</span>
@@ -47,6 +48,7 @@ export function SettingsMenu({ anchor, onClose, canvas }: { anchor: HTMLElement;
       <div ref={list}>
         {!canvas && <p className="settings-menu__note" id={noteId}>Open a step on the Canvas to use the drawing options.</p>}
         {item({ icon: <ImageDown className="i" />, label: 'Export image…', onSelect: act((handle) => handle.exportImage()) })}
+        {item({ icon: <Sigma className="i" />, label: 'Insert formula…', onSelect: act((handle) => handle.insertFormula()), disabled: canvas?.modes.view })}
         <hr />
         <div role="group" aria-labelledby={`${noteId}-preferences`}>
           <p className="settings-menu__heading" id={`${noteId}-preferences`}>Preferences</p>

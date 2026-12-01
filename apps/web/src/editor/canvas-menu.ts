@@ -15,6 +15,7 @@ export type CanvasMenuHandle = {
   toggle: (mode: keyof CanvasModes) => void;
   /** Excalidraw's own “Export image” dialog. */
   exportImage: () => void;
+  insertFormula: () => void;
   /** Opens or closes Excalidraw's library, in its sidebar. */
   toggleLibrary: () => void;
   setBackground: (color: string) => void;

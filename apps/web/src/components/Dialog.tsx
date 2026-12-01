@@ -8,7 +8,7 @@ type Props = {
   className?: string;
 };
 
-const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** A confirmation. It traps focus, closes on Escape or a press on the scrim, and gives focus back when it closes. */
 export function Dialog({ title, onClose, children, role = 'alertdialog', className = '' }: Props) {

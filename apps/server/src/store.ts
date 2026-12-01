@@ -221,8 +221,9 @@ export class Store {
       throw new ApiError(422, 'INVALID_PROJECT', error instanceof Error ? error.message : 'Invalid project.');
     }
   }
-  private checkAssets(tree: ProjectTree, records: Map<string, RecordFile>) {
+  private checkAssets(tree: ProjectTree, records: Map<string, RecordFile>, newAssets?: ReadonlyMap<string, Buffer>) {
     for (const { steps } of tree.scenes) for (const step of steps) for (const file of Object.values(step.files)) {
+      if (newAssets?.has(file.path)) continue;
       const asset = records.get(`${tree.project.id}/${file.path}`);
       if (!asset || asset.error) throw new ApiError(422, 'MISSING_ASSET', `Missing or unreadable asset ${file.path}.`);
     }
@@ -287,7 +288,7 @@ export class Store {
     });
   }
   async mutate(id: string, action: 'rename' | 'delete' | 'createScene' | 'createStep' | 'updateStep' | 'duplicate' | 'orderScenes' | 'orderSteps',
-    input: unknown, revision?: string, sceneId?: string, stepId?: string, actor: 'mcp' | 'user' = 'user') {
+    input: unknown, revision?: string, sceneId?: string, stepId?: string, actor: 'mcp' | 'user' = 'user', formulaFileIds?: string[]) {
     if (isLooseProject(id) && !sceneId && (action === 'rename' || action === 'delete')) {
       throw new ApiError(400, 'RESERVED_PROJECT', 'The loose diagrams cannot be renamed or deleted as a project. Rename or delete each scene.');
     }
@@ -304,6 +305,7 @@ export class Store {
       await this.runs?.observeState(this, tree, records);
       const entry = tree.scenes.find(({ scene }) => scene.id === sceneId);
       let resultPath = path;
+      let newAssets: Map<string, Buffer> | undefined;
       if (action === 'rename') {
         if (sceneId) entry!.scene = parseScene({ ...entry!.scene, name: renameInput.parse(input).name });
         else {
@@ -333,6 +335,10 @@ export class Store {
       } else if (action === 'updateStep') {
         const step = parseStep(input);
         if (step.id !== stepId) throw new ApiError(400, 'ID_MISMATCH', 'Step ID cannot change.');
+        if (formulaFileIds) {
+          const { renderFormulaAssets } = await import('./formula.js');
+          newAssets = renderFormulaAssets(step, formulaFileIds);
+        }
         entry!.steps[entry!.steps.findIndex((s) => s.id === stepId)] = step;
       } else if (action === 'orderScenes') tree.project.sceneIds = orderInput.parse(input).ids;
       else if (action === 'orderSteps') entry!.scene.stepIds = orderInput.parse(input).ids;
@@ -352,12 +358,25 @@ export class Store {
       }
       this.touch(tree);
       const parsed = validateProjectTree(tree);
-      this.checkAssets(parsed, records);
+      this.checkAssets(parsed, records, newAssets);
       const next = documents(parsed);
       // On case-insensitive volumes, a different valid ID can alias an existing path.
       // Check every destination before any write, including parent updates.
       for (const file of next.keys()) {
         if (!records.has(file) && await this.disk.exists(file)) throw new ApiError(409, 'PATH_COLLISION', 'Document path already exists with another spelling.');
+      }
+      if (newAssets) {
+        const byId = new Map([...records.values()].filter((record) => record.kind === 'asset').map((record) => [assetName(record.id), record]));
+        for (const [file, bytes] of newAssets) {
+          const fullPath = `${id}/${file}`;
+          const existing = byId.get(assetName(file.slice('assets/'.length)));
+          if (existing && (existing.path !== fullPath || existing.revision !== hash(bytes))) {
+            throw new ApiError(409, 'IMMUTABLE_ASSET', 'Different bytes require a new file ID.');
+          }
+          if (existing) newAssets.delete(file);
+          else if (await this.disk.exists(fullPath)) throw new ApiError(409, 'PATH_COLLISION', 'Asset path already exists with another spelling.');
+        }
+        for (const [file, bytes] of newAssets) await this.disk.write(`${id}/${file}`, bytes);
       }
       for (const [file, document] of next) {
         const existing = records.get(file);
