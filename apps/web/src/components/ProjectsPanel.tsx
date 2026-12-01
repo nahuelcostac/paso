@@ -14,6 +14,7 @@ import { ProjectFilter } from './ProjectFilter';
 import { ProjectRow } from './ProjectRow';
 import { RowMenu } from './RowMenu';
 import type { SceneTransfer } from './SceneList';
+import { UnreadableRow, explainUnreadable, unreadableName } from './UnreadableRow';
 
 type Props = {
   store: ProjectsStore;
@@ -26,8 +27,11 @@ type Props = {
   onCreated: (id: string) => Promise<void>;
   /** After a project is deleted: the app decides where to go. */
   onDeleted: (id: string) => void;
-  /** A project's scenes, shown under its row while it is expanded. `transfer` lets each be moved elsewhere. */
-  sceneList?: (row: Extract<Row, { kind: 'ok' }>, transfer: SceneTransfer) => ReactNode;
+  /**
+   * A project's scenes, shown under its row while it is expanded. `transfer` lets each be moved elsewhere, and
+   * `explain` shows why a scene that can't be read can't be opened.
+   */
+  sceneList?: (row: Extract<Row, { kind: 'ok' }>, transfer: SceneTransfer, explain: (message: string) => void) => ReactNode;
   /** The open step's save state, said in the footer. */
   /** Failures of the app that have no other place, such as a step elsewhere that could not be saved. */
   notices?: ReactNode;
@@ -133,10 +137,17 @@ export function ProjectsPanel({ store, state, currentId, creating, onCreatingCha
   // Search finds loose diagrams by name too.
   const looseVisible = useMemo(() => !showsUnder(filter, LOOSE_PROJECT_ID) ? []
     : terms.length ? looseAll.filter((diagram) => terms.every((term) => fold(diagram.scene.name).includes(term))) : looseAll, [looseAll, terms, filter]);
+  // Loose diagrams whose files can't be read are shown too, marked, after the others; search finds them by name.
+  const looseUnreadable = state.loose?.unreadable ?? [];
+  const looseUnreadableVisible = useMemo(() => !showsUnder(filter, LOOSE_PROJECT_ID) ? []
+    : looseUnreadable.filter((scene) => terms.every((term) => fold(unreadableName(scene)).includes(term))), [looseUnreadable, terms, filter]);
+  // When even the loose diagrams' own project can't be read, their section says so instead of looking empty.
+  const looseError = showsUnder(filter, LOOSE_PROJECT_ID) && terms.length === 0 ? state.looseError : null;
   const looseById = (id: string) => looseAll.find((diagram) => diagram.id === id);
   const ok = visible.filter((row) => row.kind === 'ok');
   const broken = visible.filter((row) => row.kind === 'error');
-  const showList = state.phase === 'ready' && (state.rows.length > 0 || looseAll.length > 0 || creating || creatingLoose);
+  const looseAny = looseAll.length > 0 || looseUnreadable.length > 0 || state.looseError !== null;
+  const showList = state.phase === 'ready' && (state.rows.length > 0 || looseAny || creating || creatingLoose);
 
   // Dragging a loose diagram onto a project, a scene onto another project or out into the loose diagrams, or a scene to
   // another place in its own project. It starts once the pointer has moved a few pixels, so a click still opens.
@@ -263,7 +274,7 @@ export function ProjectsPanel({ store, state, currentId, creating, onCreatingCha
       onRenameAbandon={(message) => { setRenamingId(null); setNotice(message); }}
       // A scene changing place in its own project marks only the line, not the project.
       dropTarget={drag?.over?.id === row.id && drag.source !== row.id}
-    >{row.kind === 'ok' && expanded.has(row.id) ? sceneList?.(row, sceneTransfer(row.id)) : null}</ProjectRow>
+    >{row.kind === 'ok' && expanded.has(row.id) ? sceneList?.(row, sceneTransfer(row.id), setNotice) : null}</ProjectRow>
   );
   const renderLoose = (diagram: LooseDiagram) => (
     <LooseRow
@@ -336,7 +347,7 @@ export function ProjectsPanel({ store, state, currentId, creating, onCreatingCha
           </div>
         )}
 
-        {state.phase === 'ready' && state.rows.length === 0 && looseAll.length === 0 && !creating && !creatingLoose && (
+        {state.phase === 'ready' && state.rows.length === 0 && !looseAny && !creating && !creatingLoose && (
           <div className="panel-message">
             <Folder className="i" aria-hidden="true" />
             <p className="panel-message__title">Nothing here yet</p>
@@ -378,7 +389,7 @@ export function ProjectsPanel({ store, state, currentId, creating, onCreatingCha
                 <ul className="project-list">{broken.map(renderRow)}</ul>
               </section>
             )}
-            {(looseVisible.length > 0 || creatingLoose || sceneOut) && (
+            {(looseVisible.length > 0 || looseUnreadableVisible.length > 0 || looseError || creatingLoose || sceneOut) && (
               <section className="project-group" aria-labelledby="loose-diagrams-title">
                 <h3 id="loose-diagrams-title" className="project-group__title project-group__title--loose">Loose diagrams</h3>
                 <ul
@@ -406,14 +417,31 @@ export function ProjectsPanel({ store, state, currentId, creating, onCreatingCha
                     </li>
                   )}
                   {looseVisible.map(renderLoose)}
+                  {looseUnreadableVisible.map((scene) => (
+                    <UnreadableRow key={scene.id} scene={scene} kind="diagram" onExplain={() => setNotice(explainUnreadable(scene, 'diagram'))} />
+                  ))}
+                  {looseError && (
+                    <li>
+                      <div className="project project--loose project--error" data-unreadable="true">
+                        <TriangleAlert className="i project__alert" aria-hidden="true" />
+                        <button
+                          type="button" className="project__open" title={`Can't be read: ${looseError}`}
+                          onClick={() => setNotice(`The loose diagrams can't be read: their folder's project.json isn't valid. ${looseError} Repair it on disk or restore a copy; your projects keep working.`)}
+                        >
+                          <span className="project__name">Can't be read</span>
+                          <span className="visually-hidden">: the loose diagrams' files aren't valid. {looseError}</span>
+                        </button>
+                      </div>
+                    </li>
+                  )}
                   {sceneOut && looseVisible.length === 0 && !creatingLoose && (
                     <li className="loose-drop" aria-hidden="true">Drop here</li>
                   )}
                 </ul>
               </section>
             )}
-            {query !== null && visible.length === 0 && looseVisible.length === 0 && <p className="projects__empty" role="status">No matches.</p>}
-            {query === null && filter === LOOSE_PROJECT_ID && looseVisible.length === 0 && !creating && !creatingLoose && (
+            {query !== null && visible.length === 0 && looseVisible.length === 0 && looseUnreadableVisible.length === 0 && <p className="projects__empty" role="status">No matches.</p>}
+            {query === null && filter === LOOSE_PROJECT_ID && looseVisible.length === 0 && looseUnreadableVisible.length === 0 && !looseError && !creating && !creatingLoose && (
               <p className="projects__empty" role="status">No loose diagrams yet.</p>
             )}
           </>

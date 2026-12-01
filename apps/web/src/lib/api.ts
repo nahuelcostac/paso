@@ -20,6 +20,8 @@ export class ApiRequestError extends Error {
 
 export type ProjectEnvelope = { document: Project; revision: string };
 export type ProjectListItem = ({ id: string } & ProjectEnvelope) | { id: string; error: { code: string; message: string } };
+/** A scene whose files can't be read: its ID, its name when its scene.json has one, and why. It can't be opened. */
+export type UnreadableScene = { id: string; name?: string; message: string };
 
 /** A folder of projects. `default` is the service's own folder, always listed. */
 /** `filter` is what the sidebar shows of the workspace: a project's ID, `LOOSE_PROJECT_ID`, or null for everything. */
@@ -178,7 +180,12 @@ export class ApiClient {
   async health() { await this.request<{ status: 'ok' }>('/health'); }
   async listProjects() { return (await this.request<{ projects: ProjectListItem[] }>('/projects')).projects; }
   getProject(id: string) { return this.request<ProjectEnvelope>(`/projects/${encodeURIComponent(id)}`); }
-  async listScenes(id: string) { return (await this.request<{ scenes: Array<{ document: Scene; revision: string }> }>(`/projects/${encodeURIComponent(id)}/scenes`)).scenes; }
+  async listScenes(id: string) { return (await this.sceneListing(id)).scenes; }
+  /** The scenes that can be read, in order, and apart from them those whose files can't be. */
+  async sceneListing(id: string) {
+    const listing = await this.request<{ scenes: Array<{ document: Scene; revision: string }>; unreadable?: UnreadableScene[] }>(`/projects/${encodeURIComponent(id)}/scenes`);
+    return { scenes: listing.scenes, unreadable: listing.unreadable ?? [] };
+  }
   createProject(input: { name: string; icon?: string }) { return this.request<ProjectEnvelope>('/projects', { method: 'POST', body: input }); }
   updateProject(id: string, revision: string, input: { name?: string; icon?: string | null }) {
     return this.request<ProjectEnvelope>(`/projects/${encodeURIComponent(id)}`, { method: 'PATCH', body: input, revision });

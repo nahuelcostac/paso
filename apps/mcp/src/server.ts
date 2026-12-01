@@ -26,7 +26,7 @@ export function createBoardMcp(config: Configuration) {
     });
   }
   tool('list_projects', 'List existing Paso projects. Invalid projects include a service error. There is no project creation or deletion tool.', {}, true, () => api.request('/api/projects'));
-  tool('read_project', 'Read a project and its ordered scene documents with revisions. Use read_scene to list a scene’s steps.', { projectId: idSchema }, true, async ({ projectId }) => ({
+  tool('read_project', 'Read a project and its ordered scene documents with revisions. Scenes whose files are not valid are listed apart in unreadable, with the reason; they cannot be read or edited. Use read_scene to list a scene’s steps.', { projectId: idSchema }, true, async ({ projectId }) => ({
     ...await api.request<Envelope<Project>>(`/api/projects/${projectId}`),
     ...await api.request<{ scenes: Envelope<Scene>[] }>(scenePath(projectId)),
   }));
