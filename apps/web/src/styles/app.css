@@ -212,8 +212,15 @@ svg.i { width: var(--icon); height: var(--icon); flex: none; fill: none; stroke:
 .nav-row svg.i { color: var(--muted); }
 button.nav-row:hover:not(:disabled) { background: var(--surface-sunken); color: var(--ink); }
 /* “Search” and, on its right, “New project” and “New diagram” as icons, in one row, as in T3 Code. */
-.nav-actions { display: flex; align-items: center; gap: 2px; }
-.nav-actions__search { flex: 1; min-width: 0; }
+.nav-actions { display: flex; align-items: center; gap: 2px; container: nav-actions / inline-size; }
+/* “Search” keeps a little room before the icons, so the filter groups with “New project” and “New diagram”. */
+.nav-actions__search { flex: 1; min-width: 0; margin-right: var(--space-1); }
+/* A sidebar dragged under 216px leaves “Search” too little room for its word, which would run past its box: it becomes
+   a 32px icon like the others, still named “Search”, with the three icons kept on the right. */
+@container nav-actions (max-width: 199px) {
+  button.nav-actions__search { flex: none; width: var(--control-h); padding: 0; justify-content: center; margin-right: auto; }
+  button.nav-actions__search .nav-actions__label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 .nav-actions__new { color: var(--ink-3); }
 .nav-row--field { background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--line-strong); cursor: text; }
 .nav-row--field:focus-within { box-shadow: inset 0 0 0 1px var(--accent-line), var(--focus-ring); }
@@ -224,8 +231,12 @@ button.nav-row:hover:not(:disabled) { background: var(--surface-sunken); color: 
 /* The project filter, after T3 Code's: what the list shows, under the workspace, and its searchable list. The list's
    field is the popovers' field (.picker__search) and its options are .menu's items: 28px, 8px in, 4px corners. */
 .project-filter[aria-expanded='true'] { background: var(--surface-sunken); color: var(--ink); }
-/* A list narrowed to one project or to the loose diagrams: the filter shows that choice's icon on the selected grey. */
-.project-filter[data-filtered] { background: var(--accent-soft); color: var(--accent-ink); }
+/* A list narrowed to one project or to the loose diagrams: the funnel in full ink with a dot at its corner, ringed in
+   the button's own background so it stays clear of the funnel. */
+.project-filter { position: relative; --filter-ring: var(--surface); }
+.project-filter:hover:not(:disabled), .project-filter[aria-expanded='true'] { --filter-ring: var(--surface-sunken); }
+.project-filter[data-filtered] { color: var(--ink); }
+.project-filter__dot { position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--filter-ring); pointer-events: none; }
 .project-filter:disabled { opacity: 1; cursor: default; }
 .popover.project-filter-menu { width: 256px; max-width: calc(100vw - 16px); }
 .project-filter-menu .picker__search { margin: 0 0 var(--space-1); }

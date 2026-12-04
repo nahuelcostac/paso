@@ -17,7 +17,7 @@ import type { AppState } from '@excalidraw/excalidraw/types';
  * history the way Excalidraw does: an edit can be undone, a scene set with CaptureUpdateAction.NEVER cannot, and its
  * onChange fires after every render, as Excalidraw's does after every update.
  */
-const fake = vi.hoisted(() => ({ mounts: 0, fonts: undefined as Promise<void> | undefined, sidebars: [] as unknown[], dialogs: [] as unknown[] }));
+const fake = vi.hoisted(() => ({ mounts: 0, fonts: undefined as Promise<void> | undefined, sidebars: [] as unknown[], dialogs: [] as unknown[], exportBackgrounds: [] as unknown[] }));
 vi.mock('@excalidraw/excalidraw', async () => {
   const { useEffect, useReducer, useRef } = await import('react');
   type Scene = { elements: Array<{ id: string; isDeleted?: boolean }>; appState: Record<string, unknown>; files: Record<string, unknown>; undo: Array<Array<{ id: string }>> };
@@ -38,7 +38,7 @@ vi.mock('@excalidraw/excalidraw', async () => {
         updateScene: ({ elements, appState, captureUpdate }: { elements?: Scene['elements']; appState?: Record<string, unknown>; captureUpdate?: string }) => {
           if (elements) { if (captureUpdate !== 'NEVER') live.undo.push(live.elements); live.elements = [...elements]; }
           if (appState) live.appState = { ...live.appState, ...appState };
-          if (appState?.openDialog) fake.dialogs.push(appState.openDialog);
+          if (appState?.openDialog) { fake.dialogs.push(appState.openDialog); fake.exportBackgrounds.push(live.appState.exportBackground); }
           update();
         },
         addFiles: (files: Array<{ id: string }>) => { for (const file of files) live.files[file.id] = file; },
@@ -105,7 +105,7 @@ const drawn = () => screen.getByTestId('drawn').textContent;
 const go = (stepId: string) => act(async () => { await store.select(target(stepId)); });
 
 beforeEach(async () => {
-  fake.mounts = 0; fake.fonts = undefined; fake.sidebars = []; fake.dialogs = []; camera.current = undefined;
+  fake.mounts = 0; fake.fonts = undefined; fake.sidebars = []; fake.dialogs = []; fake.exportBackgrounds = []; camera.current = undefined;
   documents = new Map(ids.map((id) => [id, { document: { ...createStep({ id }), elements: [element(`${id}-shape`)] } as Step, revision: 'r0' }]));
   const drafts = new Map<string, Draft>();
   const recovery: Recovery = { read: async (key) => drafts.get(key), write: async (key, draft) => { drafts.set(key, structuredClone(draft)); }, remove: async (key) => { drafts.delete(key); } };
@@ -226,6 +226,9 @@ describe('the next step\'s app state', () => {
       width: 900, height: 600, offsetLeft: 10, offsetTop: 20, theme: 'dark', scrollX: 5, scrollY: 6, zoom: { value: 2 },
       activeTool: { type: 'laser' }, currentItemStrokeColor: '#f00', openSidebar: { name: 'default', tab: 'library' }, zenModeEnabled: true, viewModeEnabled: false });
   });
+  it('keeps the export dialog\'s background choice, which restore() would turn back on', () => {
+    expect(nextStepState({ ...restored, exportBackground: true }, { ...current, exportBackground: false }, { zen: false, view: false }).exportBackground).toBe(false);
+  });
   it('goes back to selection from the image tool, as on opening', () => {
     expect(nextStepState(restored, { ...current, activeTool: { ...current.activeTool, type: 'image' } } as unknown as AppState, { zen: false, view: false }).activeTool.type).toBe('selection');
   });
@@ -256,6 +259,8 @@ describe('the gear menu in the activity bar', () => {
     act(() => menu.get()!.exportImage());
     act(() => menu.get()!.toggleLibrary());
     expect(fake.dialogs).toEqual([{ name: 'imageExport' }]);
+    // It opens with “Background” off.
+    expect(fake.exportBackgrounds).toEqual([false]);
     expect(fake.sidebars).toEqual([{ name: 'default', tab: 'library' }]);
     // Zen and view mode carry over to the next step; the grid and the colour are the step's own.
     await go('s2');
