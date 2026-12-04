@@ -263,6 +263,12 @@ button.project__tile:hover { background: var(--surface-hover); color: var(--ink)
 .project:hover .project__name { color: var(--ink); }
 .project[data-current='true'] .project__name { color: var(--ink); font-weight: var(--weight-semibold); }
 .project--error .project__tile, .project--error .project__name { color: var(--danger-ink); }
+/* A loose diagram or a scene whose files can't be read: the alert icon in red, then its name in red. */
+.project__alert { color: var(--danger-ink); }
+.project--loose.project--error svg.i { width: 14px; height: 14px; }
+.project--error:hover .project__name { color: var(--danger-ink); }
+.scene-row--error, .scene-row--error:hover, .scene-row--error .scene-row__name { color: var(--danger-ink); }
+svg.i.scene-row__num { width: 14px; height: 14px; color: var(--danger-ink); }
 .project__more { position: absolute; right: var(--space-1); top: 50%; translate: 0 -50%; z-index: 1; display: grid; place-items: center; width: var(--control-h-xs); height: var(--control-h-xs); border-radius: var(--radius-md); color: var(--ink-3); opacity: 0; transition: opacity var(--motion-fast); }
 .project__more:hover, .project__more[aria-expanded='true'] { background: var(--surface-hover); color: var(--ink); }
 .project:hover .project__more, .project:focus-within .project__more, .project__more[aria-expanded='true'] { opacity: 1; }

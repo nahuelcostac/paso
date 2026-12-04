@@ -102,6 +102,14 @@ order. Reordering changes only the parent list. Empty projects and scenes are
 valid. Document IDs are unique across a project. Element IDs are unique within
 each step and can repeat across steps and scenes.
 
+Anyone who writes these files by hand or with a script must keep element IDs unique
+within each step, as well as follow the rest of this format. A step that breaks a rule
+makes its whole scene unreadable: the app lists it, marked with the reason, but cannot
+open it until the file is repaired, and never repairs or rewrites it on its own. The
+other scenes, and the other loose diagrams, keep working. Writing through the service
+API or the MCP tools is safer, since every write is validated before it reaches the
+disk (see `docs/server-api.md`).
+
 To add a step, copy a complete step, give the copy a new step ID, and add its ID
 to the scene's `stepIds`. Keep element IDs to preserve identity for future
 transitions. Edit only the copy. `duplicateStep` performs a deep copy, including

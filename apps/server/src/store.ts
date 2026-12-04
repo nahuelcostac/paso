@@ -2,9 +2,9 @@ import { watch, type FSWatcher } from 'node:fs';
 import {
   createProject, createScene, createStep, duplicateStep, idSchema, parseProject, parseScene, parseStep,
   validateProjectTree, stepSchema, iconNameSchema, isLooseProject, LOOSE_PROJECT_ID, LOOSE_PROJECT_NAME,
-  type Project, type ProjectTree, type Step,
+  type Project, type ProjectTree, type Scene, type Step,
 } from '@paso/shared';
-import { z } from 'zod';
+import { z, ZodError } from 'zod';
 import { Disk, assetName, hash, jsonBytes, type Document, type RecordFile } from './disk.js';
 import { ApiError } from './errors.js';
 import type { RunStore } from './runs.js';
@@ -51,6 +51,53 @@ function documents(tree: ProjectTree) {
   }
   return result;
 }
+/**
+ * Scenes that cannot be read, by ID, with the reason. They are left out of the tree everything else works on, and their
+ * files are never written: a write keeps their IDs in the project's scene list and leaves their folders alone.
+ */
+export type Unreadable = Map<string, string>;
+export type UnreadableScene = { id: string; name?: string; message: string };
+
+/** The first problem of a tree that failed validation, in words that name the scene file or step it is in. */
+function describeProblem(error: unknown, scenes: ProjectTree['scenes']) {
+  if (!(error instanceof ZodError)) return error instanceof Error ? error.message : 'Invalid scene.';
+  const issue = error.issues[0];
+  if (!issue) return 'Invalid scene.';
+  const [root, sceneIndex, part, stepIndex] = issue.path;
+  if (root !== 'scenes' || typeof sceneIndex !== 'number') return issue.message;
+  const entry = scenes[sceneIndex];
+  if (part === 'steps' && typeof stepIndex === 'number' && entry?.steps[stepIndex]) {
+    const stepId = entry.steps[stepIndex].id;
+    const place = entry.scene.stepIds.indexOf(stepId);
+    return `Step ${place >= 0 ? place + 1 : stepId}: ${issue.message}`;
+  }
+  return part === 'scene' ? `scene.json: ${issue.message}` : issue.message;
+}
+
+/**
+ * The project's scene list as written to disk: `sceneIds`, the readable scenes in their new order, with each unreadable
+ * scene the project lists put back where it was. `requested`, the order a caller asked for, places them instead when it
+ * names them all.
+ */
+function withUnreadable(sceneIds: string[], listed: string[], unreadable: Unreadable, requested?: string[]) {
+  const keep = listed.filter((id) => unreadable.has(id));
+  if (!keep.length) return sceneIds;
+  const reference = requested && keep.every((id) => requested.includes(id)) ? requested : listed;
+  const result = [...sceneIds];
+  reference.forEach((id, index) => {
+    if (!keep.includes(id) || result.includes(id)) return;
+    let at = 0;
+    for (let before = index - 1; before >= 0; before -= 1) {
+      const found = result.indexOf(reference[before]!);
+      if (found >= 0) { at = found + 1; break; }
+    }
+    result.splice(at, 0, id);
+  });
+  // A requested order that leaves one out still keeps it, after the others.
+  for (const id of keep) if (!result.includes(id)) result.push(id);
+  return result;
+}
+
 function changedOrder(before: RecordFile, after: RecordFile) {
   const a = before.document, b = after.document;
   if (!a || !b) return false;
@@ -162,10 +209,14 @@ export class Store {
     });
   }
   async applyTree(id: string, tree: ProjectTree, records: Map<string, RecordFile>, rawOverrides?: Map<string, Uint8Array>) {
+    const projectRecord = records.get(projectPath(id));
+    const { unreadable } = projectRecord ? this.partition(projectRecord, records) : { unreadable: new Map() as Unreadable };
     this.touch(tree);
     const parsed = validateProjectTree(tree);
     this.checkAssets(parsed, records);
     const next = documents(parsed);
+    this.guardUnreadable(id, next, records, unreadable);
+    next.set(projectPath(id), this.projectToWrite(id, parsed.project, records, unreadable));
     for (const file of next.keys()) {
       if (!records.has(file) && await this.disk.exists(file)) throw new ApiError(409, 'PATH_COLLISION', 'Document path already exists with another spelling.');
     }
@@ -185,11 +236,13 @@ export class Store {
       }
     }
     const nextSceneIds = new Set(parsed.scenes.map(({ scene }) => scene.id));
+    // An unreadable scene's files are left as they are.
+    const kept = (record: RecordFile) => record.sceneId !== undefined && unreadable.has(record.sceneId);
     for (const record of records.values()) {
-      if (record.kind !== 'asset' && !next.has(record.path)) await this.disk.remove(record.path);
+      if (record.kind !== 'asset' && !next.has(record.path) && !kept(record)) await this.disk.remove(record.path);
     }
     for (const record of records.values()) {
-      if (record.kind === 'scene' && !nextSceneIds.has(record.id)) {
+      if (record.kind === 'scene' && !nextSceneIds.has(record.id) && !kept(record)) {
         await this.disk.remove(`${id}/scenes/${record.id}`);
       }
     }
@@ -202,24 +255,83 @@ export class Store {
     catch (error) { throw new ApiError(422, 'INVALID_PROJECT', error instanceof Error ? error.message : 'Cannot read project files.'); }
     const project = records.get(projectPath(id));
     if (!project) throw new ApiError(records.size ? 422 : 404, records.size ? 'INVALID_PROJECT' : 'NOT_FOUND', 'Project document not found.');
-    try {
-      for (const record of records.values()) if (record.error) throw new Error(record.error);
-      const tree = validateProjectTree({
-        project: project.document,
-        scenes: [...records.values()].filter((r) => r.kind === 'scene').map((scene) => ({
-          scene: scene.document,
-          steps: [...records.values()].filter((r) => r.kind === 'step' && r.sceneId === scene.id).map((r) => r.document),
-        })),
-      });
-      // Step files in a directory without scene.json must not disappear from validation.
-      for (const record of records.values()) {
-        if (record.kind === 'step' && !tree.scenes.some(({ scene }) => scene.id === record.sceneId)) throw new Error('Step has no scene document.');
-      }
-      this.checkAssets(tree, records);
-      return { tree, records };
-    } catch (error) {
-      throw new ApiError(422, 'INVALID_PROJECT', error instanceof Error ? error.message : 'Invalid project.');
+    try { return { records, ...this.partition(project, records) }; }
+    catch (error) { throw new ApiError(422, 'INVALID_PROJECT', error instanceof Error ? error.message : 'Invalid project.'); }
+  }
+  /**
+   * Splits a project into the scenes that can be read, as a valid tree, and those that cannot, with the reason. Each
+   * scene is checked on its own, so one bad file or step marks its scene and not the whole project. Only a problem
+   * with `project.json` itself makes the whole project unreadable.
+   */
+  private partition(projectRecord: RecordFile, records: Map<string, RecordFile>): { tree: ProjectTree; unreadable: Unreadable } {
+    if (projectRecord.error) throw new Error(projectRecord.error);
+    const project = projectRecord.document as Project;
+    if (new Set(project.sceneIds).size !== project.sceneIds.length) throw new Error('project.json lists a scene more than once.');
+    const folders = new Map<string, { scene?: RecordFile; steps: RecordFile[] }>();
+    for (const record of records.values()) {
+      if (!record.sceneId) continue;
+      const folder = folders.get(record.sceneId) ?? { steps: [] };
+      folders.set(record.sceneId, folder);
+      if (record.kind === 'scene') folder.scene = record; else folder.steps.push(record);
     }
+    const unreadable: Unreadable = new Map();
+    const readable: ProjectTree['scenes'] = [];
+    const unlisted = [...folders.keys()].filter((sceneId) => !project.sceneIds.includes(sceneId)).sort();
+    for (const sceneId of [...project.sceneIds, ...unlisted]) {
+      const folder = folders.get(sceneId);
+      const problem = !project.sceneIds.includes(sceneId) ? 'project.json does not list this scene.'
+        : !folder ? 'The scene folder is missing.'
+        : !folder.scene ? 'scene.json is missing.'
+        : folder.scene.error ? `scene.json: ${folder.scene.error}`
+        : folder.steps.filter((step) => step.error).map((step) => `Step file ${step.id}.json: ${step.error}`)[0];
+      if (problem) { unreadable.set(sceneId, problem); continue; }
+      const entry = { scene: folder!.scene!.document as Scene, steps: folder!.steps.map((step) => step.document as Step) };
+      try {
+        this.checkAssets(validateProjectTree({ project: { ...project, sceneIds: [sceneId] }, scenes: [entry] }), records);
+        readable.push(entry);
+      } catch (error) { unreadable.set(sceneId, describeProblem(error, [entry])); }
+    }
+    const treeOf = (scenes: ProjectTree['scenes']) => validateProjectTree({ project: { ...project, sceneIds: scenes.map(({ scene }) => scene.id) }, scenes });
+    try { return { tree: treeOf(readable), unreadable }; }
+    catch {
+      // Scenes that are fine alone but clash with each other, such as by sharing a step ID: the earlier one is kept.
+      const kept: ProjectTree['scenes'] = [];
+      for (const entry of readable) {
+        try { treeOf([...kept, entry]); kept.push(entry); }
+        catch (error) { unreadable.set(entry.scene.id, `Clashes with another scene: ${describeProblem(error, [...kept, entry])}`); }
+      }
+      return { tree: treeOf(kept), unreadable };
+    }
+  }
+  /** The project's scenes that cannot be read, in its order, with their names when scene.json has one. */
+  private unreadableScenes(id: string, records: Map<string, RecordFile>, unreadable: Unreadable): UnreadableScene[] {
+    return [...unreadable].map(([sceneId, message]) => {
+      const scene = records.get(scenePath(id, sceneId))?.document as Scene | undefined;
+      return { id: sceneId, ...(scene?.name ? { name: scene.name } : {}), message };
+    });
+  }
+  private refuseUnreadable(unreadable: Unreadable, sceneId: string | undefined) {
+    const problem = sceneId ? unreadable.get(sceneId) : undefined;
+    if (problem) throw new ApiError(422, 'SCENE_UNREADABLE', `This scene's files can't be read. ${problem}`);
+  }
+  /**
+   * Writes never touch an unreadable scene: no document goes into its folder, and no new document takes one of its IDs.
+   */
+  private guardUnreadable(id: string, documents: Map<string, Document>, records: Map<string, RecordFile>, unreadable: Unreadable) {
+    if (!unreadable.size) return;
+    const taken = new Set(unreadable.keys());
+    for (const record of records.values()) if (record.sceneId && unreadable.has(record.sceneId) && record.kind !== 'asset') taken.add(record.id);
+    for (const [file, document] of documents) {
+      const sceneId = file.startsWith(`${id}/scenes/`) ? file.split('/')[2] : undefined;
+      if ((sceneId && unreadable.has(sceneId)) || (!records.has(file) && taken.has(document.id))) {
+        throw new ApiError(409, 'ID_COLLISION', 'A scene whose files can\'t be read already uses this ID.');
+      }
+    }
+  }
+  /** The project document as written: its readable scenes in their new order, its unreadable ones kept in place. */
+  private projectToWrite(id: string, project: Project, records: Map<string, RecordFile>, unreadable: Unreadable, requested?: string[]): Project {
+    const listed = (records.get(projectPath(id))?.document as Project | undefined)?.sceneIds ?? [];
+    return { ...project, sceneIds: withUnreadable(project.sceneIds, listed, unreadable, requested) };
   }
   private checkAssets(tree: ProjectTree, records: Map<string, RecordFile>, newAssets?: ReadonlyMap<string, Buffer>) {
     for (const { steps } of tree.scenes) for (const step of steps) for (const file of Object.values(step.files)) {
@@ -265,8 +377,15 @@ export class Store {
   }
   async read(id: string, sceneId?: string, stepId?: string, list?: 'scenes' | 'steps') {
     return this.lock(id, async () => {
-      const { tree, records } = await this.load(id);
-      if (list === 'scenes') return { scenes: tree.project.sceneIds.map((s) => envelope(this.require(records, scenePath(id, s)))) };
+      const { tree, records, unreadable } = await this.load(id);
+      if (list === 'scenes') {
+        // Scenes that can't be read are listed apart, with the reason, so they can still be found.
+        return {
+          scenes: tree.project.sceneIds.map((s) => envelope(this.require(records, scenePath(id, s)))),
+          unreadable: this.unreadableScenes(id, records, unreadable),
+        };
+      }
+      this.refuseUnreadable(unreadable, sceneId);
       const path = stepId ? stepPath(id, sceneId!, stepId) : sceneId ? scenePath(id, sceneId) : projectPath(id);
       const record = this.require(records, path);
       if (list === 'steps') {
@@ -298,7 +417,8 @@ export class Store {
         await this.disk.write(projectPath(id), jsonBytes(createProject(LOOSE_PROJECT_NAME, { id: LOOSE_PROJECT_ID })));
       }
       await this.reconcile(id);
-      const { tree, records } = await this.load(id);
+      const { tree, records, unreadable } = await this.load(id);
+      this.refuseUnreadable(unreadable, sceneId);
       const path = stepId ? stepPath(id, sceneId!, stepId) : sceneId ? scenePath(id, sceneId) : projectPath(id);
       const target = this.require(records, path);
       if (action !== 'createScene' && action !== 'createStep') this.match(target, revision);
@@ -306,6 +426,7 @@ export class Store {
       const entry = tree.scenes.find(({ scene }) => scene.id === sceneId);
       let resultPath = path;
       let newAssets: Map<string, Buffer> | undefined;
+      let requestedOrder: string[] | undefined;
       if (action === 'rename') {
         if (sceneId) entry!.scene = parseScene({ ...entry!.scene, name: renameInput.parse(input).name });
         else {
@@ -340,7 +461,11 @@ export class Store {
           newAssets = renderFormulaAssets(step, formulaFileIds);
         }
         entry!.steps[entry!.steps.findIndex((s) => s.id === stepId)] = step;
-      } else if (action === 'orderScenes') tree.project.sceneIds = orderInput.parse(input).ids;
+      } else if (action === 'orderScenes') {
+        // The order may leave out the scenes that can't be read: they keep their place.
+        requestedOrder = orderInput.parse(input).ids;
+        tree.project.sceneIds = requestedOrder.filter((s) => !unreadable.has(s));
+      }
       else if (action === 'orderSteps') entry!.scene.stepIds = orderInput.parse(input).ids;
       else if (action === 'delete') {
         if (stepId) {
@@ -360,6 +485,8 @@ export class Store {
       const parsed = validateProjectTree(tree);
       this.checkAssets(parsed, records, newAssets);
       const next = documents(parsed);
+      this.guardUnreadable(id, next, records, unreadable);
+      next.set(projectPath(id), this.projectToWrite(id, parsed.project, records, unreadable, requestedOrder));
       // On case-insensitive volumes, a different valid ID can alias an existing path.
       // Check every destination before any write, including parent updates.
       for (const file of next.keys()) {
@@ -387,7 +514,7 @@ export class Store {
         }
       }
       for (const record of records.values()) {
-        if (record.kind !== 'asset' && !next.has(record.path)) await this.disk.remove(record.path);
+        if (record.kind !== 'asset' && !next.has(record.path) && !(record.sceneId && unreadable.has(record.sceneId))) await this.disk.remove(record.path);
       }
       if (action === 'delete' && sceneId && !stepId) await this.disk.remove(`${id}/scenes/${sceneId}`);
       await this.reconcile(id);
@@ -425,6 +552,7 @@ export class Store {
       await this.reconcile(targetId);
       const source = await this.load(sourceId);
       const target = await this.load(targetId);
+      this.refuseUnreadable(source.unreadable, sceneId);
       const sceneRecord = this.require(source.records, scenePath(sourceId, sceneId));
       this.match(sceneRecord, revision);
       if (this.runs?.hasActiveRun(sourceId) || this.runs?.hasActiveRun(targetId)) {
@@ -433,7 +561,8 @@ export class Store {
       const entry = source.tree.scenes.find(({ scene }) => scene.id === sceneId)!;
 
       // Document IDs are unique across a project. They are kept, so a clash stops the move.
-      const taken = new Set([targetId, ...target.tree.scenes.flatMap(({ scene, steps }) => [scene.id, ...steps.map((step) => step.id)])]);
+      const taken = new Set([targetId, ...target.tree.scenes.flatMap(({ scene, steps }) => [scene.id, ...steps.map((step) => step.id)]),
+        ...target.unreadable.keys(), ...[...target.records.values()].flatMap((record) => record.sceneId && target.unreadable.has(record.sceneId) ? [record.id] : [])]);
       if ([entry.scene.id, ...entry.steps.map((step) => step.id)].some((id) => taken.has(id))) {
         throw new ApiError(409, 'ID_COLLISION', 'The project already has a scene or step with one of these IDs.');
       }
@@ -486,7 +615,7 @@ export class Store {
         for (const path of added) if (hash(await this.disk.read(`${targetId}/${path}`)) !== hash(assets.get(path)!)) throw new Error('An image copy does not match.');
         for (const [name, bytes] of files) if (hash(await this.disk.read(`${staging}/${name}`)) !== hash(bytes)) throw new Error('A copied file does not match.');
         await this.disk.rename(staging, `${targetId}/scenes/${sceneId}`);
-        await this.disk.write(projectPath(targetId), jsonBytes(nextTarget.project));
+        await this.disk.write(projectPath(targetId), jsonBytes(this.projectToWrite(targetId, nextTarget.project, target.records, target.unreadable)));
       } catch (error) {
         // The commit may have landed even if the call failed: the project's own file says.
         if (!(await this.committed(targetId, sceneId))) {
@@ -571,7 +700,7 @@ export class Store {
     const fileId = assetName(filename);
     return this.lock(id, async () => {
       await this.reconcile(id);
-      const { tree, records } = await this.load(id);
+      const { tree, records, unreadable } = await this.load(id);
       const path = `${id}/assets/${filename}`;
       const record = records.get(path);
       if (method === 'GET') {
@@ -588,13 +717,14 @@ export class Store {
       } else {
         if (!record) throw new ApiError(404, 'NOT_FOUND', 'Asset not found.');
         this.match(record, revision);
-        if (tree.scenes.some(({ steps }) => steps.some((step) => Object.values(step.files).some((file) => file.path === `assets/${filename}`)))) {
+        // A step that can't be validated may still name the image: it is kept for it too.
+        if ([...records.values()].some((r) => r.kind === 'step' && r.document && Object.values((r.document as Step).files).some((file) => file.path === `assets/${filename}`))) {
           throw new ApiError(409, 'ASSET_IN_USE', 'Remove all manifest references before deleting this asset.');
         }
         await this.disk.remove(path);
       }
       this.touch(tree);
-      await this.disk.write(projectPath(id), jsonBytes(tree.project));
+      await this.disk.write(projectPath(id), jsonBytes(this.projectToWrite(id, tree.project, records, unreadable)));
       await this.reconcile(id);
       return method === 'PUT' ? { revision: hash(bytes!) } : null;
     });

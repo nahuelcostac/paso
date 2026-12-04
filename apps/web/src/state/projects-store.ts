@@ -1,17 +1,23 @@
 import { useSyncExternalStore } from 'react';
 import { LOOSE_PROJECT_ID, isLooseProject, type Project, type Scene } from '@paso/shared';
-import { ApiClient, ApiRequestError, UnavailableError, type AgentEvent, type ProjectListItem, type WorkspaceListing } from '../lib/api';
+import { ApiClient, ApiRequestError, UnavailableError, type AgentEvent, type ProjectListItem, type UnreadableScene, type WorkspaceListing } from '../lib/api';
 import { untilNewest } from '../lib/newest';
 
 export type ProjectRow =
-  /** `sceneList` holds the scenes in order, so the sidebar can show them under the row without opening the project. */
-  | { kind: 'ok'; id: string; project: Project; revision: string; scenes: number; steps: number; sceneList: Scene[] }
+  /**
+   * `sceneList` holds the scenes in order, so the sidebar can show them under the row without opening the project.
+   * `unreadable` holds the scenes whose files can't be read, which the sidebar marks but can't open.
+   */
+  | { kind: 'ok'; id: string; project: Project; revision: string; scenes: number; steps: number; sceneList: Scene[]; unreadable: UnreadableScene[] }
   | { kind: 'error'; id: string; message: string };
 
 /** A loose diagram: one scene, with its steps, that belongs to no project. Its ID is the scene's. */
 export type LooseDiagram = { id: string; scene: Scene; revision: string; steps: number };
-/** The workspace's reserved project of loose diagrams, or null while it has none. */
-export type LooseState = { project: Project; revision: string; diagrams: LooseDiagram[] } | null;
+/**
+ * The workspace's reserved project of loose diagrams, or null while it has none. `unreadable` holds the diagrams whose
+ * files can't be read, in alphabetical order: they are shown, marked, but can't be opened.
+ */
+export type LooseState = { project: Project; revision: string; diagrams: LooseDiagram[]; unreadable: UnreadableScene[] } | null;
 
 export type StoreState = {
   /** loading: nothing known yet. ready: rows are valid. unavailable: nothing to show and no connection. */
@@ -23,6 +29,8 @@ export type StoreState = {
   rows: ProjectRow[];
   /** The loose diagrams in alphabetical order. */
   loose: LooseState;
+  /** Why the loose diagrams can't be read at all, when their reserved project itself is broken. */
+  looseError: string | null;
   /** The workspaces and the open one. Null until the first read. */
   workspaces: WorkspaceListing | null;
 };
@@ -62,7 +70,7 @@ export type ServiceEvent = {
 export class ProjectsStore {
   private eventListeners = new Set<(event: ServiceEvent) => void>();
   subscribeEvents = (listener: (event: ServiceEvent) => void) => { this.eventListeners.add(listener); return () => { this.eventListeners.delete(listener); }; };
-  private state: StoreState = { phase: 'loading', connected: false, reason: null, rows: [], loose: null, workspaces: null };
+  private state: StoreState = { phase: 'loading', connected: false, reason: null, rows: [], loose: null, looseError: null, workspaces: null };
   private listeners = new Set<() => void>();
   private socket?: WebSocket;
   private reconnectTimer?: ReturnType<typeof setTimeout>;
@@ -159,9 +167,9 @@ export class ProjectsStore {
 
   private async toRow(item: ProjectListItem): Promise<ProjectRow> {
     if ('error' in item) return { kind: 'error', id: item.id, message: item.error.message };
-    const scenes = await this.api.listScenes(item.id);
+    const { scenes, unreadable } = await this.api.sceneListing(item.id);
     const steps = scenes.reduce((total, { document }) => total + document.stepIds.length, 0);
-    return { kind: 'ok', id: item.id, project: item.document, revision: item.revision, scenes: scenes.length, steps, sceneList: scenes.map(({ document }) => document) };
+    return { kind: 'ok', id: item.id, project: item.document, revision: item.revision, scenes: scenes.length, steps, sceneList: scenes.map(({ document }) => document), unreadable };
   }
 
   /** The loose diagrams, read from the reserved project. A workspace without any has no such project yet. */
@@ -169,11 +177,24 @@ export class ProjectsStore {
     let envelope: { document: Project; revision: string };
     try { envelope = await this.api.getProject(LOOSE_PROJECT_ID); }
     catch (error) { if (error instanceof ApiRequestError && error.status === 404) return null; throw error; }
-    const scenes = await this.api.listScenes(LOOSE_PROJECT_ID);
+    const { scenes, unreadable } = await this.api.sceneListing(LOOSE_PROJECT_ID);
     const diagrams = scenes
       .map(({ document, revision }) => ({ id: document.id, scene: document, revision, steps: document.stepIds.length }))
       .sort((a, b) => byName.compare(a.scene.name, b.scene.name) || a.id.localeCompare(b.id));
-    return { project: envelope.document, revision: envelope.revision, diagrams };
+    const named = (scene: UnreadableScene) => scene.name ?? scene.id;
+    return {
+      project: envelope.document, revision: envelope.revision, diagrams,
+      unreadable: [...unreadable].sort((a, b) => byName.compare(named(a), named(b)) || a.id.localeCompare(b.id)),
+    };
+  }
+  /** The loose diagrams, or why they can't be read at all. Only a lost connection is thrown. */
+  private async readLooseOrError(): Promise<Pick<StoreState, 'loose' | 'looseError'>> {
+    try { return { loose: await this.readLoose(), looseError: null }; }
+    catch (error) {
+      if (error instanceof UnavailableError) throw error;
+      // The other projects are still shown; the loose diagrams' section says what is wrong instead of looking empty.
+      return { loose: null, looseError: error instanceof ApiRequestError ? error.message : "The loose diagrams can't be read." };
+    }
   }
   private looseVersion = 0;
   /**
@@ -187,14 +208,14 @@ export class ProjectsStore {
   }
   private async readLooseNow() {
     const version = ++this.looseVersion;
-    let loose: LooseState;
-    try { loose = await this.readLoose(); }
+    let loose: Pick<StoreState, 'loose' | 'looseError'>;
+    try { loose = await this.readLooseOrError(); }
     catch (error) {
       if (error instanceof UnavailableError) { this.release(); void this.lost(); }
       return;
     }
     if (version !== this.looseVersion || this.disposed) return;
-    this.set({ loose });
+    this.set(loose);
   }
 
   private async loadWorkspaces() {
@@ -211,11 +232,8 @@ export class ProjectsStore {
     this.loading = load;
     try {
       const looseVersion = ++this.looseVersion;
-      const [items, workspaces, loose] = await Promise.all([this.api.listProjects(), this.api.listWorkspaces(), this.readLoose().catch((error) => {
-        if (error instanceof UnavailableError) throw error;
-        // Unreadable loose diagrams do not hide the projects; the next change reads them again.
-        return null;
-      })]);
+      // Unreadable loose diagrams do not hide the projects; the next change reads them again.
+      const [items, workspaces, loose] = await Promise.all([this.api.listProjects(), this.api.listWorkspaces(), this.readLooseOrError()]);
       const rows = await Promise.all(items.map((item) => this.toRow(item).catch((error) => {
         // A project that broke between the two requests is shown as a row with its error.
         if (error instanceof ApiRequestError) return { kind: 'error', id: item.id, message: error.message } as ProjectRow;
@@ -225,7 +243,7 @@ export class ProjectsStore {
       if (this.loading !== load || this.disposed) return;
       this.attempts = 0;
       this.versions.clear();
-      this.set({ phase: 'ready', connected: true, reason: null, rows: sortRows(rows), workspaces, ...(looseVersion === this.looseVersion ? { loose } : {}) });
+      this.set({ phase: 'ready', connected: true, reason: null, rows: sortRows(rows), workspaces, ...(looseVersion === this.looseVersion ? loose : {}) });
     } catch {
       // Reading failed after the stream opened: treat it like a lost connection.
       this.release();
@@ -298,7 +316,7 @@ export class ProjectsStore {
     try {
       const { document, revision } = await this.api.createProject({ name });
       this.supersede(document.id);
-      this.setRows((rows) => [...rows.filter((row) => row.id !== document.id), { kind: 'ok', id: document.id, project: document, revision, scenes: 0, steps: 0, sceneList: [] }]);
+      this.setRows((rows) => [...rows.filter((row) => row.id !== document.id), { kind: 'ok', id: document.id, project: document, revision, scenes: 0, steps: 0, sceneList: [], unreadable: [] }]);
       return document.id;
     } catch (error) { return this.fail(error); }
   }

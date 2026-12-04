@@ -6,7 +6,7 @@ import { basename, dirname, join, resolve, sep } from 'node:path';
 import { idSchema } from '@paso/shared';
 import { z } from 'zod';
 import { ApiError, isMissing } from '../errors.js';
-import { AttachmentStore, parseAttachments, type AttachmentRef, type ImageInput, type StepAttachmentRef } from './attachments.js';
+import { AttachmentStore, documentInput, documentTypeNames, parseAttachments, type AttachmentRef, type DocumentInput, type DocumentMediaType, type ImageInput, type StepAttachmentRef } from './attachments.js';
 import { claudeAdapter, failureMessage } from './claude.js';
 import { agyAdapter } from './agy.js';
 import { codexAdapter } from './codex.js';
@@ -43,7 +43,7 @@ export type SessionManagerOptions = {
   sessionsPath: string;
   /** One file per conversation with its messages and events, for the history. Defaults to `agent-transcripts` next to the index. */
   transcriptsDir?: string;
-  /** The images attached to each conversation's messages. Defaults to `agent-attachments` next to the index. */
+  /** The images and documents attached to each conversation's messages. Defaults to `agent-attachments` next to the index. */
   attachmentsDir?: string;
   hooks?: AgentRunHooks;
   maxRunsPerProject?: number;
@@ -247,17 +247,18 @@ export class SessionManager {
   }
 
   /**
-   * Starts a run with the person's message. `attachments` are images (`{ kind: 'image', mediaType, data, name? }`, data
-   * in base64), which are checked, kept with the conversation and handed to the harness as image content, and steps of
-   * the project (`{ kind: 'step', stepId }`), which the harness gets as IDs in the turn's context.
+   * Starts a run with the person's message. `attachments` are images and documents (`{ kind: 'image' | 'document',
+   * mediaType, data, name? }`, data in base64), which are checked, kept with the conversation and handed to the harness
+   * as content of the message, and steps of the project (`{ kind: 'step', stepId }`), which the harness gets as IDs in
+   * the turn's context.
    */
   async send(id: string, text: unknown, effort?: unknown, attachments?: unknown): Promise<{ runId: string; attachments: AttachmentRef[] }> {
     await this.load();
     const items = Array.isArray(attachments) ? attachments : undefined;
-    const images = parseAttachments(items ? items.filter((item) => !isStepItem(item)) : attachments);
+    const files = parseAttachments(items ? items.filter((item) => !isStepItem(item)) : attachments);
     const stepIds = parseStepAttachments(items ? items.filter(isStepItem) : []);
-    if (typeof text !== 'string' || text.length > maxMessageChars || (!text.trim() && !images.length && !stepIds.length)) {
-      throw new ApiError(400, 'INVALID_MESSAGE', `Write a message of up to ${maxMessageChars.toLocaleString('en-US')} characters, or attach an image or a step.`);
+    if (typeof text !== 'string' || text.length > maxMessageChars || (!text.trim() && !files.length && !stepIds.length)) {
+      throw new ApiError(400, 'INVALID_MESSAGE', `Write a message of up to ${maxMessageChars.toLocaleString('en-US')} characters, or attach a file or a step.`);
     }
     if (this.closing) throw new ApiError(503, 'SERVICE_CLOSING', 'The service is shutting down.');
     const session = this.get(id);
@@ -266,15 +267,18 @@ export class SessionManager {
     }
     const adapter = this.adapters[session.harness];
     if (!adapter) throw new ApiError(422, 'HARNESS_NOT_SUPPORTED', "This agent can't be used from Paso yet.");
-    // Said before anything is sent, so the person can pick another agent or remove the images.
-    if (images.length && !adapter.acceptsImages) throw new ApiError(422, 'IMAGES_NOT_SUPPORTED', "This agent can't read images. Remove them or pick another agent.");
+    // Said before anything is sent, so the person can pick another agent or remove the files. A document the harness
+    // can't take as it is is refused, never converted into something it takes.
+    if (files.some((file) => file.kind === 'image') && !adapter.acceptsImages) throw new ApiError(422, 'IMAGES_NOT_SUPPORTED', "This agent can't read images. Remove them or pick another agent.");
+    const refused = [...new Set(files.flatMap((file) => file.kind === 'document' && !adapter.documentTypes?.includes(file.mediaType) ? [file.mediaType] : []))];
+    if (refused.length) throw documentsNotSupported(refused);
     await this.options.validateTarget(session.projectId, session.sceneId);
     // A step that is gone (deleted since it was attached) refuses the whole message: the agent is never told to work on
     // a step that is not there, and the person decides what to send instead.
     const steps = stepIds.length ? await this.resolveSteps(session.projectId, session.sceneId, stepIds) : [];
     // A continued conversation adds to its stored history, so its numbering carries on.
     await this.history(session);
-    const refs = await this.attachments.save(session.id, images);
+    const refs = await this.attachments.save(session.id, files);
     try {
       // From here to marking the session as running there is no await, so limits cannot race.
       if (!this.sessions.has(session.id)) throw new ApiError(404, 'SESSION_NOT_FOUND', "That agent session doesn't exist.");
@@ -295,9 +299,10 @@ export class SessionManager {
     const runId = randomUUID();
     session.state = 'running';
     session.run = { id: runId, controller, finished: Promise.resolve() };
-    const input = images.map((image, index): ImageInput => ({ mediaType: refs[index].mediaType, data: image.bytes.toString('base64') }));
+    const images = files.flatMap((file): ImageInput[] => file.kind === 'image' ? [{ mediaType: file.mediaType, data: file.bytes.toString('base64') }] : []);
+    const documents = files.flatMap((file): DocumentInput[] => file.kind === 'document' ? [documentInput(file)] : []);
     const kept: AttachmentRef[] = [...steps, ...refs];
-    session.run.finished = this.execute(session, runId, text, controller.signal, effort as string | undefined, kept, input);
+    session.run.finished = this.execute(session, runId, text, controller.signal, effort as string | undefined, kept, { images, documents });
     return { runId, attachments: kept };
   }
 
@@ -313,7 +318,7 @@ export class SessionManager {
     });
   }
 
-  /** One attached image of a conversation, to show it again in the history. */
+  /** One attached image or document of a conversation, to show it again in the history. */
   async attachment(id: string, attachmentId: string) {
     await this.load();
     this.get(id);
@@ -346,7 +351,8 @@ export class SessionManager {
   }
 
   /** The single place where a run starts and ends. Run hooks attach here. */
-  private async execute(session: Session, runId: string, text: string, signal: AbortSignal, effort?: string, attachments: AttachmentRef[] = [], images: ImageInput[] = []) {
+  private async execute(session: Session, runId: string, text: string, signal: AbortSignal, effort?: string, attachments: AttachmentRef[] = [], content: { images: ImageInput[]; documents: DocumentInput[] } = { images: [], documents: [] }) {
+    const { images, documents } = content;
     const context = { sessionId: session.id, runId, harness: session.harness, projectId: session.projectId, sceneId: session.sceneId };
     let terminal: AgentEvent | undefined;
     const emit = (event: AgentEvent) => {
@@ -380,6 +386,7 @@ export class SessionManager {
           const request: AgentRunRequest = {
             executable: detected.path, workDir: this.workDir, text,
             ...(images.length ? { images } : {}),
+            ...(documents.length ? { documents } : {}),
             ...(session.resumeToken && tokenPattern.test(session.resumeToken) ? { resumeToken: session.resumeToken } : {}),
             ...(session.model ? { model: session.model } : {}),
             ...(effort ? { effort } : {}),
@@ -437,9 +444,20 @@ export class SessionManager {
 /** How the history names a conversation whose first message has no text: what it carried. */
 function attachmentsTitle(attachments: AttachmentRef[]) {
   const steps = attachments.filter((item) => item.kind === 'step').length;
-  const images = attachments.length - steps;
+  const documents = attachments.filter((item) => item.kind === 'document');
+  const files = attachments.length - steps;
   if (steps) return steps === 1 ? 'Step' : `${steps} steps`;
-  return images === 1 ? 'Image' : `${images} images`;
+  if (documents.length === 1 && files === 1) return documents[0].name ?? 'Document';
+  if (documents.length === files) return `${files} documents`;
+  if (documents.length) return `${files} files`;
+  return files === 1 ? 'Image' : `${files} images`;
+}
+
+/** The message for documents the harness can't take as they are, by their types: “This agent can't read PDF documents.” */
+function documentsNotSupported(types: DocumentMediaType[]) {
+  const names = types.map((type) => documentTypeNames[type]);
+  const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names.at(-1)}` : names[0];
+  return new ApiError(422, 'DOCUMENTS_NOT_SUPPORTED', `This agent can't read ${list} documents. Remove them or pick another agent.`);
 }
 
 /** Writes a file only this user can read, through a flushed temporary file and a rename, so a crash never leaves half of it. */

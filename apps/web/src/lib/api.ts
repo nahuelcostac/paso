@@ -20,6 +20,8 @@ export class ApiRequestError extends Error {
 
 export type ProjectEnvelope = { document: Project; revision: string };
 export type ProjectListItem = ({ id: string } & ProjectEnvelope) | { id: string; error: { code: string; message: string } };
+/** A scene whose files can't be read: its ID, its name when its scene.json has one, and why. It can't be opened. */
+export type UnreadableScene = { id: string; name?: string; message: string };
 
 /** A folder of projects. `default` is the service's own folder, always listed. */
 /** `filter` is what the sidebar shows of the workspace: a project's ID, `LOOSE_PROJECT_ID`, or null for everything. */
@@ -43,18 +45,22 @@ export type DetectedHarness = {
 export type ToolTarget = { projectId?: string; sceneId?: string; stepId?: string };
 /** What the service keeps of an attached image. */
 export type ImageAttachment = { id: string; kind: 'image'; mediaType: string; size: number; name?: string };
+/** What the service keeps of an attached document: a PDF, Markdown or text file, as it was attached. */
+export type DocumentAttachment = { id: string; kind: 'document'; mediaType: string; size: number; name?: string };
 /**
  * A step a message was about, as it was when sent: its scene, its place from 1, its scene's name and its title. `id` is
  * the step's ID. The step itself is not copied.
  */
 export type StepAttachment = { id: string; kind: 'step'; sceneId: string; stepId: string; number: number; sceneName: string; title?: string };
 /** What went with a message, each kind with its own `kind`. */
-export type AgentAttachment = ImageAttachment | StepAttachment;
+export type AgentAttachment = ImageAttachment | DocumentAttachment | StepAttachment;
 /** An image on its way to the service: its bytes as base64. */
 export type OutgoingImage = { kind: 'image'; mediaType: string; data: string; name?: string };
+/** A document on its way to the service: its bytes as base64, as attached. */
+export type OutgoingDocument = { kind: 'document'; mediaType: string; data: string; name?: string };
 /** A step on its way to the service: only its ID. The service finds where it is. */
 export type OutgoingStep = { kind: 'step'; stepId: string };
-export type OutgoingAttachment = OutgoingImage | OutgoingStep;
+export type OutgoingAttachment = OutgoingImage | OutgoingDocument | OutgoingStep;
 export type AgentEvent =
   | { type: 'started' }
   /** The person's message, added by the service right after `started`. */
@@ -178,7 +184,12 @@ export class ApiClient {
   async health() { await this.request<{ status: 'ok' }>('/health'); }
   async listProjects() { return (await this.request<{ projects: ProjectListItem[] }>('/projects')).projects; }
   getProject(id: string) { return this.request<ProjectEnvelope>(`/projects/${encodeURIComponent(id)}`); }
-  async listScenes(id: string) { return (await this.request<{ scenes: Array<{ document: Scene; revision: string }> }>(`/projects/${encodeURIComponent(id)}/scenes`)).scenes; }
+  async listScenes(id: string) { return (await this.sceneListing(id)).scenes; }
+  /** The scenes that can be read, in order, and apart from them those whose files can't be. */
+  async sceneListing(id: string) {
+    const listing = await this.request<{ scenes: Array<{ document: Scene; revision: string }>; unreadable?: UnreadableScene[] }>(`/projects/${encodeURIComponent(id)}/scenes`);
+    return { scenes: listing.scenes, unreadable: listing.unreadable ?? [] };
+  }
   createProject(input: { name: string; icon?: string }) { return this.request<ProjectEnvelope>('/projects', { method: 'POST', body: input }); }
   updateProject(id: string, revision: string, input: { name?: string; icon?: string | null }) {
     return this.request<ProjectEnvelope>(`/projects/${encodeURIComponent(id)}`, { method: 'PATCH', body: input, revision });

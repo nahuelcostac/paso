@@ -143,16 +143,36 @@ describe('ProjectsStore: loose diagrams', () => {
     expect(store.getState().loose?.diagrams.map((diagram) => diagram.id)).toEqual(['second', 'first']);
   });
 
+  it('keeps the readable loose diagrams when one cannot be read, and says why when none can', async () => {
+    await post('/api/projects/_loose/scenes', { id: 'first', name: 'Primero' });
+    await post('/api/projects/_loose/scenes', { id: 'second', name: 'Segundo' });
+    await post('/api/projects/_loose/scenes/second/steps', { id: 'second-step' });
+    const stepFile = join(dataDir, '.loose', 'scenes', 'second', 'steps', 'second-step.json');
+    const step = JSON.parse(await readFile(stepFile, 'utf8'));
+    step.elements = [0, 1].map(() => ({ id: 'comb_t', type: 'rectangle', version: 1, versionNonce: 1, isDeleted: false }));
+    await writeFile(stepFile, JSON.stringify(step));
+    store.start();
+    await until(() => store.getState().loose?.unreadable.length === 1);
+    expect(store.getState().loose?.diagrams.map((diagram) => diagram.id)).toEqual(['first']);
+    expect(store.getState().loose?.unreadable).toEqual([{ id: 'second', name: 'Segundo', message: 'Step 1: Duplicate element ID "comb_t" within a step.' }]);
+    expect(store.getState().looseError).toBeNull();
+
+    await writeFile(join(dataDir, '.loose', 'project.json'), '{ not json');
+    await store.refreshLoose();
+    expect(store.getState().loose).toBeNull();
+    expect(store.getState().looseError).toEqual(expect.any(String));
+  });
+
   it('shows a rename as soon as it returns, even while a newer re-read of the loose diagrams is on its way', async () => {
     const api = new ApiClient({ baseUrl: service.url, token });
-    const list = api.listScenes.bind(api);
+    const list = api.sceneListing.bind(api);
     let armed = false;
     let calls = 0;
     let late: Promise<void> | undefined;
     let open!: () => void;
     const gate = new Promise<void>((resolve) => { open = resolve; });
     // Once armed, the rename's own re-read starts a newer one and answers first; the newer one answers only later.
-    api.listScenes = async (id) => {
+    api.sceneListing = async (id) => {
       if (id !== LOOSE_PROJECT_ID || !armed) return list(id);
       calls += 1;
       if (calls === 1) {

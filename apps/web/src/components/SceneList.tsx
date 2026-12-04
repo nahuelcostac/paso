@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react';
 import { Download, EllipsisVertical, FolderInput, Pencil, Plus, Trash2 } from 'lucide-react';
 import type { Scene } from '@paso/shared';
+import type { UnreadableScene } from '../lib/api';
 import { Dialog } from './Dialog';
 import type { DragHandlers } from './LooseRow';
 import { NameField } from './NameField';
 import { Popover, useMenuKeys } from './Popover';
+import { UnreadableRow, explainUnreadable } from './UnreadableRow';
 
 type Props = {
   /** The diagram the scenes belong to, for the list's name. */
@@ -20,6 +22,10 @@ type Props = {
   /** “Export…”: the scene as a PowerPoint or PDF file. */
   onExport?: (scene: Scene) => void;
   transfer?: SceneTransfer;
+  /** Scenes whose files can't be read. They are listed after the others, marked, and can't be opened. */
+  unreadable?: UnreadableScene[];
+  /** Shows why one of them can't be opened. */
+  onExplain?: (message: string) => void;
 };
 
 /**
@@ -69,7 +75,7 @@ export function ExportItem({ steps, onExport }: { steps: number; onExport: () =>
  * menu to rename, move or delete it. “Add scene” closes the list. Dragging a scene puts it above or below another
  * one of the list, or moves it onto another project or the loose diagrams.
  */
-export function SceneList({ diagram, scenes, currentId, busy, onSelect, onCreate, onRename, onDelete, onExport, transfer }: Props) {
+export function SceneList({ diagram, scenes, currentId, busy, onSelect, onCreate, onRename, onDelete, onExport, transfer, unreadable = [], onExplain }: Props) {
   const [menu, setMenu] = useState<{ id: string; anchor: HTMLElement } | null>(null);
   const [renaming, setRenaming] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<{ scene: Scene; error?: string; busy?: boolean } | null>(null);
@@ -127,6 +133,9 @@ export function SceneList({ diagram, scenes, currentId, busy, onSelect, onCreate
             </li>
           );
         })}
+        {unreadable.map((scene) => (
+          <UnreadableRow key={scene.id} scene={scene} kind="scene" onExplain={() => { const text = explainUnreadable(scene, 'scene'); if (onExplain) onExplain(text); else setError(text); }} />
+        ))}
         <li>
           <button type="button" className="scene-row scene-row--add" disabled={busy} onClick={onCreate}>
             <Plus className="i" aria-hidden="true" />Add scene

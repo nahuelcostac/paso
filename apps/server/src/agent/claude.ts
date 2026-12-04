@@ -232,14 +232,26 @@ function queue<T>() {
 }
 
 /**
- * The turn's one stdin line. Plain text stays a string, as before; with images the content is a list of image blocks
- * with the bytes inline as base64, then the text. Nothing in it names a file.
+ * The turn's one stdin line. Plain text stays a string, as before; with files the content is a list of image blocks,
+ * then document blocks, then the text. Bytes and text go inline; nothing in it names a file.
+ *
+ * A document is Claude's own `document` block, titled with the file's name: a PDF as a base64 source (Claude reads its
+ * text and its pages), Markdown or text as a text source. The API takes `text/plain` only for a text source, so a
+ * Markdown file goes as that, unchanged, and its title says what it is.
  */
-export function claudeInput(request: Pick<AgentRunRequest, 'text' | 'images'>) {
+export function claudeInput(request: Pick<AgentRunRequest, 'text' | 'images' | 'documents'>) {
   const images = request.images ?? [];
-  const content = images.length
+  const documents = request.documents ?? [];
+  const content = images.length || documents.length
     ? [
       ...images.map((image) => ({ type: 'image', source: { type: 'base64', media_type: image.mediaType, data: image.data } })),
+      ...documents.map((document, index) => ({
+        type: 'document',
+        source: document.mediaType === 'application/pdf'
+          ? { type: 'base64', media_type: 'application/pdf', data: document.data }
+          : { type: 'text', media_type: 'text/plain', data: document.text },
+        title: document.name ?? `Document ${index + 1}`,
+      })),
       ...(request.text ? [{ type: 'text', text: request.text }] : []),
     ]
     : request.text;
@@ -252,6 +264,8 @@ const exitGraceMs = 5000;
 export const claudeAdapter: HarnessAdapter = {
   id: 'claude',
   acceptsImages: true,
+  // `document` blocks in the stream-json message: PDF as base64, Markdown and text as text (AG-15).
+  documentTypes: ['application/pdf', 'text/markdown', 'text/plain'],
   forget: (token, workDir) => forgetClaude(token, workDir),
   run(request, signal) {
     const events = queue<AgentEvent>();
