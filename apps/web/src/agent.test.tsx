@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { startServer, type AgentEvent, type AgentRunRequest, type HarnessAdapter } from '@paso/server';
 import { App } from './App';
 import { ApiClient, type ClientConfig } from './lib/api';
-import { AgentStore } from './state/agent-store';
+import { AgentStore, acceptedFiles, attachmentsBlocked, type DraftAttachment } from './state/agent-store';
 import { fakePath, writeLauncher } from '../../server/src/agent/testing/launcher.js';
 
 // Each test starts real processes: a fake harness and the board MCP. On Windows one turn takes about 2 s, so a test
@@ -161,14 +161,17 @@ beforeEach(async () => {
   })) as unknown as typeof window.matchMedia;
 
   adapterImpl = editsStepOne();
-  const adapter: HarnessAdapter = { id: 'claude', acceptsImages: true, run: (request, signal) => { requests.push(request); return adapterImpl(request, signal); } };
+  const adapter: HarnessAdapter = {
+    id: 'claude', acceptsImages: true, documentTypes: ['application/pdf', 'text/markdown', 'text/plain'],
+    run: (request, signal) => { requests.push(request); return adapterImpl(request, signal); },
+  };
   service = await startServer({
     dataDir: join(rootDir, 'projects'), port: 0, sessionToken: token, allowedOrigins: [window.location.origin], pollIntervalMs: 80,
     harnessRegistryPath, runsDir: join(rootDir, 'runs'),
     harnessDetection: { searchPaths: [binDir], loginShell: false },
     agent: {
       workDir: join(rootDir, 'work'), sessionsPath: join(rootDir, 'state', 'sessions.json'),
-      adapters: { claude: adapter, codex: { ...adapter, id: 'codex' } },
+      adapters: { claude: adapter, codex: { ...adapter, id: 'codex', documentTypes: ['text/markdown', 'text/plain'] } },
       hooks: { afterRun: async () => { afterRun?.(); } },
     },
   });
@@ -821,8 +824,8 @@ describe('images in the chat', () => {
     const user = userEvent.setup();
     let panel = await ready();
     const picker = filePicker(panel);
-    expect(picker).toHaveAttribute('accept', 'image/png,image/jpeg,image/gif,image/webp');
-    expect(within(panel).getByRole('button', { name: 'Attach images' })).toBeEnabled();
+    expect(picker).toHaveAttribute('accept', 'image/png,image/jpeg,image/gif,image/webp,application/pdf,.pdf,text/markdown,.md,.markdown,text/plain,.txt');
+    expect(within(panel).getByRole('button', { name: 'Attach files' })).toBeEnabled();
     await user.upload(picker, [png('one.png'), png('two.png')]);
     const row = await within(panel).findByRole('list', { name: 'Attachments' }, patience);
     await waitFor(() => expect(within(row).getAllByRole('img')).toHaveLength(2), patience);
@@ -864,10 +867,10 @@ describe('images in the chat', () => {
     const panel = await ready();
     const dataTransfer = { types: ['Files'], files: [png('dropped.png')], dropEffect: 'none' };
     fireEvent.dragEnter(within(panel).getByRole('log'), { dataTransfer });
-    expect(within(panel).getByText('Drop images to attach them')).toBeInTheDocument();
+    expect(within(panel).getByText('Drop images or PDF, Markdown or text documents to attach them')).toBeInTheDocument();
     fireEvent.dragOver(within(panel).getByRole('log'), { dataTransfer });
     expect(fireEvent.drop(within(panel).getByRole('log'), { dataTransfer })).toBe(false); // Prevented: the file is not opened.
-    expect(within(panel).queryByText('Drop images to attach them')).not.toBeInTheDocument();
+    expect(within(panel).queryByText('Drop images or PDF, Markdown or text documents to attach them')).not.toBeInTheDocument();
     expect(await within(panel).findByRole('img', { name: 'dropped.png' }, patience)).toBeInTheDocument();
     // Text dragged inside the page is not taken.
     expect(fireEvent.drop(within(panel).getByRole('log'), { dataTransfer: { types: ['text/plain'], files: [] } })).toBe(true);
@@ -878,13 +881,13 @@ describe('images in the chat', () => {
     const user = userEvent.setup({ applyAccept: false });
     const panel = await ready();
     const big = new File([new Uint8Array(5 * 1024 * 1024 + 1)], 'huge.png', { type: 'image/png' });
-    await user.upload(filePicker(panel), [new File(['x'], 'notes.txt', { type: 'text/plain' }), big, png('ok.png')]);
-    expect(await within(panel).findByRole('alert', {}, patience)).toHaveTextContent('“notes.txt” isn\'t a PNG, JPEG, GIF or WebP image. “huge.png” is larger than 5 MB.');
+    await user.upload(filePicker(panel), [new File(['x'], 'notes.docx', { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), big, png('ok.png')]);
+    expect(await within(panel).findByRole('alert', {}, patience)).toHaveTextContent('“notes.docx” isn\'t a PNG, JPEG, GIF or WebP image or a PDF, Markdown or text document. “huge.png” is larger than 5 MB.');
     expect(within(draftRow(panel)!).getAllByRole('img')).toHaveLength(1);
     await user.click(within(within(panel).getByRole('alert')).getByRole('button', { name: 'Dismiss notice' }));
     await user.upload(filePicker(panel), Array.from({ length: 6 }, (_, i) => png(`n${i}.png`)));
     await waitFor(() => expect(within(draftRow(panel)!).getAllByRole('img')).toHaveLength(5), patience);
-    expect(within(panel).getByRole('alert')).toHaveTextContent('A message can have up to 5 images.');
+    expect(within(panel).getByRole('alert')).toHaveTextContent('A message can have up to 5 images and documents.');
   });
 
   it('says before sending that an agent cannot read images', async () => {
@@ -892,6 +895,95 @@ describe('images in the chat', () => {
     await store.attach('p', 's1', [png()], 'agy');
     expect(store.getState().drafts['p:s1']).toBeUndefined();
     expect(store.getState().attachNotice['p:s1']).toBe("Antigravity can't read images. Pick another agent to send them.");
+  });
+});
+
+describe('documents in the chat', () => {
+  const encoder = new TextEncoder();
+  const pdfBytes = encoder.encode('%PDF-1.4\n1 0 obj << >> endobj\n%%EOF\n');
+  const pdf = (name = 'explicación.pdf', bytes: Uint8Array<ArrayBuffer> = pdfBytes) => new File([bytes], name, { type: 'application/pdf' });
+  // Browsers often give Markdown no type: the name's ending says what it claims to be, and its content is checked.
+  const md = (name = 'notas.md', text = '# Fotosíntesis\n\nLa luz → energía.\n') => new File([encoder.encode(text)], name, { type: '' });
+  beforeEach(() => {
+    URL.createObjectURL = vi.fn(() => 'blob:test/doc');
+    URL.revokeObjectURL = vi.fn();
+  });
+  const ready = async () => {
+    const panel = await openPanel();
+    await within(panel).findByRole('heading', { name: /El problema/ }, patience);
+    return panel;
+  };
+  const filePicker = (panel: HTMLElement) => panel.querySelector<HTMLInputElement>('input[type="file"]')!;
+
+  it('attaches a PDF and a Markdown file as chips with name, type and size, and sends them as they are', async () => {
+    await call('POST', '/harnesses', { id: 'claude' });
+    const user = userEvent.setup();
+    let panel = await ready();
+    await user.upload(filePicker(panel), [pdf(), md(), md('otra.txt', 'x')]);
+    const row = await within(panel).findByRole('list', { name: 'Attachments' }, patience);
+    await waitFor(() => expect(within(row).getAllByRole('img')).toHaveLength(3), patience);
+    expect(within(row).getAllByRole('img').map((chip) => chip.getAttribute('aria-label'))).toEqual([
+      `explicación.pdf, PDF, ${pdfBytes.length} B`, 'notas.md, Markdown, 38 B', 'otra.txt, Text, 1 B',
+    ]);
+    expect(within(row).getByText('explicación.pdf')).toBeInTheDocument();
+    expect(within(row).getByText(`PDF · ${pdfBytes.length} B`)).toBeInTheDocument();
+    // × takes one off before sending.
+    await user.click(within(row).getByRole('button', { name: 'Remove otra.txt' }));
+    expect(within(row).getAllByRole('img')).toHaveLength(2);
+
+    await user.type(within(panel).getByRole('textbox', { name: 'Message to the agent' }), 'Haz una escena con esto{Enter}');
+    await waitFor(() => expect(requests).toHaveLength(1), patience);
+    expect(requests[0].documents).toEqual([
+      { mediaType: 'application/pdf', data: btoa(String.fromCharCode(...pdfBytes)), name: 'explicación.pdf' },
+      { mediaType: 'text/markdown', text: '# Fotosíntesis\n\nLa luz → energía.\n', name: 'notas.md' },
+    ]);
+    expect(requests[0].images).toBeUndefined();
+    const sent = await within(panel).findByRole('list', { name: 'Attached to this message' }, patience);
+    expect(within(sent).getByRole('img', { name: 'notas.md, Markdown, 38 B' })).toBeInTheDocument();
+
+    // The history shows them again after a reload, from what the service kept.
+    cleanup();
+    panel = await ready();
+    const replayed = await within(panel).findByRole('list', { name: 'Attached to this message' }, patience);
+    expect(within(replayed).getAllByRole('img').map((chip) => chip.getAttribute('aria-label'))).toEqual([`explicación.pdf, PDF, ${pdfBytes.length} B`, 'notas.md, Markdown, 38 B']);
+  });
+
+  it('checks documents by content, not by name, and says plainly what was left out', async () => {
+    await call('POST', '/harnesses', { id: 'claude' });
+    const user = userEvent.setup({ applyAccept: false });
+    const panel = await ready();
+    await user.upload(filePicker(panel), [
+      pdf('fake.pdf', encoder.encode('just text')),
+      new File([Uint8Array.from([0x63, 0x61, 0x66, 0xe9])], 'latin1.md', { type: 'text/markdown' }),
+      md('long.md', 'a'.repeat(256 * 1024 + 1)),
+      new File([], 'empty.txt', { type: 'text/plain' }),
+      md(),
+    ]);
+    expect(await within(panel).findByRole('alert', {}, patience)).toHaveTextContent(
+      '“long.md” is larger than 256 KB. “empty.txt” is empty. “fake.pdf” isn\'t a PDF file. “latin1.md” isn\'t UTF-8 text.');
+    expect(within(within(panel).getByRole('list', { name: 'Attachments' })).getAllByRole('img')).toHaveLength(1);
+  });
+
+  it('offers each agent only what it can read, and says why before sending anything else', async () => {
+    expect(acceptedFiles('agy')).toBe('text/markdown,.md,.markdown,text/plain,.txt');
+    expect(acceptedFiles('codex')).toBe('image/png,image/jpeg,image/gif,image/webp,text/markdown,.md,.markdown,text/plain,.txt');
+    const store = new AgentStore(new ApiClient(config), () => () => {});
+    await store.attach('p', 's1', [pdf('clase.pdf'), md()], 'codex');
+    expect(store.getState().drafts['p:s1']?.map((item) => item.kind === 'document' && item.name)).toEqual(['notas.md']);
+    expect(store.getState().attachNotice['p:s1']).toBe('Codex can\'t read PDF documents. Pick another agent to send “clase.pdf”.');
+    // Attached for Claude Code, then another agent picked: the composer says why, and the message doesn't go.
+    const drafts: DraftAttachment[] = [{ key: 'd', kind: 'document', name: 'clase.pdf', mediaType: 'application/pdf', size: 10, blob: new Blob() }];
+    expect(attachmentsBlocked('claude', drafts)).toBeUndefined();
+    expect(attachmentsBlocked('codex', drafts)).toBe("Codex can't read PDF documents. Remove them or pick another agent.");
+    expect(attachmentsBlocked('agy', drafts)).toBe("Antigravity can't read PDF documents. Remove them or pick another agent.");
+
+    await call('POST', '/harnesses', { id: 'claude' });
+    const user = userEvent.setup();
+    const panel = await ready();
+    await user.upload(filePicker(panel), [pdf()]);
+    await within(panel).findByRole('img', { name: /explicación\.pdf/ }, patience);
+    // With Claude Code the PDF stays and the message can go.
+    expect(within(panel).queryByRole('alert')).not.toBeInTheDocument();
   });
 });
 

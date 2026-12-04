@@ -45,18 +45,22 @@ export type DetectedHarness = {
 export type ToolTarget = { projectId?: string; sceneId?: string; stepId?: string };
 /** What the service keeps of an attached image. */
 export type ImageAttachment = { id: string; kind: 'image'; mediaType: string; size: number; name?: string };
+/** What the service keeps of an attached document: a PDF, Markdown or text file, as it was attached. */
+export type DocumentAttachment = { id: string; kind: 'document'; mediaType: string; size: number; name?: string };
 /**
  * A step a message was about, as it was when sent: its scene, its place from 1, its scene's name and its title. `id` is
  * the step's ID. The step itself is not copied.
  */
 export type StepAttachment = { id: string; kind: 'step'; sceneId: string; stepId: string; number: number; sceneName: string; title?: string };
 /** What went with a message, each kind with its own `kind`. */
-export type AgentAttachment = ImageAttachment | StepAttachment;
+export type AgentAttachment = ImageAttachment | DocumentAttachment | StepAttachment;
 /** An image on its way to the service: its bytes as base64. */
 export type OutgoingImage = { kind: 'image'; mediaType: string; data: string; name?: string };
+/** A document on its way to the service: its bytes as base64, as attached. */
+export type OutgoingDocument = { kind: 'document'; mediaType: string; data: string; name?: string };
 /** A step on its way to the service: only its ID. The service finds where it is. */
 export type OutgoingStep = { kind: 'step'; stepId: string };
-export type OutgoingAttachment = OutgoingImage | OutgoingStep;
+export type OutgoingAttachment = OutgoingImage | OutgoingDocument | OutgoingStep;
 export type AgentEvent =
   | { type: 'started' }
   /** The person's message, added by the service right after `started`. */

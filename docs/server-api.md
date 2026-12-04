@@ -327,8 +327,8 @@ All routes need the session token. Errors and messages are in English, written f
 | POST | `/agent/sessions` | `{ harness, projectId, sceneId?, model? }`, returns 201 with the session. The project and scene must exist. |
 | GET | `/agent/sessions` | `{ sessions }`, newest first. `?projectId=` filters. |
 | GET, DELETE | `/agent/sessions/:id` | Read, or delete (204): it stops a running turn, and the conversation's history goes, in Paso and in the harness's own copy (see History). |
-| POST | `/agent/sessions/:id/messages` | `{ text, effort?, attachments? }` (text of up to 32,000 characters; it may be empty when there are images or steps). Returns 202 `{ runId, attachments }`; the answer arrives as events. `effort` is the reasoning level for this message only (see below); 400 `INVALID_EFFORT` if the harness does not have it. `attachments` are images and steps (see Images and Steps). |
-| GET | `/agent/sessions/:id/attachments/:attachmentId` | The bytes of an attached image, with its own image type, `Content-Disposition: attachment`, `nosniff` and a `sandbox` CSP. 404 for an unknown ID. |
+| POST | `/agent/sessions/:id/messages` | `{ text, effort?, attachments? }` (text of up to 32,000 characters; it may be empty when there are images, documents or steps). Returns 202 `{ runId, attachments }`; the answer arrives as events. `effort` is the reasoning level for this message only (see below); 400 `INVALID_EFFORT` if the harness does not have it. `attachments` are images, documents and steps (see Images, Documents and Steps). |
+| GET | `/agent/sessions/:id/attachments/:attachmentId` | The bytes of an attached image or document, with its own type (`text/markdown` and `text/plain` with `charset=utf-8`), `Content-Disposition: attachment`, `nosniff` and a `sandbox` CSP. 404 for an unknown ID. |
 | POST | `/agent/sessions/:id/cancel` | `{ cancelled }`. Stops the run and its whole process tree. Idempotent. |
 | POST | `/agent/sessions/:id/resume` | Reopens a stored session, for example after a restart. 409 if it never reached the harness. Sending resumes it too. |
 | GET | `/agent/sessions/:id/events?after=N` | `{ events, next }`. The conversation's history: up to the last 5,000 events, without `text_delta` (each `text` repeats them), kept across restarts. |
@@ -358,9 +358,9 @@ base64, at most 5 MB decoded, and `name` is only shown (its last path segment,
 up to 120 characters). The service checks all of it again, whatever the client
 did: the bytes must carry that type's signature (400 `INVALID_ATTACHMENT`
 otherwise, also for any other kind or type), each image at most 5 MB (413
-`ATTACHMENT_TOO_LARGE`), at most five (400 `TOO_MANY_ATTACHMENTS`). This route
-accepts a body large enough for five of the largest images; other JSON routes
-keep `maxJsonBytes`. A harness that cannot take images refuses the message
+`ATTACHMENT_TOO_LARGE`), at most five images and documents together (400
+`TOO_MANY_ATTACHMENTS`). This route accepts a body large enough for 25 MB of
+files in base64; other JSON routes keep `maxJsonBytes`. A harness that cannot take images refuses the message
 before anything is stored or sent (422 `IMAGES_NOT_SUPPORTED`); Claude Code and
 Codex take them. Antigravity does not: its print-mode stream input takes text
 blocks only (`agy` 1.5.16 rejects an image block), so the paperclip is disabled
@@ -376,6 +376,55 @@ data } }`) before the text in its `stream-json` stdin message, and Codex gets
 used). Nothing about where they are stored is handed to the harness, and the
 agent still has only the board tools. The images leave the machine only inside
 the harness's own request to its model.
+
+**Documents.** A message may carry documents in `attachments` too, each
+`{ kind: "document", mediaType, data, name? }`: `mediaType` is
+`application/pdf`, `text/markdown` or `text/plain`, `data` the file's bytes in
+base64, and `name` is only shown and used as the document's title for the
+model (its last path segment, up to 120 characters). **Paso does not process a
+document**: it never extracts text from a PDF or converts one type into
+another. It checks the content, whatever the declared type or the name says: a
+PDF must start with `%PDF-`, and Markdown and text must be valid UTF-8 with no
+NUL character (400 `INVALID_ATTACHMENT`, with a message naming the file, also
+for an empty file or any other type). Markdown and text can't be told apart by
+content, so the declared one of the two is kept.
+
+Limits, each with a 413 `ATTACHMENT_TOO_LARGE` that names the file or the
+limit:
+
+| Limit | Value | Why |
+| --- | --- | --- |
+| PDF | 10 MB each | It goes whole, in base64, in the harness's request. Claude's API takes requests up to 32 MB; 10 MB leaves room for the rest of the message. |
+| Markdown or text | 256 KB each | The model reads it whole: about 64,000 tokens. |
+| Markdown and text together | 512 KB per message | About 130,000 tokens: within a model's context with room for the board. Codex also refuses a turn whose input is over its own maximum length (“Input exceeds the maximum length of …”, a limit not measured here). |
+| Files | 5 per message, images and documents together | As for images. |
+| All files | 25 MB per message | Five of the largest images, as before; the body limit of the route is unchanged. |
+
+Each harness takes documents only through its own input, as content of the
+message; a type it can't take is refused before anything is stored or sent
+(422 `DOCUMENTS_NOT_SUPPORTED`, “This agent can't read PDF documents. Remove
+them or pick another agent.”), and the app does not offer it. Checked with the
+installed versions:
+
+| Harness | PDF | Markdown, text | How it gets them |
+| --- | --- | --- | --- |
+| Claude Code 2.1.335 | Yes | Yes | `document` content blocks in the `stream-json` stdin message, after the images and before the text, titled with the file's name: a PDF as `{ type: "base64", media_type: "application/pdf", data }`, Markdown and text as `{ type: "text", media_type: "text/plain", data }` (the API refuses `text/markdown` for a text source, so Markdown goes as the same text, unchanged). |
+| Codex 0.166.0 | No | Yes | `turn/start` takes `text`, `image` (URL or uploaded file ID), `audio` and items that name a path (`localImage`, `localAudio`, `mention`, `skill`). There is no document item. Markdown and text go as `text` items before the person's text, each the file's text unchanged between `<document name="…" type="…">` and `</document>`. |
+| Antigravity 1.5.24 | No | Yes | Print mode's `stream-json` input takes text blocks only: a `document` or `image` block ends the turn with `content block type "document" is not supported (only "text")`. Markdown and text go as text blocks of their own, framed like Codex's. |
+
+Paths are never used: Codex's `mention`/`localImage` and any other
+input that names a file would let the agent's tools or the harness open
+something on disk, so they are not an option. `agy acp` reports
+`promptCapabilities.embeddedContext`, so an ACP adapter could pass a PDF as an
+embedded resource, without a path; Paso's Antigravity adapter uses print mode
+(see Antigravity policy and protocol), so that is left for a later decision.
+The documents leave the machine only inside the harness's own request to its
+model, and the agent still has only the board tools.
+
+A resumed conversation does not send earlier images or documents again: the
+harness keeps them in its own copy of the conversation (Claude Code's
+transcript, Codex's thread, agy's conversation), and Paso keeps its own only
+to show them in the history.
 
 **Steps.** A message may also name steps of the project in `attachments`,
 each `{ kind: "step", stepId }`, up to 50 (400 `TOO_MANY_STEPS`); a step named
@@ -496,9 +545,9 @@ scene, model, resume token, `title` and `turns`. The history of each
 conversation, its events with the person's messages and the agent's text,
 tool names, targets and outcomes, is one file in `agent-transcripts/` next to
 the index (mode 0600 in a 0700 folder, written through a flushed temporary file
-and a rename), never inside a project folder. Attached images are kept the
-same way in `agent-attachments/<session>/<id>.<ext>` next to the index, so the
-history can show them again; the folder of a conversation that was not kept
+and a rename), never inside a project folder. Attached images and documents are kept the
+same way in `agent-attachments/<session>/<id>.<ext>` next to the index (`.pdf`,
+`.md`, `.txt` for documents), so the history can show them again; the folder of a conversation that was not kept
 (one that never reached the harness before a restart) is deleted at the next
 start. Tool arguments and results,
 harness output and the service token are never in it. Only conversations that
@@ -506,7 +555,7 @@ reached the harness are kept; the oldest idle ones go when there are more than
 200, with their history.
 
 Deleting a conversation removes it from the index, deletes its history file
-and its images, and deletes the harness's own copy of it: Claude Code's transcript
+and its images and documents, and deletes the harness's own copy of it: Claude Code's transcript
 (`<config>/projects/<working directory>/<token>.jsonl` and the folder of the
 same name, where `<config>` is `CLAUDE_CONFIG_DIR` or `~/.claude`) and Codex's
 rollout in Paso's own Codex home (`codex-home/sessions/**/…-<token>.jsonl`),
@@ -609,7 +658,7 @@ creation reports no tool inventory either, so it proves no more; print mode
 matches the Claude Code adapter (one process, `stream-json`, the same process
 tree handling) and agy's headless mode denies, without asking anyone, any tool
 that needs a permission Paso did not grant. ACP's advantage is images, which
-print mode refuses.
+print mode refuses, and embedded resources (see Documents).
 
 **The policy is an agy custom agent** that Paso writes, on every turn, to its
 own workspace, `agy-workspace/.agents/agents/paso-board.md` next to the agent
@@ -750,9 +799,11 @@ Antigravity policy and protocol.
 (`agent/testing/fake-claude.mjs`), so they pass without Claude Code: event
 normalization, split and malformed output, cancel, crash, hang, resume, exact
 arguments, secrets absent from arguments and logs, and process-tree cleanup.
-`attachments.test.ts` covers images: the exact stdin content blocks, no path in
-what the harness gets, storage, mode and location, validation, refusal by a
-harness without images, and deletion.
+`attachments.test.ts` covers images and documents: the exact stdin content
+blocks (Claude Code's `image` and `document` blocks, Codex's and Antigravity's
+text items), no path in what the harness gets, storage, mode and location, the
+history after a restart, validation by content and the limits, refusal by a
+harness that can't take a type, and deletion.
 `steps.test.ts` covers steps: the IDs in the turn context and the
 instructions of Claude Code, Codex and Antigravity, no path or title in what the harness
 gets, the history after a restart, and refusal of a deleted step, one of another

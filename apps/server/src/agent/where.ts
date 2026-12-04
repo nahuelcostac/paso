@@ -20,3 +20,12 @@ export function describeSteps(steps: { sceneId: string; stepId: string }[] | und
   return ` The person attached ${one ? 'a step' : `${steps.length} steps`} to this message: ${list}. ` +
     `Work on ${one ? 'that step' : 'those steps'} with the board tools, and leave the other steps as they are unless the message asks for more.`;
 }
+
+/**
+ * A Markdown or text document for a harness whose input takes text only (Codex, Antigravity): the file's text exactly
+ * as attached, between lines that name it, so the model can tell where it starts and ends and what it is called.
+ */
+export function textDocument(document: { mediaType: string; text: string; name?: string }, index: number) {
+  const name = JSON.stringify(document.name ?? `Document ${index + 1}`);
+  return `<document name=${name} type="${document.mediaType}">\n${document.text}\n</document>`;
+}

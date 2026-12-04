@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { ImageOff, X } from 'lucide-react';
+import { FileText, ImageOff, X } from 'lucide-react';
 
 /**
  * One chip of an attachments row: what goes with a message, in the composer and in the conversation. Each kind has its
- * own look and keeps the row, its order and its remove button: an image is a thumbnail, a Studio step a chip with its
- * number, its scene and its title.
+ * own look and keeps the row, its order and its remove button: an image is a thumbnail, a document a card with its
+ * name, type and size, a Studio step a chip with its number, its scene and its title.
  */
 export type AttachmentItem = {
   key: string;
@@ -14,6 +14,14 @@ export type AttachmentItem = {
   /** An image's picture. Absent while it loads; `failed` when it couldn't be read. */
   src?: string;
   failed?: boolean;
+} | {
+  key: string;
+  kind: 'document';
+  /** The file's name. */
+  label: string;
+  /** Its type in a word (“PDF”, “Markdown”, “Text”) and its size (“1.2 MB”). */
+  type: string;
+  size: string;
 } | {
   key: string;
   kind: 'step';
@@ -44,6 +52,20 @@ function StepChip({ item }: { item: Extract<AttachmentItem, { kind: 'step' }> })
     : <span className="attachment__step" role="img" aria-label={item.label} title={item.label}>{body}</span>;
 }
 
+/** A document: its icon, its name, and its type and size under it. Paso never opens or reads it. */
+function DocumentChip({ item }: { item: Extract<AttachmentItem, { kind: 'document' }> }) {
+  const described = `${item.label}, ${item.type}, ${item.size}`;
+  return (
+    <span className="attachment__doc" role="img" aria-label={described} title={described}>
+      <span className="attachment__icon" aria-hidden="true"><FileText className="i" /></span>
+      <span className="attachment__text" aria-hidden="true">
+        <span className="attachment__name">{item.label}</span>
+        <span className="attachment__meta">{item.type} · {item.size}</span>
+      </span>
+    </span>
+  );
+}
+
 /** A row of attachments. With `onRemove` each chip has an × to take it off the message. */
 export function AttachmentRow({ items, label, onRemove, className }: {
   items: AttachmentItem[]; label: string; onRemove?: (key: string) => void; className?: string;
@@ -54,6 +76,7 @@ export function AttachmentRow({ items, label, onRemove, className }: {
       {items.map((item) => (
         <li key={item.key} className={`attachment attachment--${item.kind}`} data-missing={(item.kind === 'step' && item.missing) || undefined} title={item.kind === 'image' ? item.label : undefined}>
           {item.kind === 'step' ? <StepChip item={item} />
+            : item.kind === 'document' ? <DocumentChip item={item} />
             : item.src ? <img src={item.src} alt={item.label} draggable={false} />
               : <span className="attachment__empty" role="img" aria-label={item.failed ? `${item.label} (couldn't be loaded)` : item.label}>
                 {item.failed && <ImageOff className="i" aria-hidden="true" />}
