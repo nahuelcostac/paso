@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "triangle",
+  "name": "Einthoven's triangle",
+  "stepIds": [
+    "t1-electrodes",
+    "t2-lead-i",
+    "t3-lead-ii",
+    "t4-lead-iii",
+    "t5-law"
+  ]
+}

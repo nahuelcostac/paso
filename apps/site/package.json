@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc",
-    "render": "node scripts/render-demo.mjs"
+    "render": "node scripts/render-demo.mjs",
+    "render:agent": "node scripts/render-agent-demo.mjs"
   },
   "dependencies": {
     "@paso/shared": "workspace:*"

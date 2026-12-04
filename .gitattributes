@@ -1,2 +1,3 @@
-# The demo scenes are fingerprinted byte for byte (apps/site/scripts/demo-source.mjs): no line-ending conversion on checkout.
+# The demo scenes and the agent demo's runs are fingerprinted byte for byte (apps/site/scripts/demo-source.mjs): no line-ending conversion on checkout.
 apps/site/demo/** -text
+apps/site/agent/** -text

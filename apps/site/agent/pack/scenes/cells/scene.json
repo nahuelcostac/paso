@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "cells",
+  "name": "Battery packs",
+  "stepIds": [
+    "p1-cell",
+    "p2-series",
+    "p3-parallel",
+    "p4-both",
+    "p5-ebike"
+  ]
+}

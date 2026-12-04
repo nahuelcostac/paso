@@ -1,0 +1,251 @@
+{
+  "description": "How the agent demo changed two attached steps of the Batteries scene (demo/batteries), giving agent/batteries: every board tool call, in order, with its arguments, as Paso's MCP server (apps/mcp) received it. The service started with a copy of demo/batteries.",
+  "start": "demo/batteries",
+  "revisions": "Each call that changes a step takes the step’s revision. In this record it is always the revision returned by an earlier call (result.revision) on the same step, reads included, so a replay must pass the revision its own earlier call returned instead of the recorded one.",
+  "calls": [
+    {
+      "tool": "read_scene",
+      "arguments": {
+        "projectId": "batteries",
+        "sceneId": "lithium-ion"
+      },
+      "result": {
+        "revision": "5f7d817394817194f00ac0c9148ae65c22eb93b58e9d2febefdaac79d494f29f"
+      }
+    },
+    {
+      "tool": "read_step",
+      "arguments": {
+        "projectId": "batteries",
+        "sceneId": "lithium-ion",
+        "stepId": "b3-discharge"
+      },
+      "result": {
+        "revision": "761f7895b3075978e51ce152fc3fc827bef41198113954ed14f6936a7bd09960"
+      }
+    },
+    {
+      "tool": "read_step",
+      "arguments": {
+        "projectId": "batteries",
+        "sceneId": "lithium-ion",
+        "stepId": "b5-charge"
+      },
+      "result": {
+        "revision": "e1d1a064e2cdbf73a4175eb1da815059212ec80c7f422fd92efb06e68f997e23"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "batteries",
+        "sceneId": "lithium-ion",
+        "stepId": "b3-discharge",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "iPos",
+            "x": 792,
+            "y": -17,
+            "width": 10,
+            "height": 10,
+            "opacity": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "iDevR",
+            "x": 607,
+            "y": -96,
+            "width": 10,
+            "height": 10,
+            "opacity": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "iDevL",
+            "x": 282,
+            "y": -96,
+            "width": 10,
+            "height": 10,
+            "opacity": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "iNeg",
+            "x": 97,
+            "y": -17,
+            "width": 10,
+            "height": 10,
+            "opacity": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "arrow",
+            "id": "iRight",
+            "fromId": "iPos",
+            "toId": "iDevR",
+            "strokeColor": "#c2255c",
+            "strokeWidth": 3
+          },
+          {
+            "type": "arrow",
+            "id": "iLeft",
+            "fromId": "iDevL",
+            "toId": "iNeg",
+            "strokeColor": "#c2255c",
+            "strokeWidth": 3
+          },
+          {
+            "type": "text",
+            "id": "iLbl",
+            "x": 690,
+            "y": -128,
+            "text": "current (I)",
+            "fontSize": 20,
+            "strokeColor": "#c2255c"
+          }
+        ],
+        "revision": "761f7895b3075978e51ce152fc3fc827bef41198113954ed14f6936a7bd09960"
+      },
+      "result": {
+        "revision": "c2a030921543b41dbd671fb4afe501b5465aa19f21a12478e4f34a0e40cb5f27"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "batteries",
+        "sceneId": "lithium-ion",
+        "stepId": "b3-discharge",
+        "elements": [
+          {
+            "type": "text",
+            "id": "iNote",
+            "x": 960,
+            "y": 360,
+            "fontSize": 20,
+            "strokeColor": "#c2255c",
+            "text": "The current (I) is drawn the other way:\nout of +, through the phone, into −.\nElectrons are negative, so they move\nagainst it."
+          }
+        ],
+        "revision": "c2a030921543b41dbd671fb4afe501b5465aa19f21a12478e4f34a0e40cb5f27"
+      },
+      "result": {
+        "revision": "a43b7ac71459ee8d6536980cb49c973cc0a29e585dee5b16e75b29d51c302a3e"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "batteries",
+        "sceneId": "lithium-ion",
+        "stepId": "b5-charge",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "iNeg",
+            "x": 97,
+            "y": -17,
+            "width": 10,
+            "height": 10,
+            "opacity": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "iDevL",
+            "x": 282,
+            "y": -96,
+            "width": 10,
+            "height": 10,
+            "opacity": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "iDevR",
+            "x": 607,
+            "y": -96,
+            "width": 10,
+            "height": 10,
+            "opacity": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "iPos",
+            "x": 792,
+            "y": -17,
+            "width": 10,
+            "height": 10,
+            "opacity": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "arrow",
+            "id": "iLeft",
+            "fromId": "iNeg",
+            "toId": "iDevL",
+            "strokeColor": "#c2255c",
+            "strokeWidth": 3
+          },
+          {
+            "type": "arrow",
+            "id": "iRight",
+            "fromId": "iDevR",
+            "toId": "iPos",
+            "strokeColor": "#c2255c",
+            "strokeWidth": 3
+          },
+          {
+            "type": "text",
+            "id": "iLbl",
+            "x": 690,
+            "y": -128,
+            "text": "current (I)",
+            "fontSize": 20,
+            "strokeColor": "#c2255c"
+          }
+        ],
+        "revision": "e1d1a064e2cdbf73a4175eb1da815059212ec80c7f422fd92efb06e68f997e23"
+      },
+      "result": {
+        "revision": "276a920e00af170b76ae8d8701f31c35bfda7c8623671022561bedcf7c0349af"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "batteries",
+        "sceneId": "lithium-ion",
+        "stepId": "b5-charge",
+        "elements": [
+          {
+            "type": "text",
+            "id": "iNote",
+            "x": 960,
+            "y": 340,
+            "fontSize": 20,
+            "strokeColor": "#c2255c",
+            "text": "The current (I) runs the other way:\nthe charger pushes it into +\nand takes it out of −."
+          }
+        ],
+        "revision": "276a920e00af170b76ae8d8701f31c35bfda7c8623671022561bedcf7c0349af"
+      },
+      "result": {
+        "revision": "538ab8fea2d75dd3ae86c287f4dfd1aca8f5d87e9be0e124f59de6623325549f"
+      }
+    }
+  ]
+}

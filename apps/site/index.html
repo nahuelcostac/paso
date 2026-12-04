@@ -32,6 +32,7 @@
         <a class="brand" href="./" aria-label="Paso, home"><!--brand-mark--><span class="brand__name">Paso</span></a>
         <nav class="top__nav" aria-label="Site">
           <a href="#demo">Demo</a>
+          <a href="#agent">Agent</a>
           <a href="#facts">Facts</a>
           <a href="https://github.com/nahuelcostac/paso">GitHub</a>
         </nav>
@@ -95,6 +96,71 @@
           </div>
           <p class="player__note" data-note></p>
         </div>
+      </section>
+
+      <section class="agent-demo wrap" id="agent" aria-labelledby="agent-title">
+        <div class="section-head">
+          <p class="eyebrow">Agent</p>
+          <h2 id="agent-title">Ask an agent for a change</h2>
+          <p>Pick a request and send it. The agent says what it will do, works through Paso’s board tools, and each change lands on the canvas as it makes it. Undo takes the whole run back.</p>
+        </div>
+        <div class="studio" data-agent-demo>
+          <section class="agent" aria-label="Agent chat">
+            <div class="agent__head">
+              <h3 class="agent__target" data-agent-target><span class="agent__title">The whole project</span></h3>
+              <span class="agent__badge">Recorded demo</span>
+            </div>
+            <div class="agent__log" role="log" aria-label="Conversation with the agent" data-agent-log></div>
+            <fieldset class="requests">
+              <legend class="requests__legend">Pick a request</legend>
+              <label class="request"><input type="radio" name="agent-request" value="scratch" checked /><span>From scratch</span></label>
+              <label class="request"><input type="radio" name="agent-request" value="steps" /><span>Change two steps</span></label>
+              <label class="request"><input type="radio" name="agent-request" value="file" /><span>From a handout</span></label>
+              <label class="request"><input type="radio" name="agent-request" value="image" /><span>From a sketch</span></label>
+            </fieldset>
+            <div class="composer">
+              <div data-agent-attachments></div>
+              <p class="composer__input" data-agent-request>Explain how an ECG reads the heart, step by step.</p>
+              <div class="composer__foot">
+                <span class="composer__agent">Your own agent</span>
+                <span class="spacer"></span>
+                <button type="button" class="composer__send" aria-label="Send" title="Send" data-agent-send disabled>
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+          <div class="board">
+            <div class="board__screen" tabindex="0" role="group" aria-roledescription="canvas" aria-label="Canvas" aria-describedby="board-text" data-board-screen>
+              <div class="board__paper" data-board-paper></div>
+              <div class="board__stage" data-board-stage></div>
+              <p class="board__empty" data-board-empty>This project has no scenes yet.</p>
+              <div class="agent-working board__pill" data-board-pill hidden>
+                <span class="agent-working__pulse" aria-hidden="true"></span>
+                <span class="board__pill-text" data-board-pill-text>Your agent is thinking</span>
+                <span class="chip chip--agent" data-board-pill-chip hidden></span>
+                <button type="button" class="icon-btn" aria-label="Stop" title="Stop" data-board-stop>
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="5" y="5" rx="2"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="board__bar">
+              <span class="board__scene" data-board-scene>No scenes yet</span>
+              <div class="board__steps" role="group" aria-label="Steps" data-board-steps></div>
+              <span class="board__title" data-board-title></span>
+            </div>
+            <p class="sr-only" id="board-text" data-board-text></p>
+          </div>
+          <dialog class="dialog" aria-labelledby="undo-title" data-agent-undo>
+            <h3 class="dialog__title" id="undo-title">Undo this run?</h3>
+            <ul class="dialog__list" data-undo-lines></ul>
+            <div class="dialog__actions">
+              <button type="button" class="btn btn--soft btn--sm" data-undo-cancel>Cancel</button>
+              <button type="button" class="btn btn--soft btn--sm" data-undo-confirm>Undo run</button>
+            </div>
+          </dialog>
+        </div>
+        <p class="agent-demo__note">A recorded demo: no model runs on this page, and nothing you pick is sent anywhere. Each run was recorded once through Paso’s real board tools, and the scenes it makes are in the repository. In the app, your own agent (Claude Code, Codex or Antigravity) does the work, on your computer.</p>
       </section>
 
       <section class="class wrap" aria-labelledby="class-title">

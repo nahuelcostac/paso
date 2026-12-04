@@ -6,7 +6,7 @@ Each folder is an ordinary Paso project ([docs/data-format.md](../../../docs/dat
 | --- | --- | --- | --- |
 | `model-vs-agent` | Model vs agent | 15 | Yes |
 | `batteries` | Batteries (inside a lithium-ion cell) | 8 | Yes |
-| `ecg` | ECG (how an ECG reads the heart) | 8 | Not yet |
+| `ecg` | ECG (how an ECG reads the heart) | 8 | In the agent demo, drawn from scratch ([agent/README.md](../agent/README.md)) |
 
 - **Model vs agent** is an English translation of the author's own scene, with its element IDs, layout and cameras kept. The chip icon is a new drawing made for the site.
 - **Batteries** and **ECG** were drawn by an AI agent through Paso's board tools ([docs/mcp.md](../../../docs/mcp.md)), on a running Paso service.
@@ -20,4 +20,4 @@ Each folder is an ordinary Paso project ([docs/data-format.md](../../../docs/dat
 - `setup` is the one service request that made the empty project. The board tools can't create projects.
 - `calls` lists every board tool call, in order, with its arguments as sent and the revision it returned.
 
-Each write passes the step's revision. In the record that is the revision an earlier call returned, so a replay passes the revision its own earlier call returned instead. Labels and formulas get new IDs from the service on each run. Everything else comes out the same: `src/demo.test.ts` replays the record through the compiled MCP server into a temporary service and compares the result with `ecg/`.
+Each write passes the step's revision. In the record that is the revision an earlier call returned, so a replay passes the revision its own earlier call returned instead. Labels and formulas get new IDs from the service on each run. Everything else comes out the same: `src/agent/agent.test.ts` replays the record through the compiled MCP server into a temporary service and compares the result with `ecg/`. The agent demo plays this record as its “From scratch” request.

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "leads",
+  "name": "ECG leads",
+  "createdAt": "2026-12-04T22:40:18.801Z",
+  "updatedAt": "2026-12-04T22:40:19.347Z",
+  "sceneIds": [
+    "triangle"
+  ]
+}
