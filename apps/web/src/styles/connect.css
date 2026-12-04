@@ -1,0 +1,57 @@
+/* Settings › “Connect an agent…”: a new credential's name, the configuration to paste into each harness, shown once,
+   and the agents connected so far, each renamed or revoked in its row. The harness choice is a segmented control as in
+   “Export…”; commands and configuration are the system monospace in a raised field, with Copy beside them. */
+.dialog--connect { width: min(560px, 100%); max-height: calc(100vh - 2 * var(--space-4)); display: flex; flex-direction: column; overflow: hidden auto; }
+.dialog--connect .dialog__actions { position: sticky; bottom: 0; margin-top: auto; padding-top: var(--space-4); }
+.dialog--connect > .dialog__text { margin-bottom: var(--space-1); }
+.connect__warning { margin-top: var(--space-3); }
+.connect__warning code, .connect__where code { font-family: var(--font-mono); font-size: var(--text-12); }
+.connect__heading { margin: var(--space-5) 0 var(--space-2); color: var(--ink-2); font-size: var(--text-12); font-weight: var(--weight-semibold); }
+.connect__form { margin-top: var(--space-4); }
+.connect__label { display: block; margin-bottom: var(--space-2); color: var(--ink-2); font-size: var(--text-12); font-weight: var(--weight-semibold); }
+.connect__row { display: flex; gap: var(--space-2); }
+.connect__input {
+  flex: 1; min-width: 0; height: var(--control-h); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-md);
+  background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow-sm); color: var(--ink);
+}
+.connect__input::placeholder { color: var(--ink-3); }
+.connect__input:focus-visible { box-shadow: inset 0 0 0 1px var(--accent-line), var(--focus-ring); outline: none; }
+.connect__created { margin-top: var(--space-2); }
+.connect__harnesses {
+  display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; border-radius: var(--radius-md); width: fit-content; max-width: 100%;
+  background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.connect__harness {
+  position: relative; display: inline-flex; align-items: center; height: var(--control-h-sm); padding: 0 10px; cursor: pointer;
+  border-radius: calc(var(--radius-md) - 2px); color: var(--ink-2); font-weight: var(--weight-medium);
+}
+.connect__harness input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.connect__harness:hover { background: var(--surface-sunken); color: var(--ink); }
+.connect__harness:has(input:checked) { background: var(--accent-soft); color: var(--ink); }
+.connect__harness:has(input:focus-visible) { box-shadow: var(--focus-ring); }
+.connect__step { margin-top: var(--space-3); }
+.connect__where { margin-bottom: var(--space-2); color: var(--ink-2); line-height: var(--leading-ui); }
+.connect__snippet { position: relative; }
+.connect__code {
+  margin: 0; padding: var(--space-3) 92px var(--space-3) var(--space-3); max-height: 220px; overflow: auto; border-radius: var(--radius-md);
+  background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink);
+  font-family: var(--font-mono); font-size: var(--text-12); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere;
+  scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
+}
+.connect__code:focus-visible { box-shadow: inset 0 0 0 1px var(--accent-line), var(--focus-ring); outline: none; }
+.connect__copy { position: absolute; top: var(--space-2); right: var(--space-2); height: var(--control-h-sm); padding: 0 10px; }
+.connect__note { display: flex; gap: var(--space-2); margin-top: var(--space-3); color: var(--ink-2); font-size: var(--text-12); line-height: var(--leading-ui); }
+.connect__note svg.i { flex: none; width: 14px; height: 14px; margin-top: 1px; color: var(--muted); }
+.connect__done { display: flex; justify-content: flex-end; margin-top: var(--space-3); }
+.connect__empty { color: var(--ink-3); }
+.connect__agents { list-style: none; margin: 0; padding: 0; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px var(--line); }
+.connect__agent { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-height: 48px; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); }
+.connect__agent + .connect__agent { border-top: var(--border); }
+.connect__agent-main { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, max-content) auto; column-gap: var(--space-2); align-items: center; }
+.connect__agent-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--weight-medium); }
+.connect__agent-meta { grid-column: 1 / -1; color: var(--ink-3); font-size: var(--text-12); }
+.connect__agent-actions { display: flex; flex: none; }
+.connect__rename { flex: 1; display: flex; align-items: flex-start; gap: var(--space-2); min-width: 0; }
+.connect__rename .namefield { flex: 1; margin-top: 7px; }
+.connect__revoke { flex-basis: 100%; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-1) 0; color: var(--ink-2); }
+.connect__revoke-actions { display: flex; justify-content: flex-end; gap: var(--space-2); }

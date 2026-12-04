@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ClipboardEv
 import { ArrowUp, Eye, FilePlus, History, LoaderCircle, Paperclip, Pencil, Square, SquarePen, Trash2, TriangleAlert, Undo2, X } from 'lucide-react';
 import type { Scene } from '@paso/shared';
 import { ApiRequestError, UnavailableError, type AgentAttachment, type AgentSessionInfo, type HarnessId, type RunSummary, type UndoPlan, type UndoWarning } from '../lib/api';
-import { formatBytes, formatSteps } from '../lib/format';
+import { formatBytes, whenLabel, formatSteps } from '../lib/format';
 import {
   DOCUMENT_TYPES, HARNESS_ACCEPTS_IMAGES, HARNESS_DOCUMENT_TYPES, HARNESS_EFFORTS, HARNESS_MODELS, HARNESS_NAMES, acceptedFiles, attachmentsBlocked,
   conversationKey, countRunChanges, documentTypesInWords, undoErrorMessage, undoableRun, useAgent, type DocumentType,
@@ -186,7 +186,7 @@ function SentAttachments({ store, sessionId, attachments, scenes, onOpenStep }: 
 /** Whether a drag carries files: text or elements dragged inside the page are left alone. */
 const carriesFiles = (event: DragEvent) => Array.from(event.dataTransfer?.types ?? []).includes('Files');
 
-function UndoDialog({ state, scenes, onCancel, onConfirm }: {
+export function UndoDialog({ state, scenes, onCancel, onConfirm }: {
   state: UndoState & { plan: UndoPlan }; scenes: Scene[]; onCancel: () => void; onConfirm: (force: boolean) => void;
 }) {
   const { plan, busy, error } = state;
@@ -227,12 +227,46 @@ function UndoDialog({ state, scenes, onCancel, onConfirm }: {
   );
 }
 
+/**
+ * “Undo run”: reads what undoing would do, asks, and undoes. A project changed in the meantime shows the new summary
+ * and asks again. The chat and an outside agent's notice share it.
+ */
+export function useRunUndo(store: AgentStore, projectId: string) {
+  const [undo, setUndo] = useState<UndoState | null>(null);
+  const startUndo = async (runId: string) => {
+    setUndo({ runId, busy: true });
+    try { setUndo({ runId, plan: await store.previewUndo(projectId, runId), busy: false }); }
+    catch (error) { setUndo({ runId, busy: false, error: undoErrorMessage(error) }); }
+  };
+  const confirmUndo = async (force: boolean) => {
+    if (!undo?.plan) return;
+    const { runId, plan } = undo;
+    setUndo({ ...undo, busy: true, error: undefined });
+    try {
+      await store.undo(projectId, runId, plan, force);
+      setUndo(null);
+    } catch (error) {
+      if (error instanceof ApiRequestError && (error.code === 'CONFIRMATION_MISMATCH' || error.code === 'FORCE_REQUIRED')) {
+        // The project changed after the preview: show what undoing does now, and ask again.
+        try {
+          const fresh = await store.previewUndo(projectId, runId);
+          setUndo({ runId, plan: fresh, busy: false, error: 'The project changed while you were reading the summary. Review it again.' });
+        } catch (again) { setUndo({ runId, plan, busy: false, error: undoErrorMessage(again) }); }
+      } else {
+        setUndo({ runId, plan, busy: false, error: undoErrorMessage(error) });
+      }
+    }
+  };
+
+  return { undo, setUndo, startUndo, confirmUndo };
+}
+
 /** The agent panel: a conversation with the person's own harness about this project, and what the agent does in it. */
 export function AgentPanel({ store, input, setInput, projectId, projectName, scenes, routeSceneId, narrow, onClose, onOpenStep, onOpenScene, scenesReady }: Props) {
   const state = useAgent(store);
   const [menu, setMenu] = useState<{ kind: 'history'; anchor: HTMLButtonElement } | null>(null);
   const [deleting, setDeleting] = useState<{ session: AgentSessionInfo; busy: boolean; error?: string } | null>(null);
-  const [undo, setUndo] = useState<UndoState | null>(null);
+  const { undo, setUndo, startUndo, confirmUndo } = useRunUndo(store, projectId);
   const [adding, setAdding] = useState(false);
   const [addError, setAddError] = useState<string>();
   const log = useRef<HTMLDivElement>(null);
@@ -352,31 +386,6 @@ export function AgentPanel({ store, input, setInput, projectId, projectName, sce
     try { await store.addHarness(id); }
     catch (error) { setAddError(error instanceof ApiRequestError ? error.message : "Couldn't add the agent."); }
     finally { setAdding(false); }
-  };
-
-  const startUndo = async (runId: string) => {
-    setUndo({ runId, busy: true });
-    try { setUndo({ runId, plan: await store.previewUndo(projectId, runId), busy: false }); }
-    catch (error) { setUndo({ runId, busy: false, error: undoErrorMessage(error) }); }
-  };
-  const confirmUndo = async (force: boolean) => {
-    if (!undo?.plan) return;
-    const { runId, plan } = undo;
-    setUndo({ ...undo, busy: true, error: undefined });
-    try {
-      await store.undo(projectId, runId, plan, force);
-      setUndo(null);
-    } catch (error) {
-      if (error instanceof ApiRequestError && (error.code === 'CONFIRMATION_MISMATCH' || error.code === 'FORCE_REQUIRED')) {
-        // The project changed after the preview: show what undoing does now, and ask again.
-        try {
-          const fresh = await store.previewUndo(projectId, runId);
-          setUndo({ runId, plan: fresh, busy: false, error: 'The project changed while you were reading the summary. Review it again.' });
-        } catch (again) { setUndo({ runId, plan, busy: false, error: undoErrorMessage(again) }); }
-      } else {
-        setUndo({ runId, plan, busy: false, error: undoErrorMessage(error) });
-      }
-    }
   };
 
   const undoButton = (runId: string) => (
@@ -622,16 +631,6 @@ export function AgentPanel({ store, input, setInput, projectId, projectName, sce
   );
 }
 
-const whenLabel = (iso: string) => {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return '';
-  const today = new Date();
-  const time = `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
-  if (date.toDateString() === today.toDateString()) return `today, ${time}`;
-  const yesterday = new Date(today); yesterday.setDate(today.getDate() - 1);
-  if (date.toDateString() === yesterday.toDateString()) return `yesterday, ${time}`;
-  return date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', ...(date.getFullYear() !== today.getFullYear() ? { year: 'numeric' } : {}) });
-};
 
 /**
  * The scene's earlier conversations, newest first: each one by its first message, with who answered and when. A click

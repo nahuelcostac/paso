@@ -107,7 +107,7 @@
      Inter everywhere, numbers in tabular figures. Sizes follow T3 Code's scale (its root is 16px): text-sm (14px) for
      the interface, text-xs (12px) for meta. 12px is the minimum, except the spaced uppercase eyebrow (11px). */
   --font-ui: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; /* code in agent messages only */
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; /* code in agent messages and the configuration in “Connect an agent” only */
 
   --text-11: 11px; /* eyebrow, uppercase and spaced */
   --text-12: 12px; /* meta, step numbers */

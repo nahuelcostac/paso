@@ -596,3 +596,10 @@ li[data-drop='true'] > .project .project__name, li[data-drop='true'] > .project 
 /* Why Present could not start: beside it, to its left, so the corner's column keeps its width. */
 .present-error { position: absolute; top: 0; right: calc(100% + var(--space-2)); display: inline-flex; align-items: center; gap: var(--space-1); width: max-content; max-width: 320px; padding: 0 var(--space-1) 0 var(--space-3); height: 36px; border-radius: var(--radius-md); background: var(--danger-soft); color: var(--danger-ink); font-size: var(--text-12); box-shadow: var(--shadow-sm); }
 .present-error__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* An agent the person runs outside Paso, on the open project: the same floating pill, with its name, in both views. */
+.outside-agent { max-width: min(460px, calc(100% - 2 * var(--space-4))); padding-left: var(--space-3); }
+.outside-agent__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); font-size: var(--text-12); font-weight: var(--weight-medium); }
+.outside-agent__error { color: var(--danger-ink); }
+.outside-agent__action { height: var(--control-h-xs); padding: 0 var(--space-2); font-size: var(--text-12); }
+.outside-agent__action svg.i { width: 14px; height: 14px; fill: none; }
