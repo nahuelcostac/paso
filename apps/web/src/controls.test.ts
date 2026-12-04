@@ -100,6 +100,14 @@ describe('sidebar layout', () => {
     expect(rule(app, '.sidebar__tools')).toContain('margin-top: auto');
   });
 
+  it('turns “Search” into an icon when the sidebar is too narrow for its word, so the word never runs past its box', async () => {
+    const app = await css('app.css');
+    expect(rule(app, '.nav-actions')).toContain('container: nav-actions / inline-size');
+    const narrow = app.slice(app.indexOf('@container nav-actions (max-width: 199px)'));
+    expect(narrow).toContain('button.nav-actions__search { flex: none; width: var(--control-h); padding: 0;');
+    expect(narrow.slice(0, narrow.indexOf('\n}'))).toContain('button.nav-actions__search .nav-actions__label { position: absolute;');
+  });
+
   it('uses larger text for the Loose diagrams heading than for its entries', async () => {
     const app = await css('app.css');
     expect(rule(app, '.project-group__title--loose')).toContain('font-size: var(--text-14)');

@@ -212,9 +212,15 @@ svg.i { width: var(--icon); height: var(--icon); flex: none; fill: none; stroke:
 .nav-row svg.i { color: var(--muted); }
 button.nav-row:hover:not(:disabled) { background: var(--surface-sunken); color: var(--ink); }
 /* “Search” and, on its right, “New project” and “New diagram” as icons, in one row, as in T3 Code. */
-.nav-actions { display: flex; align-items: center; gap: 2px; }
+.nav-actions { display: flex; align-items: center; gap: 2px; container: nav-actions / inline-size; }
 /* “Search” keeps a little room before the icons, so the filter groups with “New project” and “New diagram”. */
 .nav-actions__search { flex: 1; min-width: 0; margin-right: var(--space-1); }
+/* A sidebar dragged under 216px leaves “Search” too little room for its word, which would run past its box: it becomes
+   a 32px icon like the others, still named “Search”, with the three icons kept on the right. */
+@container nav-actions (max-width: 199px) {
+  button.nav-actions__search { flex: none; width: var(--control-h); padding: 0; justify-content: center; margin-right: auto; }
+  button.nav-actions__search .nav-actions__label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 .nav-actions__new { color: var(--ink-3); }
 .nav-row--field { background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--line-strong); cursor: text; }
 .nav-row--field:focus-within { box-shadow: inset 0 0 0 1px var(--accent-line), var(--focus-ring); }

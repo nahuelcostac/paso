@@ -304,8 +304,8 @@ export function ProjectsPanel({ store, state, currentId, creating, onCreatingCha
             as icons. While searching, the field takes the place of “Search”. */}
         <div className="nav-actions">
           {query === null ? (
-            <button ref={searchButton} type="button" className="nav-row nav-actions__search" onClick={() => setQuery('')}>
-              <Search className="i" aria-hidden="true" />Search
+            <button ref={searchButton} type="button" className="nav-row nav-actions__search" title="Search" onClick={() => setQuery('')}>
+              <Search className="i" aria-hidden="true" /><span className="nav-actions__label">Search</span>
             </button>
           ) : (
             <label className="nav-row nav-row--field nav-actions__search">
