@@ -549,7 +549,7 @@ describe('the board and its overview', () => {
 
     // Scenes change place by dragging them, so the menu has no “Up” or “Down”.
     await user.click(within(list()).getByRole('button', { name: 'Actions for the scene “El final”' }));
-    expect((await screen.findAllByRole('menuitem')).map((item) => item.textContent)).toEqual(['Rename', 'Move to…', 'Delete…']);
+    expect((await screen.findAllByRole('menuitem')).map((item) => item.textContent)).toEqual(['Rename', 'Move to…', 'Export…', 'Delete…']);
     await user.keyboard('{Escape}');
 
     // Deleting another scene leaves the board where it is.

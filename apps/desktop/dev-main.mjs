@@ -4,6 +4,8 @@ import { existsSync } from 'node:fs';
 import { createServer as createSocket } from 'node:net';
 import { dirname, join, resolve } from 'node:path';
 import { registerFolderBridge } from './lib/folder-bridge.mjs';
+import { registerSaveBridge } from './lib/save-bridge.mjs';
+import { writeFile } from 'node:fs/promises';
 import { configureLoopbackProxy, registerPermissions, registerSessionBridge, windowChrome } from './lib/app-shell.mjs';
 import { APP_ORIGIN, APP_SCHEME_PRIVILEGES, APP_URL, eventsUrl, hostOf, isAppUrl, isRequestAllowed } from './lib/app-origin.mjs';
 import { forward, serveApp } from './lib/app-protocol.mjs';
@@ -50,6 +52,7 @@ async function start() {
   const window = new BrowserWindow({ width: 1400, height: 900, ...windowChrome(process.platform), webPreferences: { preload: join(root, 'apps/desktop/preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true } });
   registerSessionBridge({ ipcMain, trusted: fromPage, session: () => ({ token: service.sessionToken, events: eventsUrl(service.url) }), log: (message, details) => console.warn(message, details) });
   registerFolderBridge({ ipcMain, dialog, parent: () => window, trusted: fromPage });
+  registerSaveBridge({ ipcMain, dialog, writeFile, parent: () => window, trusted: fromPage });
   const external = (url) => { try { const parsed = new URL(url); if (parsed.protocol === 'https:' || parsed.protocol === 'http:') void shell.openExternal(url); } catch { /* invalid URL */ } };
   window.webContents.on('will-navigate', (event, url) => { if (!isAppUrl(url)) { event.preventDefault(); external(url); } });
   window.webContents.setWindowOpenHandler(({ url }) => { external(url); return { action: 'deny' }; });

@@ -69,8 +69,8 @@ An app that does not know a name shows `folder`. Scenes and steps have no icon.
 `camera` is the part of the drawing Present zooms to on that step:
 `{ "x", "y", "width", "height" }` in canvas units, with x/y at the top-left and a
 positive width and height. A step without it shows the whole scene, framed from the
-union of all its steps. Only the presentation reads it: the editor, thumbnails and
-exports ignore it. It was added without a version change, since files without it
+union of all its steps. Only the presentation and its PowerPoint and PDF export read
+it: the editor, thumbnails and Excalidraw's image export ignore it. It was added without a version change, since files without it
 stay valid, and `duplicateStep` copies it like any other field.
 
 `camera` can instead be the string `"previous"`: the step keeps the previous step's

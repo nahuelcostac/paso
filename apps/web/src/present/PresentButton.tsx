@@ -6,6 +6,7 @@ import type { ApiClient } from '../lib/api';
 import type { StepStore } from '../editor/step-store';
 import type { ServiceEvent } from '../state/projects-store';
 import { PresentFullscreen } from './fullscreen';
+import { saveScene } from './save-check';
 import '../styles/present.css';
 
 const Presentation = lazy(() => import('./Presentation'));
@@ -32,14 +33,8 @@ export function PresentButton({ api, store, subscribeEvents, projectId, scene, s
     preparing.current = true;
     setNotice(undefined);
     try {
-      await store.flushAll();
-      // A step no longer in the scene will not be shown, whatever happened to it.
-      const blocked = store.unresolved().find(({ target }) => target.projectId === projectId && target.sceneId === scene.id && scene.stepIds.includes(target.stepId));
-      if (blocked) {
-        const number = scene.stepIds.indexOf(blocked.target.stepId) + 1;
-        setNotice(blocked.status === 'conflict' ? `Can't present: step ${number} has a conflict.` : `Can't present: step ${number} couldn't be saved.`);
-        return;
-      }
+      const problem = await saveScene(store, projectId, scene, 'present');
+      if (problem) { setNotice(problem); return; }
       // Saving is quick, so the browser still counts this as the person's click. If it took too long, fullscreen is refused and the presentation fills the window.
       fullscreen.enter();
       setPresenting({ sceneId: scene.id, stepId: scene.stepIds.includes(stepId ?? '') ? stepId : scene.stepIds[0] });
@@ -66,7 +61,7 @@ export function PresentButton({ api, store, subscribeEvents, projectId, scene, s
       <Play className="i" aria-hidden="true" />Present
     </button>
     {presenting && createPortal(<Suspense fallback={<div className="present" />}>
-      <Presentation api={api} projectId={projectId} sceneId={presenting.sceneId} startStepId={presenting.stepId} subscribeEvents={subscribeEvents} fullscreen={fullscreen} onLeave={leave} />
+      <Presentation api={api} projectId={projectId} sceneId={presenting.sceneId} sceneName={scene?.name ?? ''} startStepId={presenting.stepId} subscribeEvents={subscribeEvents} fullscreen={fullscreen} onLeave={leave} />
     </Suspense>, document.body)}
   </>;
 }

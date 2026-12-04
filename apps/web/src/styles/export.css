@@ -1,0 +1,37 @@
+/* “Export…”: the format as two choices with a line of detail, the theme as a segmented control after the view
+   switch. Native radios, hidden, keep the arrow keys and the group's name; the choice is the selected grey. */
+.scrim--over-present { z-index: 50; }
+.export__group { margin: var(--space-4) 0 0; padding: 0; border: 0; min-width: 0; }
+.export__legend { padding: 0; margin-bottom: var(--space-2); color: var(--ink-2); font-size: var(--text-12); font-weight: var(--weight-semibold); }
+.export__formats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.export__format, .export__theme { position: relative; cursor: pointer; }
+.export__format input, .export__theme input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.export__format {
+  display: flex; align-items: flex-start; gap: var(--space-2); padding: 10px var(--space-3); border-radius: var(--radius-md);
+  background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-2);
+}
+.export__format .i { flex: none; margin-top: 2px; }
+.export__format-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.export__format-name { color: var(--ink); font-weight: var(--weight-medium); }
+.export__format-detail { color: var(--ink-3); font-size: var(--text-12); line-height: var(--leading-ui); }
+.export__format:hover { background: var(--surface-sunken); }
+.export__format:has(input:checked) { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-line); }
+.export__format:has(input:checked) .i { color: var(--ink); }
+.export__themes {
+  display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--radius-md);
+  background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.export__theme {
+  display: inline-flex; align-items: center; gap: 6px; height: var(--control-h-sm); padding: 0 10px;
+  border-radius: calc(var(--radius-md) - 2px); color: var(--ink-2); font-weight: var(--weight-medium);
+}
+.export__theme:hover { background: var(--surface-sunken); color: var(--ink); }
+.export__theme:has(input:checked) { background: var(--accent-soft); color: var(--ink); }
+.export__format:has(input:focus-visible), .export__theme:has(input:focus-visible) { box-shadow: var(--focus-ring); }
+.export__group:disabled .export__format, .export__group:disabled .export__theme { cursor: default; opacity: var(--disabled-opacity); }
+.export__status { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-4); color: var(--ink-2); }
+.export__progress { width: 100%; height: 4px; appearance: none; border: 0; border-radius: var(--radius-pill); background: var(--surface-sunken); overflow: hidden; accent-color: var(--ink); }
+.export__progress::-webkit-progress-bar { background: var(--surface-sunken); }
+.export__progress::-webkit-progress-value { background: var(--ink); border-radius: var(--radius-pill); transition: width var(--motion-fast); }
+.export__progress::-moz-progress-bar { background: var(--ink); }
+@media (max-width: 480px) { .export__formats { grid-template-columns: 1fr; } }

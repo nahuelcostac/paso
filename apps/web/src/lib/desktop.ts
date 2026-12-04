@@ -5,6 +5,11 @@ export type DesktopBridge = {
   events?: string;
   /** The system's folder dialog. Resolves to the folder the person picked, or null when they cancelled. */
   chooseFolder?: (near?: string) => Promise<string | null>;
+  /**
+   * The system's save dialog for an exported file. Resolves to where it was saved, or null when cancelled. Only PDF and
+   * PowerPoint files, and the desktop app writes only where the person chose.
+   */
+  saveFile?: (file: { name: string; kind: 'pdf' | 'pptx'; data: Uint8Array }) => Promise<string | null>;
   /** “mac” when macOS draws the window's close, minimise and zoom buttons over the page, at the top of the activity bar. */
   windowControls?: 'mac';
 };
@@ -15,6 +20,12 @@ const bridge = () => (window as Window & { pasoDesktop?: DesktopBridge }).pasoDe
 export function nativeFolderChooser(): ((near?: string) => Promise<string | null>) | null {
   const choose = bridge()?.chooseFolder;
   return typeof choose === 'function' ? choose : null;
+}
+
+/** The native save dialog when Paso runs as the desktop app, or null in a browser, which downloads instead. */
+export function nativeFileSaver(): NonNullable<DesktopBridge['saveFile']> | null {
+  const save = bridge()?.saveFile;
+  return typeof save === 'function' ? save : null;
 }
 
 /**

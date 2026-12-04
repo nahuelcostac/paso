@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, Download, X } from 'lucide-react';
 import { PREVIOUS_CAMERA, resolveStepCamera } from '@paso/shared';
 import type { ApiClient } from '../lib/api';
 import { Brand } from '../components/Brand';
@@ -15,6 +15,7 @@ import { keyAction, moveIndex, preparationOrder, viewKeyAction, type PresentActi
 import { Laser, LASER_FADE_MS, laserCursor } from './Laser';
 import { loadDeck, pageKey, renderPage, type Deck, type Page } from './pages';
 import { PageQueue, type QueueResult } from './page-queue';
+import { ExportDialog } from '../export/ExportDialog';
 
 /** How long the pointer must rest before it hides. */
 const CURSOR_IDLE_MS = 2000;
@@ -64,8 +65,10 @@ type Shown = { identity: string; result: QueueResult<Page>; previous?: Page };
  * The fullscreen presentation of one scene. It reads steps from the service only: everything was saved before it opened.
  * `onLeave` receives the step last shown, and a message when the presentation could not go on.
  */
-export default function Presentation({ api, projectId, sceneId, startStepId, subscribeEvents, fullscreen, onLeave }: {
+export default function Presentation({ api, projectId, sceneId, sceneName, startStepId, subscribeEvents, fullscreen, onLeave }: {
   api: ApiClient; projectId: string; sceneId: string; startStepId: string | undefined;
+  /** For “Export…”: the file's title and name. */
+  sceneName: string;
   subscribeEvents: (listener: (event: ServiceEvent) => void) => () => void;
   fullscreen: PresentFullscreen;
   onLeave: (lastStepId: string | undefined, message?: string) => void;
@@ -78,6 +81,10 @@ export default function Presentation({ api, projectId, sceneId, startStepId, sub
   const [shown, setShown] = useState<Shown>();
   const [progress, setProgress] = useState(0);
   const idle = useIdleCursor(CURSOR_IDLE_MS);
+  // “Export…” opens a dialog over the presentation, which keeps its keys while it is open.
+  const [exporting, setExporting] = useState(false);
+  const exportingNow = useRef(exporting);
+  exportingNow.current = exporting;
   // Manual camera changes stay between steps without a saved camera.
   const [zoom, setZoom] = useState<Zoom>(NO_ZOOM);
   const pointer = useRef<{ x: number; y: number }>(undefined);
@@ -203,6 +210,8 @@ export default function Presentation({ api, projectId, sceneId, startStepId, sub
     setTimeout(() => setLasers((current) => current.filter((laser) => !done.includes(laser.press))), LASER_FADE_MS);
   }, []);
   const holdLaser = (event: React.PointerEvent<HTMLDivElement>) => {
+    // A press in the export dialog reaches here through React's tree, not the page's: it is not the drawing's.
+    if (!(event.target instanceof Node) || !event.currentTarget.contains(event.target)) return;
     if (event.button !== 0 || event.isPrimary === false || panReady || (event.target instanceof Element && event.target.closest('button, .indicator, .present__bar'))) return;
     pointer.current = { x: event.clientX, y: event.clientY };
     try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* it still follows the pointer over the page */ }
@@ -241,6 +250,7 @@ export default function Presentation({ api, projectId, sceneId, startStepId, sub
   }, []);
   useEffect(() => {
     const press = (event: KeyboardEvent) => {
+      if (exportingNow.current) return;
       // Nothing here takes focus, and it must not wander to the app underneath.
       if (event.key === 'Tab') { event.preventDefault(); return; }
       const looking = viewKeyAction(event);
@@ -287,9 +297,14 @@ export default function Presentation({ api, projectId, sceneId, startStepId, sub
     {/* A minimal frame: the mark and the way out on top, the step and where you are below. It fades with the pointer. */}
     <div className="present__bar present__bar--top">
       <Brand />
-      <button type="button" className="present__exit" tabIndex={-1} onClick={() => exit()}>
-        <X className="i" aria-hidden="true" />Exit<kbd>Esc</kbd>
-      </button>
+      <div className="present__actions">
+        <button type="button" className="present__export" tabIndex={-1} aria-haspopup="dialog" onClick={() => setExporting(true)}>
+          <Download className="i" aria-hidden="true" />Export…
+        </button>
+        <button type="button" className="present__exit" tabIndex={-1} onClick={() => exit()}>
+          <X className="i" aria-hidden="true" />Exit<kbd>Esc</kbd>
+        </button>
+      </div>
     </div>
     <div className="present__bar present__bar--bottom">
       <p className="present__title">{step?.document.title}</p>
@@ -305,5 +320,6 @@ export default function Presentation({ api, projectId, sceneId, startStepId, sub
       <button type="button" className="indicator__btn" tabIndex={-1} aria-label="Next step" title="Next step (→)" disabled={index === count - 1} onClick={control('next')}><ChevronRight className="i" aria-hidden="true" /></button>
       <button type="button" className="indicator__btn" tabIndex={-1} aria-label="Last step" title="Last step (End)" disabled={index === count - 1} onClick={control('last')}><ChevronLast className="i" aria-hidden="true" /></button>
     </div>}
+    {exporting && <ExportDialog api={api} projectId={projectId} scene={{ id: sceneId, name: sceneName }} overPresent onClose={() => { setExporting(false); setTimeout(() => root.current?.focus()); }} />}
   </div>;
 }

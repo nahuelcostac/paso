@@ -46,6 +46,8 @@ type Props = {
   onReorderScene: (projectId: string, sceneId: string, besideId: string, place: 'before' | 'after') => Promise<void>;
   /** Deletes a loose diagram, and leaves it if it is on screen. Rejects with the reason. */
   onDeleteLoose: (id: string) => Promise<void>;
+  /** “Export…” for a loose diagram, which is a scene of the reserved project. */
+  onExportLoose?: (scene: Scene) => void;
 };
 
 
@@ -67,7 +69,7 @@ const reasonText = (error: unknown) => error instanceof ActionError ? error.mess
 /**
  * The sidebar of the open workspace, with its projects and loose diagrams in alphabetical order.
  */
-export function ProjectsPanel({ store, state, currentId, creating, onCreatingChange, onOpen, onCreated, onDeleted, sceneList, notices, looseCurrentId, onOpenLoose, onCreateLoose, onMoveScene, onReorderScene, onDeleteLoose }: Props) {
+export function ProjectsPanel({ store, state, currentId, creating, onCreatingChange, onOpen, onCreated, onDeleted, sceneList, notices, looseCurrentId, onOpenLoose, onCreateLoose, onMoveScene, onReorderScene, onDeleteLoose, onExportLoose }: Props) {
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [menu, setMenu] = useState<{ id: string; anchor: HTMLElement } | null>(null);
   const [picker, setPicker] = useState<{ id: string; anchor: HTMLElement } | null>(null);
@@ -459,6 +461,8 @@ export function ProjectsPanel({ store, state, currentId, creating, onCreatingCha
           onClose={() => setLooseMenu(null)}
           onRename={() => { setNotice(null); setRenamingLooseId(looseMenu.id); }}
           onMove={() => { setNotice(null); const diagram = looseById(looseMenu.id)!; setMoving({ source: LOOSE_PROJECT_ID, id: diagram.id, name: diagram.scene.name }); }}
+          onExport={onExportLoose ? () => onExportLoose(looseById(looseMenu.id)!.scene) : undefined}
+          steps={looseById(looseMenu.id)!.scene.stepIds.length}
           onDelete={() => { setDeleteError(null); setDeletingLoose(looseById(looseMenu.id)!); }}
         />
       )}

@@ -33,8 +33,11 @@ export function useCameraGestures(root: RefObject<HTMLDivElement | null>, zoom: 
         ? wheelZoom(current, dy, { x: event.clientX, y: event.clientY })
         : { ...current, x: current.x - (event.shiftKey ? dy || dx : dx), y: current.y - (event.shiftKey ? 0 : dy) });
     };
+    // Keys typed into something over the presentation, such as the export dialog, are that thing's.
+    const elsewhere = (target: EventTarget | null) => target instanceof Node && !surface.contains(target) && target !== document.body && target !== document.documentElement;
     const press = (event: KeyboardEvent) => {
       if (event.code !== 'Space' && event.key !== ' ') return;
+      if (elsewhere(event.target)) return;
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       space = true;

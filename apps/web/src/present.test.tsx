@@ -36,6 +36,17 @@ vi.mock('./present/pages', async (original) => {
   } };
 });
 
+// Export draws with Excalidraw and saves through the browser: the dialog's own behaviour is what these tests check.
+const exports = vi.hoisted(() => ({ calls: [] as Array<Record<string, unknown>>, saved: [] as Array<Record<string, unknown>>, fail: false }));
+vi.mock('./export/slides', async (original) => ({ ...(await original<typeof import('./export/slides')>()), exportScene: async (input: Record<string, unknown> & { onProgress?: (p: { done: number; total: number }) => void }) => {
+  const { projectId, sceneId, sceneName, format, theme, onProgress } = input;
+  exports.calls.push({ projectId, sceneId, sceneName, format, theme });
+  if (exports.fail) throw new Error('No hay memoria.');
+  onProgress?.({ done: 1, total: 1 });
+  return { bytes: new Uint8Array([1]), fileName: `${String(input.sceneName)}.${String(input.format)}`, mimeType: 'application/octet-stream' };
+} }));
+vi.mock('./export/save', () => ({ saveExport: async (file: Record<string, unknown>) => { exports.saved.push(file); return true; } }));
+
 vi.setConfig({ testTimeout: 30_000 });
 // Each wait crosses a real service. The default second is too short on a busy machine.
 configure({ asyncUtilTimeout: 5000 });
@@ -47,6 +58,8 @@ const box = (id: string, x = 0) => ({ id, type: 'rectangle', version: 1, version
 
 beforeEach(async () => {
   mocks.renders.length = 0; mocks.failing.clear();
+  exports.calls.length = 0; exports.saved.length = 0; exports.fail = false;
+  window.localStorage.removeItem('paso.export-format');
   URL.revokeObjectURL ??= () => {};
   // Its own folder, so the app's files beside the data (runs, workspace list) are not shared with other tests.
   dataDir = join(await mkdtemp(join(tmpdir(), 'paso-present-')), 'projects');
@@ -559,5 +572,90 @@ describe('the cursor', () => {
     fireEvent.mouseMove(window, { clientX: 10, clientY: 10 });
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(dialog).toHaveAttribute('data-idle', 'true');
+  });
+});
+
+describe('exporting a scene', () => {
+  const exportDialog = () => screen.findByRole('dialog', { name: 'Export “Escena”' });
+
+  it('opens from “Export…” in Present, over the presentation, which keeps its step and keys until it closes', async () => {
+    const user = userEvent.setup();
+    const { projectId, sceneId, steps } = await open([[box('a')], [box('b')], [box('c')]], 1);
+    const presentation = await start(user);
+    await expectShown(steps[1]);
+    const button = within(presentation).getByRole('button', { name: 'Export…' });
+    expect(button).toHaveAttribute('tabindex', '-1');
+    expect(button).toHaveAttribute('aria-haspopup', 'dialog');
+    await user.click(button);
+    const dialog = await exportDialog();
+    expect(dialog.closest('.scrim')).toHaveClass('scrim--over-present');
+    // The arrows are the dialog's while it is open; the presentation stays on its step.
+    await user.keyboard('{ArrowRight}');
+    await expectShown(steps[1]);
+    // Escape closes only the dialog, and the presentation has the keys back.
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Export “Escena”' })).not.toBeInTheDocument());
+    expect(screen.getByRole('dialog', { name: 'Presentation' })).toBeInTheDocument();
+    await waitFor(() => expect(document.activeElement).toBe(presentation));
+    await user.keyboard('{ArrowRight}');
+    await expectShown(steps[2]);
+
+    // Exporting writes the file and closes only the dialog.
+    await user.click(within(presentation).getByRole('button', { name: 'Export…' }));
+    const again = await exportDialog();
+    await user.click(within(again).getByRole('radio', { name: /PDF/ }));
+    await user.click(within(again).getByRole('radio', { name: 'Dark' }));
+    await user.click(within(again).getByRole('button', { name: 'Export' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Export “Escena”' })).not.toBeInTheDocument());
+    expect(exports.calls).toEqual([{ projectId, sceneId, sceneName: 'Escena', format: 'pdf', theme: 'dark' }]);
+    expect(exports.saved).toEqual([expect.objectContaining({ fileName: 'Escena.pdf', format: 'pdf' })]);
+    expect(screen.getByRole('dialog', { name: 'Presentation' })).toBeInTheDocument();
+    expect(window.localStorage.getItem('paso.export-format')).toBe('pdf');
+  });
+
+  it('opens from the scene\'s menu, starts on PowerPoint and the app\'s theme', async () => {
+    const user = userEvent.setup();
+    const { projectId, sceneId } = await open([[box('a')], [box('b')]]);
+    await canvasShown();
+    await user.click(await screen.findByRole('button', { name: 'Actions for the scene “Escena”' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Export…' }));
+    const dialog = await exportDialog();
+    expect(within(dialog).getByRole('radio', { name: /PowerPoint/ })).toBeChecked();
+    expect(within(dialog).getByRole('radio', { name: 'Light' })).toBeChecked();
+    await user.click(within(dialog).getByRole('button', { name: 'Export' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Export “Escena”' })).not.toBeInTheDocument());
+    expect(exports.calls).toEqual([{ projectId, sceneId, sceneName: 'Escena', format: 'pptx', theme: 'light' }]);
+    expect(exports.saved).toEqual([expect.objectContaining({ fileName: 'Escena.pptx', format: 'pptx' })]);
+  });
+
+  it('says why when it fails, and lets the person try again', async () => {
+    const user = userEvent.setup();
+    await open([[box('a')], [box('b')]]);
+    await canvasShown();
+    exports.fail = true;
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await user.click(await screen.findByRole('button', { name: 'Actions for the scene “Escena”' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Export…' }));
+    const dialog = await exportDialog();
+    await user.click(within(dialog).getByRole('button', { name: 'Export' }));
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent('Couldn\'t export the scene. No hay memoria.');
+    expect(exports.saved).toHaveLength(0);
+    expect(logged).toHaveBeenCalled();
+    logged.mockRestore();
+    exports.fail = false;
+    await user.click(within(dialog).getByRole('button', { name: 'Export' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Export “Escena”' })).not.toBeInTheDocument());
+    expect(exports.saved).toHaveLength(1);
+  });
+
+  it('keeps the item, greyed, for a scene with no steps', async () => {
+    const user = userEvent.setup();
+    await open([]);
+    await user.click(await screen.findByRole('button', { name: 'Actions for the scene “Escena”' }));
+    const item = await screen.findByRole('menuitem', { name: 'Export…' });
+    expect(item).toHaveAttribute('aria-disabled', 'true');
+    expect(item).toHaveAttribute('title', 'This scene has no steps to export');
+    await user.click(item);
+    expect(screen.queryByRole('dialog', { name: 'Export “Escena”' })).not.toBeInTheDocument();
   });
 });

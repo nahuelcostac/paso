@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { PanelLeft } from 'lucide-react';
-import { LOOSE_PROJECT_ID, isLooseProject } from '@paso/shared';
+import { LOOSE_PROJECT_ID, isLooseProject, type Scene } from '@paso/shared';
 import { ApiRequestError, UnavailableError } from './lib/api';
 import { ApiClient, type ClientConfig } from './lib/api';
 import { StepStore, targetKey, type Recovery } from './editor/step-store';
@@ -21,6 +21,7 @@ import { ViewSwitch, viewShortcut } from './components/ViewSwitch';
 import { WorkspaceSwitcher } from './components/WorkspaceSwitcher';
 import { createCanvasMenu } from './editor/canvas-menu';
 import { PresentButton } from './present/PresentButton';
+import { saveScene } from './present/save-check';
 import { useScenes } from './state/scenes';
 import { ActionError, ProjectsStore, useProjects, type ProjectRow } from './state/projects-store';
 import { AgentStore, HARNESS_NAMES, activeTurn, stepMarks, useAgent, type StepToAttach } from './state/agent-store';
@@ -29,6 +30,7 @@ import { shownFilter, showsUnder } from './lib/project-filter';
 import { stepCount } from './components/LooseRow';
 
 const Canvas = lazy(() => import('./editor/Canvas'));
+const ExportDialog = lazy(() => import('./export/ExportDialog').then((module) => ({ default: module.ExportDialog })));
 
 /** Below this the canvas would not fit beside a panel: the left spot's panel opens over the content, as a drawer. */
 const NARROW = '(max-width: 1063px)';
@@ -156,6 +158,8 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
   const [sceneError, setSceneError] = useState<string>();
   /** A workspace that couldn't be opened, added or removed, from the activity bar's switcher. */
   const [workspaceNotice, setWorkspaceNotice] = useState<string | null>(null);
+  /** The scene “Export…” was chosen for, from the sidebar. */
+  const [exporting, setExporting] = useState<{ projectId: string; scene: Scene } | null>(null);
   /** The project the sidebar acts on: the open one, or another expanded there. */
   const isOpen = (projectId: string) => openProject?.id === projectId;
   const scenesOf = async (projectId: string) => {
@@ -453,6 +457,7 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
                 onCreate={() => void createScene(projectRow.id)}
                 onRename={(id, name) => renameScene(projectRow.id, id, name)}
                 onDelete={(id) => deleteScene(projectRow.id, id)}
+                onExport={(scene) => setExporting({ projectId: projectRow.id, scene })}
                 transfer={transfer}
               />;
             }}
@@ -466,6 +471,7 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
             onMoveScene={transferScene}
             onReorderScene={reorderScene}
             onDeleteLoose={deleteLoose}
+            onExportLoose={(scene) => setExporting({ projectId: LOOSE_PROJECT_ID, scene })}
             currentId={route.projectId}
             creating={creating}
             onCreatingChange={setCreating}
@@ -524,6 +530,12 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
           />
         </Suspense> : <Storyboard key={row.id} api={api} projectId={row.id} projectName={row.project.name} onlySceneId={onlySceneId} listedSize={onlySceneId ? stepCount(row.steps) : formatSize(row.scenes, row.steps)} events={store.subscribeEvents} thumbnails={thumbnails} route={route} navigate={navigate} stepAgentStates={marks} notices={shown === 'projects' ? undefined : notices} views={viewSwitch} corner={presentButton} renameStep={(target, title) => steps.retitleStep(target, title)} addToChat={addToChat} />}</div>
       : <div className="main"><MainView state={state} row={row} requestedId={route.projectId} onCreate={startCreating} onRetry={() => store.retry()} /></div>}
+      {exporting && <Suspense fallback={null}>
+        <ExportDialog
+          api={api} projectId={exporting.projectId} scene={exporting.scene} onClose={() => setExporting(null)}
+          prepare={() => saveScene(steps, exporting.projectId, exporting.scene, 'export')}
+        />
+      </Suspense>}
     </div>
   );
 }

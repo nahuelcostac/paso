@@ -9,4 +9,7 @@ contextBridge.exposeInMainWorld('pasoDesktop', {
   events: session.events,
   // “New workspace…” with the system's folder dialog. Resolves to the picked folder, or null when cancelled.
   chooseFolder: (near) => ipcRenderer.invoke('paso-choose-folder', typeof near === 'string' ? near : undefined),
+  // “Export…” with the system's save dialog. Only the bytes, a suggested name and the kind cross over; the main
+  // process checks them and writes only where the person chose. Resolves to that path, or null when cancelled.
+  saveFile: (file) => ipcRenderer.invoke('paso-save-file', file && typeof file === 'object' ? { name: file.name, kind: file.kind, data: file.data } : undefined),
 });

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { EllipsisVertical, FolderInput, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Download, EllipsisVertical, FolderInput, Pencil, Plus, Trash2 } from 'lucide-react';
 import type { Scene } from '@paso/shared';
 import { Dialog } from './Dialog';
 import type { DragHandlers } from './LooseRow';
@@ -17,6 +17,8 @@ type Props = {
   /** Each rejects with the words to show if it failed. */
   onRename: (sceneId: string, name: string) => Promise<void>;
   onDelete: (sceneId: string) => Promise<void>;
+  /** “Export…”: the scene as a PowerPoint or PDF file. */
+  onExport?: (scene: Scene) => void;
   transfer?: SceneTransfer;
 };
 
@@ -36,8 +38,8 @@ export type SceneTransfer = {
 const failure = (error: unknown) => error instanceof Error ? error.message : 'Try again.';
 const stepsText = (count: number) => count === 0 ? 'The scene has no steps' : count === 1 ? 'This deletes 1 step' : `This deletes ${count} steps`;
 
-function SceneMenu({ anchor, name, onClose, onRename, onTransfer, onDelete }: {
-  anchor: HTMLElement; name: string; onClose: () => void; onRename: () => void; onTransfer?: () => void; onDelete: () => void;
+function SceneMenu({ anchor, name, steps, onClose, onRename, onTransfer, onExport, onDelete }: {
+  anchor: HTMLElement; name: string; steps: number; onClose: () => void; onRename: () => void; onTransfer?: () => void; onExport?: () => void; onDelete: () => void;
 }) {
   const list = useRef<HTMLDivElement>(null);
   const keys = useMenuKeys(list);
@@ -47,10 +49,19 @@ function SceneMenu({ anchor, name, onClose, onRename, onTransfer, onDelete }: {
       <div ref={list}>
         <button type="button" role="menuitem" onClick={run(onRename)}><Pencil className="i" aria-hidden="true" />Rename</button>
         {onTransfer && <button type="button" role="menuitem" onClick={run(onTransfer)}><FolderInput className="i" aria-hidden="true" />Move to…</button>}
+        {onExport && <ExportItem steps={steps} onExport={run(onExport)} />}
         <button type="button" role="menuitem" className="menu__danger" onClick={run(onDelete)}><Trash2 className="i" aria-hidden="true" />Delete…</button>
       </div>
     </Popover>
   );
+}
+
+/** “Export…” in a scene's menu. A scene with no steps has nothing to export: the item stays, greyed, and says why. */
+export function ExportItem({ steps, onExport }: { steps: number; onExport: () => void }) {
+  const empty = steps === 0;
+  return <button type="button" role="menuitem" aria-disabled={empty || undefined} title={empty ? 'This scene has no steps to export' : undefined} onClick={empty ? undefined : onExport}>
+    <Download className="i" aria-hidden="true" />Export…
+  </button>;
 }
 
 /**
@@ -58,7 +69,7 @@ function SceneMenu({ anchor, name, onClose, onRename, onTransfer, onDelete }: {
  * menu to rename, move or delete it. “Add scene” closes the list. Dragging a scene puts it above or below another
  * one of the list, or moves it onto another project or the loose diagrams.
  */
-export function SceneList({ diagram, scenes, currentId, busy, onSelect, onCreate, onRename, onDelete, transfer }: Props) {
+export function SceneList({ diagram, scenes, currentId, busy, onSelect, onCreate, onRename, onDelete, onExport, transfer }: Props) {
   const [menu, setMenu] = useState<{ id: string; anchor: HTMLElement } | null>(null);
   const [renaming, setRenaming] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<{ scene: Scene; error?: string; busy?: boolean } | null>(null);
@@ -125,10 +136,11 @@ export function SceneList({ diagram, scenes, currentId, busy, onSelect, onCreate
       {error && <p className="scene-list__error" role="alert">{error}</p>}
       {menu && menuScene && (
         <SceneMenu
-          anchor={menu.anchor} name={menuScene.name}
+          anchor={menu.anchor} name={menuScene.name} steps={menuScene.stepIds.length}
           onClose={() => setMenu(null)}
           onRename={() => { setError(null); setRenaming(menuScene.id); }}
           onTransfer={transfer ? () => { setError(null); transfer.move(menuScene); } : undefined}
+          onExport={onExport ? () => onExport(menuScene) : undefined}
           onDelete={() => setDeleting({ scene: menuScene })}
         />
       )}
