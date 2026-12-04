@@ -1,11 +1,11 @@
-import { randomBytes, randomUUID } from 'node:crypto';
-import { mkdir, open, readFile, readdir, realpath, rm, unlink } from 'node:fs/promises';
-import { atomicRename } from '../atomic-rename.js';
+import { randomUUID } from 'node:crypto';
+import { mkdir, readFile, readdir, realpath, rm } from 'node:fs/promises';
 import { homedir } from 'node:os';
-import { basename, dirname, join, resolve, sep } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { idSchema } from '@paso/shared';
 import { z } from 'zod';
 import { ApiError, isMissing } from '../errors.js';
+import { writePrivate } from '../private-file.js';
 import { AttachmentStore, documentInput, documentTypeNames, parseAttachments, type AttachmentRef, type DocumentInput, type DocumentMediaType, type ImageInput, type StepAttachmentRef } from './attachments.js';
 import { claudeAdapter, failureMessage } from './claude.js';
 import { agyAdapter } from './agy.js';
@@ -460,13 +460,3 @@ function documentsNotSupported(types: DocumentMediaType[]) {
   return new ApiError(422, 'DOCUMENTS_NOT_SUPPORTED', `This agent can't read ${list} documents. Remove them or pick another agent.`);
 }
 
-/** Writes a file only this user can read, through a flushed temporary file and a rename, so a crash never leaves half of it. */
-async function writePrivate(file: string, data: string) {
-  await mkdir(dirname(file), { recursive: true, mode: 0o700 });
-  const temp = join(dirname(file), `.${basename(file)}.${randomBytes(12).toString('hex')}.tmp`);
-  try {
-    const handle = await open(temp, 'wx', 0o600);
-    try { await handle.writeFile(data); await handle.sync(); } finally { await handle.close(); }
-    await atomicRename(temp, file);
-  } finally { await unlink(temp).catch(() => {}); }
-}

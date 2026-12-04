@@ -5,7 +5,12 @@ import { WebSocketServer, WebSocket } from 'ws';
 import { z } from 'zod';
 import { assetName } from './disk.js';
 import { ApiError, errorResponse } from './errors.js';
-import { authorize } from './security.js';
+import { authorize, type Principal } from './security.js';
+import { ClientRegistry, clientsPath, type ClientInfo } from './clients.js';
+import { clientOperation, type ClientOperation } from './client-scope.js';
+import { ExternalSessions, type ExternalSessionInfo } from './external.js';
+import { defaultDiscoveryPath, publishDiscovery } from './discovery.js';
+import { existsSync } from 'node:fs';
 import { Store } from './store.js';
 import { HarnessRegistry, detectHarness, registryPath, type DetectionOptions } from './harnesses.js';
 import { RunStore, runsDirectoryPath } from './runs.js';
@@ -20,6 +25,8 @@ import type { AgentEvent, AgentRunHooks, AgentRunRequest, HarnessAdapter, Harnes
 
 export type { AgentEvent, AgentRunHooks, AgentRunRequest, HarnessAdapter, HarnessId };
 export type { OpenFolder } from './reveal.js';
+export type { ClientInfo, ExternalSessionInfo };
+export { discoveryPath, defaultDiscoveryPath } from './discovery.js';
 export { dataDirectory, type DataDirectoryOptions } from './data-directory.js';
 
 export type AgentOptions = {
@@ -50,7 +57,20 @@ export type StartServerOptions = {
   /** How “Open folder” shows a project's folder. Default: the system's file manager. A desktop host can pass its own,
    * such as Electron's shell.openPath. */
   openFolder?: OpenFolder;
+  /** Where outside agents' credentials are kept (hashed). Default: `clients.json` next to the data directory. */
+  clientsPath?: string;
+  /**
+   * Where to write the address of this service while it runs, for outside agents' MCP servers to find it. Nothing is
+   * written without it. The CLI and the desktop app pass `discoveryPath(dataDir)`.
+   */
+  discoveryPath?: string;
+  /** An outside agent's session ends after this long without a request (default 90 s). */
+  externalIdleMs?: number;
 };
+
+/** What an open board is, as the app reports it, for the `get_open_board` tool. */
+type OpenView = { projectId: string; sceneId?: string; stepId?: string };
+const viewInput = z.object({ projectId: idSchema, sceneId: idSchema.optional(), stepId: idSchema.optional() }).strict().nullable();
 
 async function body(request: IncomingMessage, limit: number) {
   const chunks: Buffer[] = [];
@@ -88,6 +108,8 @@ export async function startServer(options: StartServerOptions) {
   const workspaces = await WorkspaceRegistry.create(workspacesPath(options.dataDir, options.workspacesPath), dataRoot,
     [dirname(dataRoot), defaultRuns, agentWorkDir]);
 
+  const clients = await ClientRegistry.create(clientsPath(options.dataDir, options.clientsPath));
+
   const websocket = new WebSocketServer({ noServer: true, maxPayload: 1024, handleProtocols: (protocols) => protocols.has('paso') ? 'paso' : false });
   const broadcast = (event: unknown) => {
     const message = JSON.stringify(event);
@@ -117,6 +139,12 @@ export async function startServer(options: StartServerOptions) {
     current = await open(workspaces.active());
   }
   let switching: Promise<void> | undefined;
+  const external = new ExternalSessions({
+    runs: () => current.runs, store: () => current.store, name: (id) => clients.get(id)?.name, broadcast,
+    idleMs: options.externalIdleMs,
+  });
+  /** The board the app has open, as it last said. Forgotten when no window is connected. */
+  let openView: OpenView | null = null;
   const switchTo = async (id: string) => {
     const workspace = workspaces.get(id);
     if (switching) throw new ApiError(409, 'WORKSPACE_SWITCHING', 'The workspace is already being switched.');
@@ -125,6 +153,9 @@ export async function startServer(options: StartServerOptions) {
     let done!: () => void;
     switching = new Promise<void>((resolve) => { done = resolve; });
     try {
+      // Outside agents' restore points belong to the workspace they wrote in: they close before it does.
+      await external.endAll();
+      openView = null;
       const next = await open(workspace);
       const previous = current;
       current = next;
@@ -142,6 +173,8 @@ export async function startServer(options: StartServerOptions) {
       if (switching) throw new ApiError(409, 'WORKSPACE_SWITCHING', 'Paso is switching workspaces.');
       // A loose diagram is one scene: the agent gets that scene, never every loose diagram at once.
       if (isLooseProject(projectId) && !sceneId) throw new ApiError(400, 'SCENE_REQUIRED', 'Name the loose diagram (its scene) the agent works on.');
+      const outside = external.activeOn(projectId);
+      if (outside) throw new ApiError(409, 'PROJECT_BUSY', `“${outside.name}” is working on this project from outside Paso. Wait for it to finish, or end its session.`);
       await current.store.read(projectId, sceneId);
     },
     resolveSteps: async (projectId, sceneId, stepIds) => {
@@ -182,10 +215,52 @@ export async function startServer(options: StartServerOptions) {
     maxRunsPerProject: agent.maxRunsPerProject, maxRuns: agent.maxRuns,
     idleTimeoutMs: agent.idleTimeoutMs, maxRunMs: agent.maxRunMs,
   });
+  /** What the app has open, with names and numbers an agent can say back to the person. */
+  const describeView = async () => {
+    const view = openView;
+    if (!view) return { open: null, message: 'No board is open in Paso right now.' };
+    const { store } = current;
+    const loose = isLooseProject(view.projectId);
+    try {
+      const project = loose ? undefined : (await store.read(view.projectId) as { document: { name: string } }).document;
+      const { scenes } = await store.read(view.projectId, undefined, undefined, 'scenes') as { scenes: Array<{ document: { id: string; name: string; stepIds: string[] } }> };
+      const sceneIndex = scenes.findIndex((item) => item.document.id === view.sceneId);
+      const scene = sceneIndex >= 0 ? scenes[sceneIndex].document : undefined;
+      const place = scene && view.stepId ? (await store.stepPlaces(view.projectId)).get(view.stepId) : undefined;
+      return {
+        open: {
+          kind: loose ? 'loose-diagram' : 'project', projectId: view.projectId,
+          ...(project ? { projectName: project.name } : {}),
+          ...(scene ? { sceneId: scene.id, sceneName: scene.name, stepCount: scene.stepIds.length, ...(loose ? {} : { sceneNumber: sceneIndex + 1 }) } : {}),
+          ...(place && place.sceneId === scene?.id ? { stepId: view.stepId, stepNumber: place.number, ...(place.title ? { stepTitle: place.title } : {}) } : {}),
+        },
+      };
+    } catch {
+      return { open: null, message: 'What was open in Paso is no longer there.' };
+    }
+  };
+  /** How an outside harness starts this Paso's board MCP server: the same program the in-app agents use. */
+  const setup = () => {
+    const command = agent.mcp?.command ?? process.execPath;
+    const args = agent.mcp?.args ?? [mcpEntry];
+    const env: Record<string, string> = {};
+    if (agent.mcp?.electronRunAsNode) env.ELECTRON_RUN_AS_NODE = '1';
+    const discovery = options.discoveryPath ? resolve(options.discoveryPath) : undefined;
+    if (discovery && discovery !== defaultDiscoveryPath()) env.PASO_DISCOVERY_FILE = discovery;
+    return {
+      command, args, env,
+      // The compiled MCP server must exist where the configuration points (in development, after `pnpm build`).
+      built: existsSync(command) && args.every((arg) => !arg.endsWith('.js') && !arg.endsWith('.mjs') || existsSync(arg)),
+      discoverable: discovery !== undefined,
+      // Run from a disk image or from macOS's temporary copy of a downloaded app, the path changes on the next launch.
+      movable: /\/AppTranslocation\/|^\/Volumes\//.test(command),
+      platform: process.platform,
+    };
+  };
   const allowedOrigins = new Set(options.allowedOrigins ?? []);
   const server = createServer((request, response) => {
     void (async () => {
-      authorize(request, sessionToken, port, allowedOrigins);
+      const principal: Principal = authorize(request, sessionToken, port, allowedOrigins, false, (value) => clients.verify(value));
       // Inspect the raw target before URL parsing can normalize dot segments.
       const rawPath = (request.url ?? '').split('?')[0];
       let parts: string[];
@@ -193,13 +268,48 @@ export async function startServer(options: StartServerOptions) {
       catch { throw new ApiError(400, 'INVALID_PATH', 'Invalid path encoding.'); }
       const method = request.method;
       const revision = typeof request.headers['if-match'] === 'string' ? request.headers['if-match'] : undefined;
-      const actor = request.headers['x-paso-actor'] === 'mcp' ? 'mcp' : 'user';
+      // An outside agent's writes are always the agent's, whatever it sends.
+      const actor = principal.kind === 'client' || request.headers['x-paso-actor'] === 'mcp' ? 'mcp' : 'user';
       const json = async (allowEmpty = false, limit = options.maxJsonBytes ?? 10 * 1024 * 1024) => {
         const raw = await body(request, limit);
         if (allowEmpty && raw.length === 0) return {};
         if (!request.headers['content-type']?.startsWith('application/json')) throw new ApiError(415, 'CONTENT_TYPE', 'Use application/json.');
         return JSON.parse(raw.toString('utf8')) as unknown;
       };
+      let outside: { session: ReturnType<ExternalSessions['activity']>; operation: ClientOperation } | undefined;
+      if (principal.kind === 'client') {
+        const operation = clientOperation(method, parts);
+        if (switching) throw new ApiError(409, 'WORKSPACE_SWITCHING', 'Paso is switching workspaces. Try again in a moment.');
+        const sessionKey = typeof request.headers['x-paso-client-session'] === 'string' ? request.headers['x-paso-client-session'] : undefined;
+        clients.touch(principal.client.id);
+        if (rawPath === '/api/client-session' && method === 'DELETE') { await external.end(principal.client.id, sessionKey); send(response, 204); return; }
+        const projectId = operation.projectId ? idSchema.parse(operation.projectId) : undefined;
+        const session = external.activity(principal.client.id, sessionKey, projectId ? { projectId, sceneId: operation.sceneId, stepId: operation.stepId } : {});
+        if (operation.write && projectId) await external.beforeWrite(session, projectId);
+        outside = { session, operation };
+      }
+      if (rawPath === '/api/view') {
+        if (method === 'GET') { send(response, 200, await describeView()); return; }
+        if (method === 'PUT' && principal.kind === 'app') { openView = viewInput.parse(await json()); send(response, 204); return; }
+        throw new ApiError(405, 'METHOD_NOT_ALLOWED', 'Unsupported method.');
+      }
+      if (parts[0] === 'api' && parts[1] === 'clients') {
+        if (parts.length === 2 && method === 'GET') { send(response, 200, { clients: clients.list(), setup: setup() }); return; }
+        if (parts.length === 2 && method === 'POST') { send(response, 201, { ...await clients.create(await json()), setup: setup() }); return; }
+        if (parts.length === 3 && method === 'PATCH') { send(response, 200, { client: await clients.rename(parts[2], await json()) }); return; }
+        if (parts.length === 3 && method === 'DELETE') {
+          await clients.revoke(parts[2]);
+          // Its sessions end at once, and their restore points close, so what it did can be undone now.
+          await external.endClient(parts[2]);
+          send(response, 204); return;
+        }
+        throw new ApiError(404, 'NOT_FOUND', 'Route not found.');
+      }
+      if (parts[0] === 'api' && parts[1] === 'external-sessions') {
+        if (parts.length === 2 && method === 'GET') { send(response, 200, { sessions: external.list() }); return; }
+        if (parts.length === 4 && parts[3] === 'end' && method === 'POST') { await external.endById(parts[2]); send(response, 204); return; }
+        throw new ApiError(404, 'NOT_FOUND', 'Route not found.');
+      }
       if (rawPath === '/api/health' && method === 'GET') { send(response, 200, { status: 'ok' }); return; }
       if (rawPath === '/api/formulas/render' && method === 'POST') {
         const input = await json(false, Math.min(options.maxJsonBytes ?? 32_000, 32_000)) as { latex?: unknown } | null;
@@ -368,6 +478,14 @@ export async function startServer(options: StartServerOptions) {
         }
       } else throw new ApiError(404, 'NOT_FOUND', 'Route not found.');
       send(response, status, result, (result as { revision?: string } | null)?.revision);
+      if (outside?.operation.write && outside.operation.projectId) {
+        // What it just created or changed is what the app marks as being changed.
+        const created = status === 201 ? (result as { document?: { id?: string } } | null)?.document?.id : undefined;
+        const { projectId: changedProject, sceneId: changedScene, stepId: changedStep } = outside.operation;
+        external.afterWrite(outside.session, created && !changedScene
+          ? { projectId: changedProject, sceneId: created }
+          : { projectId: changedProject, sceneId: changedScene, stepId: created ?? changedStep });
+      }
     })().catch((error: unknown) => {
       const failure = errorResponse(error);
       send(response, failure.status, { error: failure.error });
@@ -382,6 +500,8 @@ export async function startServer(options: StartServerOptions) {
       if (!request.headers['sec-websocket-protocol']?.split(',').some((p) => p.trim() === 'paso')) throw new ApiError(400, 'PROTOCOL_REQUIRED', 'Use the paso protocol.');
       websocket.handleUpgrade(request, socket, head, (client) => {
         client.on('error', () => {});
+        // With no window connected, nothing is open on a board.
+        client.on('close', () => { if (websocket.clients.size === 0) openView = null; });
         // A subscribe-before-read protocol lets clients avoid a startup race.
         client.send(JSON.stringify({ type: 'ready' }));
       });
@@ -402,18 +522,30 @@ export async function startServer(options: StartServerOptions) {
   port = (server.address() as { port: number }).port;
   allowedOrigins.add(`http://127.0.0.1:${port}`);
   allowedOrigins.add(`http://localhost:${port}`);
+  let unpublish: (() => void) | undefined;
+  if (options.discoveryPath) {
+    try { unpublish = await publishDiscovery(options.discoveryPath, `http://127.0.0.1:${port}`); }
+    catch (error) { await closeService(); throw error; }
+  }
   return {
     server, port, url: `http://127.0.0.1:${port}`, sessionToken,
     async close() {
-      // Stop agents first: their board tools call this service, and no harness process may outlive it.
-      await sessions.close();
-      unsubscribe();
-      for (const client of websocket.clients) client.terminate();
-      websocket.close();
-      const closed = new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
-      server.closeAllConnections();
-      await switching;
-      await Promise.all([closed, current.store.close()]);
+      // Outside agents can no longer find this service, which is going away.
+      unpublish?.();
+      await closeService();
     },
   };
+  async function closeService() {
+    // Stop agents first: their board tools call this service, and no harness process may outlive it.
+    await sessions.close();
+    // Outside agents' restore points close, so what they did stays undoable after a restart.
+    await external.close();
+    unsubscribe();
+    for (const client of websocket.clients) client.terminate();
+    websocket.close();
+    const closed = new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+    server.closeAllConnections();
+    await switching;
+    await Promise.all([closed, current.store.close()]);
+  }
 }

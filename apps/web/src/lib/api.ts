@@ -141,6 +141,31 @@ export type RunSummary = {
   warnings: UndoWarning[];
 };
 
+/** An agent the person runs outside Paso, with its own credential. The credential itself is never listed. */
+export type ConnectedAgent = { id: string; name: string; createdAt: string; lastUsedAt?: string };
+/** How an outside harness starts this Paso's board MCP server. */
+export type AgentSetup = {
+  command: string; args: string[]; env: Record<string, string>;
+  /** The MCP server exists where `args` points (in development, after `pnpm build`). */
+  built: boolean;
+  /** This Paso writes where it runs, so outside agents can find it. */
+  discoverable: boolean;
+  /** Paso runs from a disk image or a temporary copy: the path changes, so the configuration would stop working. */
+  movable: boolean;
+  platform: string;
+};
+/** An outside agent at work: where it last read or wrote, and the restore points it holds. */
+export type ExternalSession = {
+  id: string; clientId: string; name: string; startedAt: string; lastActiveAt: string;
+  projectId?: string; sceneId?: string; stepId?: string;
+  runs: Array<{ projectId: string; runId: string }>;
+};
+/** The label of an outside agent's restore point: `external:<credential id>:<its name>`. */
+export function externalRunAgent(label: string | undefined) {
+  const match = /^external:([A-Za-z0-9_-]{16}):(.+)$/s.exec(label ?? '');
+  return match ? { clientId: match[1], name: match[2] } : undefined;
+}
+
 export function configFromPage(): ClientConfig {
   const desktop = (window as Window & { pasoDesktop?: DesktopBridge }).pasoDesktop;
   const token = document.querySelector<HTMLMetaElement>('meta[name="paso-session-token"]')?.content ?? desktop?.token ?? '';
@@ -359,6 +384,31 @@ export class ApiClient {
       `/projects/${encodeURIComponent(projectId)}/runs/${encodeURIComponent(runId)}/undo`,
       { method: 'POST', body: { confirm, ...(force ? { force: true } : {}) } },
     );
+  }
+
+  async listConnectedAgents() {
+    return this.request<{ clients: ConnectedAgent[]; setup: AgentSetup }>('/clients');
+  }
+  /** The credential comes back once, here. */
+  connectAgent(name: string) {
+    return this.request<{ client: ConnectedAgent; token: string; setup: AgentSetup }>('/clients', { method: 'POST', body: { name } });
+  }
+  async renameConnectedAgent(id: string, name: string) {
+    return (await this.request<{ client: ConnectedAgent }>(`/clients/${encodeURIComponent(id)}`, { method: 'PATCH', body: { name } })).client;
+  }
+  revokeConnectedAgent(id: string) {
+    return this.request<void>(`/clients/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  }
+  async listExternalSessions() {
+    return (await this.request<{ sessions: ExternalSession[] }>('/external-sessions')).sessions;
+  }
+  /** Ends an outside agent's session now: its restore points close, and what it did can be undone. */
+  endExternalSession(id: string) {
+    return this.request<void>(`/external-sessions/${encodeURIComponent(id)}/end`, { method: 'POST' });
+  }
+  /** What is open on the board, for an outside agent's `get_open_board`. Only IDs; nothing on the screen is read. */
+  reportView(view: { projectId: string; sceneId?: string; stepId?: string } | null) {
+    return this.request<void>('/view', { method: 'PUT', body: view });
   }
 
   /** WebSocket URL and subprotocols. The token never goes in the URL. */

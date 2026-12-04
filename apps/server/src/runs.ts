@@ -368,6 +368,11 @@ export class RunStore {
   }
 
   hasActiveRun(projectId: string) { return this.activeRuns.has(projectId); }
+  /** The run open on a project, if any: who holds it is in its label. */
+  activeRun(projectId: string): { id: string; label?: string } | undefined {
+    const run = this.activeRuns.get(projectId);
+    return run?.status === 'running' ? { id: run.id, ...(run.label ? { label: run.label } : {}) } : undefined;
+  }
 
   /** Track unmediated disk edits before a service operation, under the project lock. */
   async observeState(store: Store, tree: ProjectTree, records: Map<string, RecordFile>) {
