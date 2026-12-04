@@ -1,9 +1,13 @@
-import { dataDirectory, startServer } from './server.js';
+import { dataDirectory, discoveryPath, startServer } from './server.js';
 
 const port = Number(process.env.PASO_PORT ?? 3001);
 if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('Invalid PASO_PORT.');
+const dataDir = dataDirectory();
 const service = await startServer({
-  dataDir: dataDirectory(),
+  dataDir,
+  clientsPath: process.env.PASO_CLIENTS_PATH,
+  // Outside agents' MCP servers find this service here, whatever its port. PASO_DISCOVERY_FILE moves it.
+  discoveryPath: process.env.PASO_DISCOVERY_FILE || discoveryPath(dataDir),
   harnessRegistryPath: process.env.PASO_HARNESS_REGISTRY_PATH,
   runsDir: process.env.PASO_RUNS_DIR,
   workspacesPath: process.env.PASO_WORKSPACES_PATH,

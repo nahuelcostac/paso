@@ -406,6 +406,17 @@ export class Store {
       return { document: project, revision: hash(jsonBytes(project)) };
     });
   }
+  /**
+   * Makes the loose diagrams' project if it is not there yet, as creating the first one does, so a restore point can
+   * be opened on it before an outside agent creates its first loose diagram.
+   */
+  async ensureLooseProject() {
+    await this.lock(LOOSE_PROJECT_ID, async () => {
+      if (await this.disk.exists(projectPath(LOOSE_PROJECT_ID))) return;
+      await this.disk.write(projectPath(LOOSE_PROJECT_ID), jsonBytes(createProject(LOOSE_PROJECT_NAME, { id: LOOSE_PROJECT_ID })));
+      await this.reconcile(LOOSE_PROJECT_ID);
+    });
+  }
   async mutate(id: string, action: 'rename' | 'delete' | 'createScene' | 'createStep' | 'updateStep' | 'duplicate' | 'orderScenes' | 'orderSteps',
     input: unknown, revision?: string, sceneId?: string, stepId?: string, actor: 'mcp' | 'user' = 'user', formulaFileIds?: string[]) {
     if (isLooseProject(id) && !sceneId && (action === 'rename' || action === 'delete')) {

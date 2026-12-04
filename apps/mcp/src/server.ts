@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { idSchema, PREVIOUS_CAMERA, resolveStepCamera, type Formula, type Scene, type Project, type Step } from '@paso/shared';
-import { BoardApi, scenePath, stepPath, type Configuration, type Envelope } from './api.js';
+import { idSchema, LOOSE_PROJECT_ID, PREVIOUS_CAMERA, resolveStepCamera, type Formula, type Scene, type Project, type Step } from '@paso/shared';
+import { BoardApi, isOutside, scenePath, stepPath, type Configuration, type Envelope } from './api.js';
 import { addElements, updateElements, deleteElements, describeStep, type FormulaAssets } from './elements.js';
 import { elementInput, elementPatch, revisionSchema, targetShape, type Target } from './input.js';
 import { renderStep } from './image.js';
@@ -11,10 +11,16 @@ const textResult = (data: unknown) => ({ content: [{ type: 'text' as const, text
 const conventions = 'Canvas units are pixels. x increases right, y down. x/y is the top-left, not the center. Width/height are positive minimum sizes. Labels use the bundled Excalifont font and grow containers to fit without wrapping; use \\n for line breaks. IDs are stable and unique within a step. Straight arrows bind shape IDs and follow moved shapes. New shapes and arrows use artist roughness. Use update_step to fix titles or notes, or to set the presentation camera that zooms Present mode to one area of a step or keeps the previous step’s, and delete_step to remove unwanted steps. No raw Excalidraw properties are accepted.';
 const stale = 'Pass the exact unquoted revision returned by read_step. On REVISION_CONFLICT read again and reconsider edits. Writes are atomic per step and never automatically retried.';
 
-export function createBoardMcp(config: Configuration) {
-  const api = new BoardApi(config);
+/** An outside agent's own instructions: it was started by the person in their harness, not by Paso, so it is told how to find its way. */
+const outsideInstructions = `Paso is the person's local whiteboard app, open on this computer, with project > scenes > steps. Each step is a full independent snapshot, and every step change you make appears live in Paso. When the person speaks of what they have open ("this scene", "here", "the current step"), call get_open_board first. To find a project by its name, use list_projects, or pass projectName to create_scene. There is no tool to create or delete a project: if none fits, ask the person to create one in Paso, or use create_loose_diagram for a drawing that belongs to no project. The reserved project _loose holds loose diagrams, one scene each; it is never listed, so work in it only on a loose diagram you created or that get_open_board names, and only in that scene. Create scenes and steps, then add elements. Duplicate a step to build up an explanation without changing previous steps. Everything you change in one session can be undone by the person in one action. If a tool says PASO_NOT_RUNNING, ask the person to open Paso; if it says PROJECT_BUSY, another agent is working there, so wait and try again later.`;
+
+export function createBoardMcp(source: BoardApi | Configuration) {
+  const api = source instanceof BoardApi ? source : new BoardApi(source);
+  const outside = isOutside(api.config);
   const server = new McpServer({ name: 'paso-board', version: '0.1.0' }, {
-    instructions: `Paso is a local whiteboard with project > scenes > steps. Each step is a full independent snapshot. List projects first. The reserved project _loose holds loose diagrams, one scene each; it is never listed, so work in it only when Paso names it, and only in the named scene. Create scenes and steps in an existing project, then add elements. Duplicate a step to build up an explanation without changing previous steps. ${conventions} ${stale} Call get_step_image after drawing; if unavailable, inspect read_step layout and overlaps or ask for a visual check in Paso.`,
+    instructions: outside
+      ? `${outsideInstructions} ${conventions} ${stale} Call get_step_image after drawing; if unavailable, inspect read_step layout and overlaps or ask the person to look in Paso.`
+      : `Paso is a local whiteboard with project > scenes > steps. Each step is a full independent snapshot. List projects first. The reserved project _loose holds loose diagrams, one scene each; it is never listed, so work in it only when Paso names it, and only in the named scene. Create scenes and steps in an existing project, then add elements. Duplicate a step to build up an explanation without changing previous steps. ${conventions} ${stale} Call get_step_image after drawing; if unavailable, inspect read_step layout and overlaps or ask for a visual check in Paso.`,
   });
   // Antigravity discovers MCP tools on demand unless a tool asks to be always loaded. Paso's agent there has no file
   // tool to read the schemas it would discover, so every board tool is loaded up front. Other clients ignore it.
@@ -45,7 +51,22 @@ export function createBoardMcp(config: Configuration) {
     const found = resolveStepCamera(ordered, ordered.findIndex((step) => step.id === document.id));
     return { ...layout, keptCamera: found ? { fromStepId: ordered[found.stepIndex].id, ...found.camera } : null };
   });
-  tool('create_scene', 'Append an empty scene to an existing project. Optional id is project-wide unique. The service appends safely under its project lock. On uncertain transport failure, read_project before retrying.', { projectId: idSchema, name: z.string().min(1).max(500), id: idSchema.optional() }, false, ({ projectId, ...input }) => api.request(scenePath(projectId), 'POST', input));
+  if (outside) {
+    // The person names things, not IDs: what they have open, and projects by name.
+    tool('get_open_board', 'Say what the person has open in Paso right now: kind ("project" or "loose-diagram"), projectId, projectName, sceneId, sceneName, sceneNumber, stepCount, stepId, stepNumber and stepTitle, as far as something is open. Use it when the person says "this scene", "here" or "the current step". open is null when no board is open in Paso. It reads nothing else on the screen.', {}, true, () => api.request('/api/view'));
+    tool('create_scene', 'Append an empty scene to an existing project, named by projectId or by projectName (the name the person sees in Paso). Then add steps with create_step. Optional id is project-wide unique. There is no tool to create a project: if no project has that name, ask the person to create it in Paso. On uncertain transport failure, read_project before retrying.', { projectId: idSchema.optional(), projectName: z.string().min(1).max(500).optional(), name: z.string().min(1).max(500), id: idSchema.optional() }, false, async ({ projectId, projectName, ...input }) => {
+      if ((projectId === undefined) === (projectName === undefined)) throw new Error('INVALID_INPUT. Give either projectId or projectName.');
+      const id = projectId ?? await projectByName(api, projectName!);
+      return { projectId: id, ...await api.request<object>(scenePath(id), 'POST', input) };
+    });
+    tool('create_loose_diagram', 'Create a loose diagram: a drawing of its own, outside every project, with one empty step, as "New diagram" in Paso does. Returns projectId (always _loose), sceneId, stepId and the step revision; draw in that step with add_elements, and add steps with create_step or duplicate_step in that scene only. Use it when the person asks for a diagram that belongs to no project, or no project fits.', { name: z.string().min(1).max(500), id: idSchema.optional() }, false, async ({ name, id }) => {
+      const scene = await api.request<Envelope<Scene>>(scenePath(LOOSE_PROJECT_ID), 'POST', { name, ...(id ? { id } : {}) });
+      const step = await api.request<Envelope<Step>>(`${scenePath(LOOSE_PROJECT_ID, scene.document.id)}/steps`, 'POST', {});
+      return { projectId: LOOSE_PROJECT_ID, sceneId: scene.document.id, name: scene.document.name, stepId: step.document.id, revision: step.revision };
+    });
+  } else {
+    tool('create_scene', 'Append an empty scene to an existing project. Optional id is project-wide unique. The service appends safely under its project lock. On uncertain transport failure, read_project before retrying.', { projectId: idSchema, name: z.string().min(1).max(500), id: idSchema.optional() }, false, ({ projectId, ...input }) => api.request(scenePath(projectId), 'POST', input));
+  }
   tool('create_step', 'Append an empty full-snapshot step to a scene. Optional id is project-wide unique. Use duplicate_step instead to build on a previous drawing. On uncertain transport failure, read_scene before retrying.', { projectId: idSchema, sceneId: idSchema, id: idSchema.optional(), title: z.string().max(500).optional(), speakerNotes: z.string().max(20_000).optional() }, false, ({ projectId, sceneId, ...input }) => api.request(`${scenePath(projectId, sceneId)}/steps`, 'POST', input));
   tool('duplicate_step', `Append a full copy to the same scene. Keep all element IDs, unknown properties and assets. Optional id is the NEW step ID, not an element ID. Optional title replaces the copied title. ${stale}`, { ...targetShape, revision: revisionSchema, id: idSchema.optional(), title: z.string().max(500).optional() }, false, ({ revision, id, title, ...target }) => api.request(`${stepPath(target)}/duplicate`, 'POST', { ...(id !== undefined ? { id } : {}), ...(title !== undefined ? { title } : {}) }, revision));
   const camera = z.object({ x: z.number().finite(), y: z.number().finite(), width: z.number().finite().positive(), height: z.number().finite().positive() }).strict();
@@ -92,4 +113,17 @@ export function createBoardMcp(config: Configuration) {
     }
   });
   return server;
+}
+
+/** A project the person named: its exact name first, then the same name ignoring case, accents' encoding and spaces around it. */
+async function projectByName(api: BoardApi, name: string) {
+  const { projects } = await api.request<{ projects: Array<{ id: string; document?: { name: string } }> }>('/api/projects');
+  const named = projects.filter((project): project is { id: string; document: { name: string } } => project.document !== undefined);
+  const fold = (value: string) => value.normalize('NFC').trim().toLocaleLowerCase();
+  let found = named.filter((project) => project.document.name === name);
+  if (!found.length) found = named.filter((project) => fold(project.document.name) === fold(name));
+  if (found.length === 1) return found[0].id;
+  if (found.length > 1) throw new Error(`AMBIGUOUS_PROJECT. ${found.length} projects are named "${name}": ${found.map((project) => project.id).join(', ')}. Pass projectId instead.`);
+  const names = named.slice(0, 30).map((project) => `"${project.document.name}"`).join(', ');
+  throw new Error(`PROJECT_NOT_FOUND. No project is named "${name}". ${names ? `The projects are ${names}.` : 'There are no projects yet.'} There is no tool to create a project: ask the person to create it in Paso, or use create_loose_diagram.`);
 }

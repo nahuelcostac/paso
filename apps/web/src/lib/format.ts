@@ -30,3 +30,15 @@ export function formatBytes(bytes: number) {
 
 /** "4 steps" for a scene's heading. An empty scene says so. */
 export const formatSteps = (count: number) => count === 0 ? 'No steps' : plural(count, 'step', 'steps');
+
+/** When something happened, as the history says it: "today, 14:05", "yesterday, 09:12", "Nov 3". */
+export const whenLabel = (iso: string) => {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  const today = new Date();
+  const time = `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+  if (date.toDateString() === today.toDateString()) return `today, ${time}`;
+  const yesterday = new Date(today); yesterday.setDate(today.getDate() - 1);
+  if (date.toDateString() === yesterday.toDateString()) return `yesterday, ${time}`;
+  return date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', ...(date.getFullYear() !== today.getFullYear() ? { year: 'numeric' } : {}) });
+};

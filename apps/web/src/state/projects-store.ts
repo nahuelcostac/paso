@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { LOOSE_PROJECT_ID, isLooseProject, type Project, type Scene } from '@paso/shared';
-import { ApiClient, ApiRequestError, UnavailableError, type AgentEvent, type ProjectListItem, type UnreadableScene, type WorkspaceListing } from '../lib/api';
+import { ApiClient, ApiRequestError, UnavailableError, type AgentEvent, type ExternalSession, type ProjectListItem, type UnreadableScene, type WorkspaceListing } from '../lib/api';
 import { untilNewest } from '../lib/newest';
 
 export type ProjectRow =
@@ -61,6 +61,8 @@ export type ServiceEvent = {
   seq?: number;
   at?: string;
   event?: AgentEvent;
+  /** `external`: the outside agents at work now. */
+  sessions?: ExternalSession[];
 };
 
 /**

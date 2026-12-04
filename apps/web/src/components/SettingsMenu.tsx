@@ -1,5 +1,5 @@
 import { useId, useRef, type ReactNode } from 'react';
-import { Check, Eye, Focus, Grid3x3, ImageDown, Library, Monitor, Moon, Pipette, Sigma, Sun } from 'lucide-react';
+import { Check, Eye, Focus, Grid3x3, ImageDown, Library, Monitor, Moon, Pipette, Plug, Sigma, Sun } from 'lucide-react';
 import { Popover, useMenuKeys } from './Popover';
 import { chooseTheme, useThemeChoice, type ThemeChoice } from '../lib/theme';
 import { CANVAS_BACKGROUNDS, type CanvasMenuHandle } from '../editor/canvas-menu';
@@ -14,7 +14,11 @@ const THEMES: Array<{ value: ThemeChoice; label: string; Icon: typeof Sun }> = [
  * Canvas's drawing, so without one on screen (the Studio, a step still loading) they stay in place, greyed, and a note
  * says where they work; the theme works everywhere.
  */
-export function SettingsMenu({ anchor, onClose, canvas }: { anchor: HTMLElement; onClose: () => void; canvas: CanvasMenuHandle | undefined }) {
+export function SettingsMenu({ anchor, onClose, canvas, onConnectAgent }: {
+  anchor: HTMLElement; onClose: () => void; canvas: CanvasMenuHandle | undefined;
+  /** Settings › “Connect an agent…”, which works with or without a drawing. */
+  onConnectAgent?: () => void;
+}) {
   const list = useRef<HTMLDivElement>(null);
   const onKeyDown = useMenuKeys(list, 'first');
   const noteId = useId();
@@ -97,6 +101,14 @@ export function SettingsMenu({ anchor, onClose, canvas }: { anchor: HTMLElement;
             onChange={(event) => canvas?.setBackground(event.target.value)}
           />
         </div>
+        {onConnectAgent && <>
+          <hr />
+          {/* Not a drawing option: it works everywhere, so it is never greyed. */}
+          <button type="button" role="menuitem" aria-label="Connect an agent…" className="settings-menu__item" onClick={() => { onClose(); onConnectAgent(); }}>
+            <span className="menu__check" aria-hidden="true"><Plug className="i" /></span>
+            <span className="menu__label">Connect an agent…</span>
+          </button>
+        </>}
       </div>
     </Popover>
   );

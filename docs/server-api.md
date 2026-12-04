@@ -37,6 +37,10 @@ subprotocols `paso` and `paso-token.<token>`. The server selects only `paso`.
 Tokens in URLs, cookies and request bodies do not authenticate requests.
 Tokens are never logged or persisted by Paso.
 
+The bearer can also be an outside agent's credential (`paso-client.<id>.<secret>`).
+It authenticates only HTTP requests without an `Origin` header, never the
+WebSocket, and only the board routes listed in [Outside agents](#outside-agents).
+
 `Host` must be exactly `127.0.0.1:<actual-port>` or `localhost:<actual-port>`.
 If present, `Origin` must match one of those HTTP origins or an exact origin
 supplied in `allowedOrigins`. The CLI accepts comma-separated
@@ -941,3 +945,144 @@ in project listings or trigger watcher events. On startup, any run left in
 `running` state because the service stopped is marked `interrupted` and remains
 undoable. The service retains the latest 10 non-active runs per project by
 default (`runRetentionLimit` in `startServer`).
+
+## Outside agents
+
+An agent the person runs themselves (Claude Code, Codex, Cursor, Antigravity or
+any MCP client) reaches the boards through the same board MCP server Paso's own
+agents use, started by that harness with a **client credential** instead of the
+session token. Paso must be open: the MCP server never starts the service. The
+person creates credentials in Settings › “Connect an agent…”.
+
+### Credentials
+
+A credential is `paso-client.<id>.<secret>`: a 16-character base64url ID and a
+43-character base64url secret (256 random bits). The service keeps, per
+credential, its ID, name, creation and last-use times and the SHA-256 of the
+secret, never the secret. Verification compares hashes in constant time. The
+clear value is returned once, by `POST /api/clients`, and shown once in the app.
+
+They are kept in `clients.json` beside the projects folder (the app data folder
+in the desktop app; `PASO_CLIENTS_PATH` or `clientsPath` moves it, never inside
+`dataDir`). The file and a new parent folder are owner-only (`0600`/`0700`), and
+it is written atomically. Credentials survive restarts and are not tied to a
+workspace. A file that cannot be read is never overwritten: listing and creating
+then fail with `500 CLIENTS_UNREADABLE`, and no credential is accepted.
+
+These routes are for the app only (session token; a client credential gets
+`403 OUT_OF_SCOPE`):
+
+| Method | Path | Behaviour |
+| --- | --- | --- |
+| GET | `/api/clients` | `{ clients, setup }`. `clients`: `{ id, name, createdAt, lastUsedAt? }`, without secrets. `setup`: how a harness starts this Paso's MCP server (below). |
+| POST | `/api/clients` | `{ name }`, 1 to 60 characters, unique ignoring case (`409 NAME_TAKEN`). Returns 201 `{ client, token, setup }`. `token` is the only copy of the credential. |
+| PATCH | `/api/clients/:id` | `{ name }`. Returns `{ client }`. |
+| DELETE | `/api/clients/:id` | Revokes it at once: its next request gets `401`. Its sessions end and their restore points close, so what it did stays and can be undone. |
+| GET | `/api/external-sessions` | `{ sessions }`, the outside agents at work (below). |
+| POST | `/api/external-sessions/:id/end` | Ends one session now (“Finish” in the app). |
+| PUT | `/api/view` | `{ projectId, sceneId?, stepId? }` or `null`: what the app has open. |
+
+`setup` is `{ command, args, env, built, discoverable, movable, platform }`:
+the program and arguments of the board MCP server shipped with this Paso, and
+the environment it needs besides the credential (`ELECTRON_RUN_AS_NODE=1` in
+the desktop app; `PASO_DISCOVERY_FILE` when the discovery file is not in its
+default place). `built` is false when the compiled server is missing (run
+`pnpm build`), `discoverable` false when this service publishes no discovery
+file, and `movable` true when the app runs from a disk image or macOS's
+temporary copy of a downloaded app, whose path changes.
+
+### Scope
+
+A client credential reaches only what the board tools use. Anything else,
+including workspaces, harnesses, agent sessions, runs and undo, clients,
+project creation, renaming and deletion, scene renaming, reordering, moving and
+deletion, folders and documents, returns `403 OUT_OF_SCOPE` before the request
+is read.
+
+| Method | Path |
+| --- | --- |
+| GET | `/api/health`, `/api/view`, `/api/projects`, `/api/projects/:p`, `/api/projects/:p/scenes`, `/api/projects/:p/scenes/:s`, `/api/projects/:p/scenes/:s/steps`, `/api/projects/:p/scenes/:s/steps/:t`, `/api/projects/:p/assets/:file` |
+| POST | `/api/formulas/render`, `/api/projects/:p/scenes`, `/api/projects/:p/scenes/:s/steps`, `/api/projects/:p/scenes/:s/steps/:t/duplicate` |
+| PUT | `/api/projects/:p/scenes/:s/steps/:t`, `/api/projects/:p/scenes/:s/steps/:t/formulas` |
+| DELETE | `/api/projects/:p/scenes/:s/steps/:t`, `/api/client-session` |
+
+A credential sent with an `Origin` header is refused (`401`): a web page cannot
+use one even if it learns it. Every write with a credential is an agent's
+(`X-Paso-Actor` is ignored), and `_loose` is created on the first write to it.
+
+### Discovery
+
+While it runs, the service writes `service.json` beside the projects folder
+(`PASO_DISCOVERY_FILE` or `discoveryPath` moves it):
+`{ schemaVersion: 1, url, pid, startedAt }`, owner-only, with no token. It is
+removed when the service closes or its process exits, only if it is still the
+one this service wrote. The MCP server reads it on every call, so it follows
+Paso across restarts and port changes; a missing file, or one whose process is
+gone, means Paso is closed. The CLI and the desktop app publish it; an embedder
+of `startServer` does so only when it passes `discoveryPath`.
+
+### Sessions and undo
+
+Each MCP server process is one **session**: it sends a random
+`X-Paso-Client-Session` on every request (a client that sends none has one
+session per credential). Its first write to a project starts a run labelled
+`external:<credential id>:<credential name>`, which is its restore point there.
+Later writes join it. A session that writes to two projects has one run in each.
+
+A session ends, and its runs finish, when:
+
+- its MCP server stops: on end of stdin, `SIGINT` or `SIGTERM` it sends
+  `DELETE /api/client-session`;
+- it makes no request for 90 seconds;
+- the person presses “Finish” in the app (`POST /api/external-sessions/:id/end`);
+- its credential is revoked, the workspace changes, or the service closes.
+
+A finished run is undone in one action, through the usual
+[undo routes](#agent-runs-and-restore-points) and with the same conflict rules.
+The next write after a session ends starts a new session and run.
+
+Only one run is active per project. A write from an outside agent while another
+run holds the project (Paso's own agent, or another outside session) returns
+`409 PROJECT_BUSY` naming who holds it, and nothing is written; reads still
+work. Starting Paso's own agent on a project an outside session holds returns
+`409 PROJECT_BUSY` too.
+
+Sessions are broadcast as `{ type: "external", sessions }` whenever they start,
+move or end. Each is `{ id, clientId, name, projectId?, sceneId?, stepId?,
+startedAt, lastActiveAt, runs: [{ projectId, runId }] }`, where the place is the
+last one it read or wrote.
+
+### What is open
+
+The app reports what it shows with `PUT /api/view`, IDs only. `GET /api/view`
+returns `{ open: null }` when nothing is open, or `{ open: { kind, projectId,
+projectName, sceneId?, sceneName?, sceneNumber?, stepCount?, stepId?,
+stepNumber?, stepTitle? } }` resolved from current files, with `kind`
+`"project"` or `"loose-diagram"`. It is cleared when the last app window
+disconnects and when the workspace changes.
+
+### Threat model
+
+- **Who holds a credential.** The person, who pastes it into one harness's
+  user configuration. That harness and anything able to read its configuration
+  file can use the boards while Paso is open, within the scope above. It cannot
+  read other files, run commands through Paso, start Paso's agents, see other
+  credentials or the session token, or reach Paso's settings.
+- **Revocation** takes effect on the next request and ends the agent's sessions.
+  Nothing it wrote is lost, and its runs stay undoable.
+- **At rest** only hashes are stored, owner-only. Reading `clients.json` gives no
+  usable credential. Writing it (as the same user) could add one, but that user
+  can already edit the projects directly.
+- **On the network** the service listens on loopback only and keeps its Host
+  check. Credentials are refused with any `Origin` and on the WebSocket, so a
+  web page in a browser cannot use one, and DNS rebinding still fails the Host
+  check.
+- **Discovery** holds only an address and a process ID. Another local process
+  can read it, but needs a credential to do anything. A stale file whose process
+  ID was reused makes the MCP server try a closed port and say Paso is not
+  running; a different program on a reused port would receive the credential,
+  as any loopback service could, which is why the file is removed on exit.
+- **Not covered:** malware running as the same user, which can read the
+  harness's configuration or the projects themselves, and what the harness
+  itself does with its other tools. Paso limits only what reaches its boards.
+

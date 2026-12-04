@@ -1,5 +1,5 @@
 import { app, BrowserWindow, dialog, ipcMain, net, protocol, session, shell } from 'electron';
-import { dataDirectory, startServer } from '@paso/server';
+import { dataDirectory, discoveryPath, startServer } from '@paso/server';
 import { existsSync } from 'node:fs';
 import { createServer as createSocket } from 'node:net';
 import { dirname, join, resolve } from 'node:path';
@@ -37,6 +37,9 @@ async function start() {
   const port = await freePort();
   service = await startServer({
     dataDir, port: 0, allowedOrigins: [APP_ORIGIN],
+    // Where agents run outside Paso find it while it is open (Settings › “Connect an agent…”). Their credentials sit
+    // beside it, in clients.json.
+    discoveryPath: process.env.PASO_DISCOVERY_FILE || discoveryPath(dataDir), clientsPath: process.env.PASO_CLIENTS_PATH,
     agent: { mcp: { command: process.env.PASO_DEV_NODE, entry: join(root, 'apps/mcp/dist/cli.js') } },
     openFolder: async (path) => { const error = await shell.openPath(path); if (error) throw new Error(error); },
   });

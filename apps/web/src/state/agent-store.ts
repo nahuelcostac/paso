@@ -10,6 +10,7 @@ import {
   type AgentSessionInfo,
   type DetectedHarness,
   type CodexModel,
+  type ExternalSession,
   type HarnessId,
   type OutgoingAttachment,
   type RunSummary,
@@ -210,6 +211,10 @@ export type AgentState = {
   drafts: Record<string, DraftAttachment[] | undefined>;
   /** Why something could not be attached, per project and scene. */
   attachNotice: Record<string, string | undefined>;
+  /** Agents the person runs outside Paso, at work now. */
+  external: ExternalSession[];
+  /** Outside agents' finished runs whose notice was closed in this window. */
+  dismissedRuns: string[];
 };
 
 export const conversationKey = (projectId: string, sceneId?: string | null) => `${projectId}:${sceneId ?? ''}`;
@@ -267,6 +272,8 @@ export class AgentStore {
     notice: {},
     drafts: {},
     attachNotice: {},
+    external: [],
+    dismissedRuns: [],
   };
   private listeners = new Set<() => void>();
   private unsubscribe?: () => void;
@@ -299,6 +306,7 @@ export class AgentStore {
   start() {
     this.disposed = false;
     this.unsubscribe = this.subscribeEvents((event) => this.onEvent(event));
+    void this.loadExternal();
   }
   dispose() {
     this.disposed = true;
@@ -707,14 +715,41 @@ export class AgentStore {
     await this.loadRuns(projectId);
   }
 
+  // Outside agents ------------------------------------------------------------------------------------------
+
+  private async loadExternal() {
+    try { this.setExternal(await this.api.listExternalSessions()); } catch { /* The stream's next event brings them. */ }
+  }
+  /** Their restore points open and close as they work, so the runs of the projects shown here are read again. */
+  private setExternal(sessions: ExternalSession[]) {
+    this.set({ external: sessions });
+    for (const projectId of this.projects) {
+      clearTimeout(this.runReloads.get(`external:${projectId}`));
+      this.runReloads.set(`external:${projectId}`, setTimeout(() => {
+        this.runReloads.delete(`external:${projectId}`);
+        if (!this.disposed) void this.loadRuns(projectId);
+      }, 150));
+    }
+  }
+  /** Ends an outside agent's session now, so what it did can be undone. */
+  async endExternal(sessionId: string) {
+    try { await this.api.endExternalSession(sessionId); }
+    catch (error) { if (!(error instanceof ApiRequestError && error.code === 'NOT_FOUND')) throw error; }
+  }
+  dismissRun(runId: string) {
+    if (!this.state.dismissedRuns.includes(runId)) this.set({ dismissedRuns: [...this.state.dismissedRuns, runId] });
+  }
+
   // Events -------------------------------------------------------------------------------------------------
 
   private onEvent(event: ServiceEvent) {
     if (event.type === 'ready') {
       // Reconnected: there is no replay log for the socket, so read everything again.
       for (const projectId of this.projects) void this.openProject(projectId, true);
+      void this.loadExternal();
       return;
     }
+    if (event.type === 'external' && event.sessions) { this.setExternal(event.sessions); return; }
     if (event.type === 'created' && event.kind === 'step' && event.projectId && event.sceneId && event.id) {
       this.attachCreatedStep(event.projectId, event.sceneId, event.id);
     }

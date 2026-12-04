@@ -15,6 +15,7 @@ import { ThumbnailCache } from './editor/thumbnails';
 import { ProjectsPanel } from './components/ProjectsPanel';
 import { SceneList } from './components/SceneList';
 import { AgentWorking } from './components/AgentWorking';
+import { OutsideAgent, outsideAt, outsideRun } from './components/OutsideAgent';
 import { BOARD_MIN, Splitter, useAgentWidth, useProjectsWidth } from './components/Splitter';
 import { Sidebar, type SidePanel } from './components/Sidebar';
 import { ViewSwitch, viewShortcut } from './components/ViewSwitch';
@@ -30,6 +31,7 @@ import { shownFilter, showsUnder } from './lib/project-filter';
 import { stepCount } from './components/LooseRow';
 
 const Canvas = lazy(() => import('./editor/Canvas'));
+const ConnectAgentDialog = lazy(() => import('./components/ConnectAgentDialog').then((module) => ({ default: module.ConnectAgentDialog })));
 const ExportDialog = lazy(() => import('./export/ExportDialog').then((module) => ({ default: module.ExportDialog })));
 
 /** Below this the canvas would not fit beside a panel: the left spot's panel opens over the content, as a drawer. */
@@ -158,6 +160,8 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
   const [sceneError, setSceneError] = useState<string>();
   /** A workspace that couldn't be opened, added or removed, from the activity bar's switcher. */
   const [workspaceNotice, setWorkspaceNotice] = useState<string | null>(null);
+  /** Settings › “Connect an agent…” is open. */
+  const [connecting, setConnecting] = useState(false);
   /** The scene “Export…” was chosen for, from the sidebar. */
   const [exporting, setExporting] = useState<{ projectId: string; scene: Scene } | null>(null);
   /** The project the sidebar acts on: the open one, or another expanded there. */
@@ -347,11 +351,33 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
   // The agent's marks on steps and its notice in the top bar follow the open project in both views.
   useEffect(() => { if (openProject) void agentStore.openProject(openProject.id); }, [agentStore, openProject?.id]);
   const sceneDocuments = useMemo(() => scenes?.map((item) => item.document) ?? [], [scenes]);
-  const marks = useMemo(() => stepMarks(agentState.turns, agentState.runs[openProject?.id ?? ''], openProject?.id), [agentState.turns, agentState.runs, openProject?.id]);
+  // An agent the person runs outside Paso, at work on this project, or its last run here, which can still be undone.
+  const outside = outsideAt(agentState.external, openProject?.id, onlySceneId);
+  const outsideDone = outside ? undefined : outsideRun(agentState.runs[openProject?.id ?? ''], agentState.dismissedRuns, onlySceneId);
+  const marks = useMemo(() => {
+    const own = stepMarks(agentState.turns, agentState.runs[openProject?.id ?? ''], openProject?.id);
+    return outside?.stepId ? { ...own, [outside.stepId]: 'working' as const } : own;
+  }, [agentState.turns, agentState.runs, openProject?.id, outside?.stepId]);
+  // What is open, for an outside agent's get_open_board: IDs only, said again whenever the stream reconnects.
+  const viewKey = openProject ? JSON.stringify([openProject.id, sceneId ?? null, sceneId ? route.stepId ?? null : null]) : 'null';
+  useEffect(() => {
+    const report = () => {
+      const [projectId, scene, step] = JSON.parse(viewKey) as [string, string | null, string | null] | null ?? [];
+      void api.reportView(projectId ? { projectId, ...(scene ? { sceneId: scene } : {}), ...(step ? { stepId: step } : {}) } : null).catch(() => {});
+    };
+    const timer = setTimeout(report, 150);
+    const unsubscribe = store.subscribeEvents((event) => { if (event.type === 'ready') report(); });
+    return () => { clearTimeout(timer); unsubscribe(); };
+  }, [viewKey, api, store]);
   const working = useMemo(() => activeTurn(agentState.turns, openProject?.id), [agentState.turns, openProject?.id]);
   // Without the panel in view, the Agent button has a dot, and a pill says who is changing which step where nothing else
   // shows it: in the Studio, and on a plain whiteboard, which hides its step strip. The Canvas's strip marks the step.
   const statusShown = Boolean(openProject && (overview || plainLoose) && working && shown !== 'agent');
+  // An outside agent's pill: on the Canvas it floats over the drawing, above the step strip; elsewhere at the foot of the view.
+  const outsidePill = openProject && (outside || outsideDone) && !(statusShown && working) ? <OutsideAgent
+    key={outside?.id ?? outsideDone?.id} store={agentStore} projectId={openProject.id} session={outside} run={outsideDone} scenes={sceneDocuments}
+    onCanvas={route.view === 'canvas'} onOpenStep={(id, stepId) => navigate({ projectId: openProject.id, view: 'canvas', sceneId: id, stepId })}
+  /> : null;
   const workingAt = working?.step && sceneDocuments.length ? (() => {
     for (const [index, scene] of sceneDocuments.entries()) {
       const at = scene.stepIds.indexOf(working.step!.stepId);
@@ -436,6 +462,7 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
         working={Boolean(openProject && working && shown !== 'agent')}
         onPanel={choosePanel}
         canvasMenu={canvasMenu}
+        onConnectAgent={() => setConnecting(true)}
         workspace={(stop) => <WorkspaceSwitcher api={api} store={store} state={state} onSwitchWorkspace={switchWorkspace} onNotice={setWorkspaceNotice} {...stop} />}
       >
         {shown === 'projects' && (
@@ -520,6 +547,7 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
           onStop: () => void agentStore.stop(openProject.id),
         }}
       />}
+      {route.view !== 'canvas' && outsidePill}
       {shown === 'projects' && (
         // On a narrow window the projects open over the content, and a press beside them closes them.
         <div className="projects-scrim" aria-hidden="true" onPointerDown={() => chooseSide(null)} />
@@ -527,11 +555,14 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
       {row?.kind === 'ok' ? <div className="main">{route.view === 'canvas' ? <Suspense fallback={<main className="main-message" aria-label="Canvas">Loading…</main>}>
           <Canvas
             key={row.id} api={api} store={steps} actions={actions} projectId={row.id} projectName={row.project.name} scenes={scenes} structureRevision={row.revision} refreshScenes={refreshScenes} route={route} navigate={navigate} stepAgentStates={marks}
-            notices={shown === 'projects' ? undefined : notices}
+            notices={shown === 'projects' ? undefined : notices} overlay={outsidePill}
             views={viewSwitch} corner={presentButton} subscribeEvents={store.subscribeEvents} loose={looseOpen} menu={canvasMenu}
           />
         </Suspense> : <Storyboard key={row.id} api={api} projectId={row.id} projectName={row.project.name} onlySceneId={onlySceneId} listedSize={onlySceneId ? stepCount(row.steps) : formatSize(row.scenes, row.steps)} events={store.subscribeEvents} thumbnails={thumbnails} route={route} navigate={navigate} stepAgentStates={marks} notices={shown === 'projects' ? undefined : notices} views={viewSwitch} corner={presentButton} renameStep={(target, title) => steps.retitleStep(target, title)} addToChat={addToChat} />}</div>
       : <div className="main"><MainView state={state} row={row} requestedId={route.projectId} onCreate={startCreating} onRetry={() => store.retry()} /></div>}
+      {connecting && <Suspense fallback={null}>
+        <ConnectAgentDialog api={api} external={agentState.external} onClose={() => setConnecting(false)} />
+      </Suspense>}
       {exporting && <Suspense fallback={null}>
         <ExportDialog
           api={api} projectId={exporting.projectId} scene={exporting.scene} onClose={() => setExporting(null)}
