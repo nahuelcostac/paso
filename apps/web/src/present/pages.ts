@@ -26,11 +26,12 @@ export async function loadDeck(api: ApiClient, projectId: string, sceneId: strin
 export const pageKey = (deck: Deck, step: DeckStep, theme: Theme) => JSON.stringify([step.id, step.revision, theme, deck.anchor]);
 
 /**
- * Draws one step and waits until the browser can paint it, so the swap to it cannot flash. The drawing has no
- * background: Present paints the paper across the whole screen, and the export would stop at its own edge.
- * Fonts and images travel inside the SVG. A dark export keeps images from inverting, as thumbnails do.
+ * Draws one step as an SVG that maps onto the deck's anchor, so every step of the scene shares one coordinate system.
+ * The drawing has no background: Present paints the paper across the whole screen, and the export would stop at its
+ * own edge. Fonts and images travel inside the SVG. A dark export keeps images from inverting, as thumbnails do.
+ * Present shows it, and the presentation export (`export/slides.ts`) draws it onto its slides.
  */
-export async function renderPage(api: ApiClient, projectId: string, deck: Deck, step: DeckStep, theme: Theme): Promise<Page> {
+export async function drawStep(api: ApiClient, projectId: string, deck: Deck, step: DeckStep, theme: Theme): Promise<{ svg: SVGSVGElement; paper: string }> {
   const { convertToExcalidrawElements, exportToSvg } = await excalidraw();
   const files = await loadFiles(api, projectId, step.document);
   const [left, top, right, bottom] = deck.anchor;
@@ -39,9 +40,15 @@ export async function renderPage(api: ApiClient, projectId: string, deck: Deck, 
     elements: [...anchor, ...step.elements], files: canvasFiles(files), exportPadding: 0,
     appState: { ...step.document.appState, exportWithDarkMode: theme === 'dark', exportBackground: false, exportEmbedScene: false },
   }));
+  return { svg, paper: step.document.appState.viewBackgroundColor ?? '#ffffff' };
+}
+
+/** Draws one step and waits until the browser can paint it, so the swap to it cannot flash. */
+export async function renderPage(api: ApiClient, projectId: string, deck: Deck, step: DeckStep, theme: Theme): Promise<Page> {
+  const { svg, paper } = await drawStep(api, projectId, deck, step, theme);
   const url = URL.createObjectURL(new Blob([svg.outerHTML], { type: 'image/svg+xml' }));
   const image = new Image();
   image.src = url;
   await image.decode().catch(() => { /* It still loads when it is shown, a moment later. */ });
-  return { key: pageKey(deck, step, theme), stepId: step.id, url, content: deck.content, anchor: deck.anchor, paper: step.document.appState.viewBackgroundColor ?? '#ffffff' };
+  return { key: pageKey(deck, step, theme), stepId: step.id, url, content: deck.content, anchor: deck.anchor, paper };
 }

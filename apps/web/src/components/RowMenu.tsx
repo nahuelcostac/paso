@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { FolderInput, FolderOpen, Pencil, Trash2 } from 'lucide-react';
 import { Popover } from './Popover';
+import { ExportItem } from './SceneList';
 
 type Props = {
   anchor: HTMLElement; name: string; onRename: () => void; onDelete: () => void; onClose: () => void;
@@ -8,9 +9,12 @@ type Props = {
   onReveal?: () => void;
   /** “Move to project…”, for a loose diagram. */
   onMove?: () => void;
+  /** “Export…”, for a loose diagram, with its number of steps. */
+  onExport?: () => void;
+  steps?: number;
 };
 
-export function RowMenu({ anchor, name, onRename, onReveal, onMove, onDelete, onClose }: Props) {
+export function RowMenu({ anchor, name, onRename, onReveal, onMove, onExport, steps = 0, onDelete, onClose }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const items = () => [...(ref.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
   useEffect(() => { items()[0]?.focus(); }, []);
@@ -36,6 +40,7 @@ export function RowMenu({ anchor, name, onRename, onReveal, onMove, onDelete, on
       <div ref={ref}>
         <button type="button" role="menuitem" onClick={() => { onClose(); onRename(); }}><Pencil className="i" aria-hidden="true" />Rename</button>
         {onMove && <button type="button" role="menuitem" onClick={() => { onClose(); onMove(); }}><FolderInput className="i" aria-hidden="true" />Move to project…</button>}
+        {onExport && <ExportItem steps={steps} onExport={() => { onClose(); onExport(); }} />}
         {onReveal && <button type="button" role="menuitem" onClick={() => { onClose(); onReveal(); }}><FolderOpen className="i" aria-hidden="true" />Open folder</button>}
         <button type="button" role="menuitem" className="menu__danger" onClick={() => { onClose(); onDelete(); }}><Trash2 className="i" aria-hidden="true" />Delete…</button>
       </div>

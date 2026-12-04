@@ -6,12 +6,14 @@ type Props = {
   /** A confirmation is an alertdialog. A dialog to work in, such as the folder explorer, is a plain dialog. */
   role?: 'alertdialog' | 'dialog';
   className?: string;
+  /** For a dialog that must sit above a layer over the app, such as the presentation. */
+  scrimClassName?: string;
 };
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** A confirmation. It traps focus, closes on Escape or a press on the scrim, and gives focus back when it closes. */
-export function Dialog({ title, onClose, children, role = 'alertdialog', className = '' }: Props) {
+export function Dialog({ title, onClose, children, role = 'alertdialog', className = '', scrimClassName = '' }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
 
@@ -23,7 +25,7 @@ export function Dialog({ title, onClose, children, role = 'alertdialog', classNa
   }, []);
 
   return createPortal(
-    <div className="scrim" onPointerDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <div className={`scrim ${scrimClassName}`.trim()} onPointerDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <div
         ref={ref}
         role={role}
