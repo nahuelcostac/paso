@@ -184,8 +184,8 @@ export function ConnectAgentDialog({ api, external, onClose }: { api: ApiClient;
     } catch (error) { setCreateError(problem(error, "Couldn't create the credential. Try again.")); }
     finally { setCreating(false); }
   };
-  // At work on a board, not merely connected: a session that has only asked what is open has no place yet.
-  const working = new Set(external.filter((session) => session.projectId).map((session) => session.clientId));
+  // At work: it has changed something in this session. An agent that only reads is not working.
+  const working = new Set(external.filter((session) => session.runs.length > 0).map((session) => session.clientId));
 
   return (
     <Dialog title="Connect an agent" role="dialog" className="dialog--connect" onClose={onClose}>

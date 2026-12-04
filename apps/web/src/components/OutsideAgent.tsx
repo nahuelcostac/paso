@@ -7,9 +7,13 @@ import { UndoDialog, useRunUndo } from './AgentPanel';
 
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
-/** An outside agent's session at work on this project (for a loose diagram, on that diagram). */
+/**
+ * An outside agent's session at work on this project: one that has changed something here (it holds a restore point on
+ * it). An agent that only reads is not shown. In a loose diagram, only while it is on that diagram.
+ */
 export function outsideAt(sessions: ExternalSession[], projectId: string | undefined, onlySceneId?: string) {
-  return sessions.find((session) => session.projectId === projectId && (!onlySceneId || session.sceneId === onlySceneId));
+  return sessions.find((session) => session.runs.some((run) => run.projectId === projectId)
+    && (!onlySceneId || (session.projectId === projectId && session.sceneId === onlySceneId)));
 }
 
 /**

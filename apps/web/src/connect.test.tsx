@@ -71,11 +71,16 @@ describe('which outside agent the open board shows', () => {
   } as unknown as RunSummary);
 
   it('finds a session on the project, or on the loose diagram that is open', () => {
-    const sessions: ExternalSession[] = [{ id: 'e1', clientId: 'c1', name: 'Codex', projectId: '_loose', sceneId: 'd2', startedAt: '', lastActiveAt: '', runs: [] }];
+    const sessions: ExternalSession[] = [{ id: 'e1', clientId: 'c1', name: 'Codex', projectId: '_loose', sceneId: 'd2', startedAt: '', lastActiveAt: '', runs: [{ projectId: '_loose', runId: 'r' }] }];
     expect(outsideAt(sessions, '_loose')?.id).toBe('e1');
     expect(outsideAt(sessions, '_loose', 'd1')).toBeUndefined();
     expect(outsideAt(sessions, '_loose', 'd2')?.id).toBe('e1');
     expect(outsideAt(sessions, 'p')).toBeUndefined();
+    // An agent that has only read is not working there, wherever it reads.
+    const reading: ExternalSession[] = [{ ...sessions[0], projectId: 'p', sceneId: 's', runs: [] }];
+    expect(outsideAt(reading, 'p')).toBeUndefined();
+    // One that changed this project and now reads another is still at work here.
+    expect(outsideAt([{ ...sessions[0], projectId: 'q', runs: [{ projectId: 'p', runId: 'r' }] }], 'p')?.id).toBe('e1');
   });
 
   it('offers to undo only an outside agent\'s last run that was not closed, and in a loose diagram only one that touched it', () => {
@@ -205,6 +210,12 @@ describe('an outside agent on the open board', () => {
     await waitFor(async () => expect((await call('/api/view', 'GET', undefined, credential)).body).toMatchObject({
       open: { kind: 'project', projectId: 'p', projectName: 'Física', sceneId: 'intro', sceneName: 'Introducción', sceneNumber: 1, stepId: 'intro-1', stepNumber: 1, stepCount: 1 },
     }), patience);
+
+    // While it only reads, it is not shown as working.
+    expect((await call('/api/projects/p/scenes/intro/steps/intro-1', 'GET', undefined, credential, 'session-1')).status).toBe(200);
+    await waitFor(async () => expect((await call('/api/external-sessions')).body.sessions).toContainEqual(expect.objectContaining({ projectId: 'p', stepId: 'intro-1', runs: [] })), patience);
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    expect(screen.queryByRole('status', { name: /Outside agent/ })).not.toBeInTheDocument();
 
     // It creates a scene with two steps: the board shows who is working, and where.
     const created = await call('/api/projects/p/scenes', 'POST', { id: 'ondas', name: 'Ondas' }, credential, 'session-1');
