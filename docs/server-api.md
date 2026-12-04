@@ -115,7 +115,7 @@ Document bodies never contain revision fields.
 | GET | `/projects` | `{ projects: [{ id, document, revision } or { id, error }] }` |
 | POST | `/projects` | `{ name, id?, icon? }`, returns 201 |
 | GET, PATCH, DELETE | `/projects/:p` | Read, change with `{ name?, icon? }`, or delete recursively |
-| GET, POST, PUT | `/projects/:p/scenes` | List `{ scenes: [...] }`, create `{ name, id? }`, or reorder `{ ids }` |
+| GET, POST, PUT | `/projects/:p/scenes` | List `{ scenes: [...], unreadable: [...] }`, create `{ name, id? }`, or reorder `{ ids }` |
 | GET, PATCH, DELETE | `/projects/:p/scenes/:s` | Read, rename with `{ name }`, or delete recursively |
 | GET, POST, PUT | `/projects/:p/scenes/:s/steps` | List `{ steps: [...] }`, create a snapshot, or reorder `{ ids }` |
 | GET, PUT, DELETE | `/projects/:p/scenes/:s/steps/:t` | Read, replace a complete versioned step, or delete |
@@ -227,9 +227,29 @@ A recursive filesystem watcher and a one-second fallback scan compare exact
 file hashes. API writes use the same comparison under the same project queue,
 so they do not produce duplicate watcher events. Hidden temporary files,
 unknown filenames and invalid path IDs are ignored. Recognized documents go
-through shared parsing; a project read validates the whole discovered tree,
-filename IDs and asset existence. A corrupt or newer-version project appears
-as an individual error in the project list. Repair such files on disk.
+through shared parsing; a project read validates the discovered tree, filename
+IDs and asset existence. A corrupt or newer-version `project.json` makes the whole
+project an individual error in the project list. Repair such files on disk.
+
+Every scene is validated on its own, so a problem inside one scene marks only that
+scene. The project, loose diagrams' `_loose` included, still lists and opens, and its
+other scenes work as usual. A scene is unreadable when its `scene.json` or one of its
+step files cannot be parsed, its folder or `scene.json` is missing, `project.json`
+does not list it, a step breaks tree validation (for example two elements with the
+same ID in one step, or an image with no manifest entry), or it uses an asset that
+is missing. When two scenes that are each valid clash, such as by sharing a step ID,
+the later one in `sceneIds` is marked. `GET /projects/:p/scenes` lists unreadable
+scenes apart, in `unreadable`, as `{ id, name?, message }`: `name` comes from its
+`scene.json` when that parses, and `message` gives the reason, naming the step by its
+position, such as `Step 5: Duplicate element ID "comb_t" within a step.`.
+
+An unreadable scene cannot be read, edited, deleted or moved: those routes answer 422
+`SCENE_UNREADABLE` with the reason. Its files are never rewritten or removed. Writes
+to the rest of the project keep its ID in `sceneIds`, in its place, even when a scene
+reorder leaves it out, and refuse with 409 `ID_COLLISION` a new scene or step that
+would take one of its IDs. An asset its steps name is not deleted. Undoing an agent
+run that would restore such a scene is refused the same way. Once its files are
+repaired on disk, the next read finds it again.
 
 Writes use a temporary file in the destination directory, flush it, then
 rename it. Requests and watcher scans serialize per project. This is atomic
@@ -257,7 +277,7 @@ shared-schema issue details.
 | 409 | Stale revision, existing ID or path collision, immutable asset or asset still in use |
 | 413 | Body too large |
 | 415 | JSON Content-Type required |
-| 422 | Invalid on-disk project, unsafe link or missing referenced asset |
+| 422 | Invalid on-disk project, unreadable scene (`SCENE_UNREADABLE`), unsafe link or missing referenced asset |
 | 428 | If-Match required |
 | 500 | Unexpected local service failure |
 

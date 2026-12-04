@@ -133,7 +133,7 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
   const plainLoose = Boolean(looseDiagram && looseDiagram.steps <= 1);
   const looseRow = useMemo((): ProjectRow | undefined => state.loose && looseDiagram ? {
     kind: 'ok', id: LOOSE_PROJECT_ID, project: { ...state.loose.project, name: looseDiagram.scene.name },
-    revision: state.loose.revision, scenes: 1, steps: looseDiagram.steps, sceneList: [looseDiagram.scene],
+    revision: state.loose.revision, scenes: 1, steps: looseDiagram.steps, sceneList: [looseDiagram.scene], unreadable: [],
   } : undefined, [state.loose, looseDiagram]);
   const row = looseOpen ? looseRow : state.rows.find((candidate) => candidate.id === route.projectId);
   const openProject = row?.kind === 'ok' ? row : undefined;
@@ -439,7 +439,7 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
             store={store}
             notices={notices}
             // Under each expanded project: its scenes. The open one shows them as the board reads them, the others as listed.
-            sceneList={(projectRow, transfer) => {
+            sceneList={(projectRow, transfer, explain) => {
               const open = isOpen(projectRow.id);
               if (open && !scenes) return null;
               const listed = open ? sceneDocuments : projectRow.sceneList;
@@ -454,6 +454,8 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
                 onRename={(id, name) => renameScene(projectRow.id, id, name)}
                 onDelete={(id) => deleteScene(projectRow.id, id)}
                 transfer={transfer}
+                unreadable={projectRow.unreadable}
+                onExplain={explain}
               />;
             }}
             state={state}

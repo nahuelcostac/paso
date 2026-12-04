@@ -209,7 +209,7 @@ describe('assets and disk validation', () => {
     expect((await api(`${p}/assets/image.png`, 'DELETE', undefined, assetRevision)).status).toBe(204);
     expect((await api(`${p}/assets/image.png`)).status).toBe(404);
   });
-  it.each(['corrupt', 'newer', 'mismatched', 'unlisted', 'missing-asset', 'invalid-directory'])('isolates a %s project from healthy projects', async (mode) => {
+  it.each(['corrupt', 'newer', 'mismatched', 'unlisted', 'missing-asset', 'invalid-directory'])('isolates a %s project or scene from healthy projects', async (mode) => {
     await project();
     await mkdir(join(dataDir, 'bad'), { recursive: true });
     const invalid = createProject('Bad', { id: mode === 'mismatched' ? 'wrong' : 'bad' });
@@ -227,6 +227,17 @@ describe('assets and disk validation', () => {
     }
     const listed = await api('/api/projects'); expect(listed.status).toBe(200);
     expect(listed.data.projects.find((x: { id: string }) => x.id === 'p').document.name).toBe('Project');
+    if (mode === 'unlisted' || mode === 'missing-asset') {
+      // A problem inside one scene marks that scene, not the whole project.
+      expect(listed.data.projects.find((x: { id: string }) => x.id === 'bad').error).toBeUndefined();
+      const scenes = await api('/api/projects/bad/scenes');
+      expect(scenes.data.scenes).toEqual([]);
+      expect(scenes.data.unreadable).toEqual([{ id: 'scene', name: 'Unlisted', message: mode === 'unlisted'
+        ? 'project.json does not list this scene.' : 'Missing or unreadable asset assets/missing.png.' }]);
+      expect((await api('/api/projects/bad/scenes/scene')).status).toBe(422);
+      expect((await api(p)).status).toBe(200);
+      return;
+    }
     const error = listed.data.projects.find((x: { id: string }) => x.id === 'bad').error;
     expect(error.code).toBe('INVALID_PROJECT');
     if (mode === 'newer') expect(error.message).toContain('Upgrade Paso');
