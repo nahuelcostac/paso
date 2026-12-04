@@ -15,7 +15,8 @@ import type { DemoDeck } from './deck';
 
 const site = join(import.meta.dirname, '..');
 const root = join(site, '../..');
-const read = (path: string) => readFileSync(join(site, path), 'utf8');
+// A Windows checkout has CRLF line endings.
+const read = (path: string) => readFileSync(join(site, path), 'utf8').replace(/\r\n/g, '\n');
 const json = <T>(path: string) => JSON.parse(read(path)) as T;
 const slugs = readdirSync(join(site, 'demo'), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
 

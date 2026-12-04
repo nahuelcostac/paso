@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SITE_BASE } from '../vite.config';
 
-const source = readFileSync(join(import.meta.dirname, '../../../.github/workflows/site.yml'), 'utf8');
+// A Windows checkout has CRLF line endings.
+const source = readFileSync(join(import.meta.dirname, '../../../.github/workflows/site.yml'), 'utf8').replace(/\r\n/g, '\n');
 /** The lines of one job, up to the next job. */
 const job = (name: string) => source.split(/^ {2}(?=[\w-]+:$)/m).find((part) => part.startsWith(`${name}:`)) ?? '';
 
