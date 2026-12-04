@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "lithium-ion",
+  "name": "Batteries",
+  "stepIds": [
+    "b1-cell",
+    "b2-charged",
+    "b3-discharge",
+    "b4-reactions",
+    "b5-charge",
+    "b6-energy",
+    "b7-ageing",
+    "b8-faster"
+  ]
+}

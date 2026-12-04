@@ -1,0 +1,21 @@
+{
+  "name": "@paso/site",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "render": "node scripts/render-demo.mjs"
+  },
+  "dependencies": {
+    "@paso/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "vite": "^6.4.1"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "79e7327e-a806-4cf4-8c7f-d42a138e938b",
+  "name": "Model vs agent",
+  "stepIds": [
+    "dca76355-1988-4fc9-9f56-53336791710c",
+    "5fee879b-406a-45f6-a39f-d493875d7170",
+    "becf144c-0088-40e2-8338-16f46489eb30",
+    "edd5c44e-b1f5-4fd4-beb7-f75c34b751c6",
+    "eb67754c-023a-4b48-b138-7b32922d2695",
+    "paso-limite",
+    "h1-marco",
+    "h2-detecta",
+    "h3-ejecuta",
+    "h4-resultado",
+    "h5-resumen",
+    "a1-bucle",
+    "a2-fin",
+    "a3-agente",
+    "a4-resumen"
+  ]
+}
