@@ -1,0 +1,38 @@
+# Paso
+
+> Paso is a free, open-source (MIT) whiteboard for explaining a concept one step at a time and presenting it, made mainly for teachers. It is built on Excalidraw, runs on the user's own computer with no account, and lets the user's own AI agent draw on the same board.
+
+## What it does
+
+- A project holds scenes, and a scene holds steps. Each step is a complete snapshot of the drawing; you duplicate a step and add the next part.
+- Present mode walks through the steps with the arrow keys. A step can zoom to a part of the drawing, and holding the pointer draws with a laser.
+- Export a scene to PowerPoint (.pptx) or PDF, one slide per step.
+- LaTeX formulas are rendered on the user's computer and placed on the board.
+
+## Privacy and data
+
+- Local-first: each project is a folder with one readable JSON file per step. It works offline.
+- No account, no telemetry, no crash reports, no update checks.
+- The app talks only to its own local service, which listens on 127.0.0.1.
+
+## Agents
+
+- The in-app chat runs a coding agent the user installed and signed in to: Claude Code, Codex or Antigravity (`agy`). Paso stores no API keys. That program sends the messages and the board content it reads to its own provider, under its terms.
+- By default the agent gets only Paso's board tools: no shell and no file editing. Its changes appear live on the canvas, and each run can be undone in one action.
+- Images and PDF, Markdown or text documents can be attached to a message, as far as the chosen agent can read them.
+- An MCP server lets an agent the user runs outside the app (Claude Code, Codex, Cursor, Antigravity or any MCP client) work on the boards while Paso is open.
+
+## Platforms
+
+- Windows 10 and 11 (x64): installer in GitHub Releases.
+- macOS on Apple Silicon: built from the source (no installer published yet).
+- From the source it also runs as a web app (Node 22.14, pnpm 10.28) in Chrome 123, Safari 17.5 or Firefox 120 and later.
+
+## Links
+
+- [Source code](https://github.com/nahuelcostac/paso)
+- [Releases](https://github.com/nahuelcostac/paso/releases)
+- [Data format](https://github.com/nahuelcostac/paso/blob/main/docs/data-format.md)
+- [Board tools and MCP](https://github.com/nahuelcostac/paso/blob/main/docs/mcp.md)
+- [Desktop builds](https://github.com/nahuelcostac/paso/blob/main/docs/desktop.md)
+- [Licence (MIT)](https://github.com/nahuelcostac/paso/blob/main/LICENSE)

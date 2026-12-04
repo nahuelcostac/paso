@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "heart",
+  "name": "ECG",
+  "stepIds": [
+    "e1-wiring",
+    "e2-p",
+    "e3-pr",
+    "e4-qrs",
+    "e5-t",
+    "e6-leads",
+    "e7-paper",
+    "e8-rate"
+  ]
+}

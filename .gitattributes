@@ -1,0 +1,2 @@
+# The demo scenes are fingerprinted byte for byte (apps/site/scripts/demo-source.mjs): no line-ending conversion on checkout.
+apps/site/demo/** -text
