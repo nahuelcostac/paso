@@ -79,6 +79,8 @@ describe('the project filter', () => {
     await within(sidebar()).findByRole('button', { name: /^Bosquejo/ }, patience);
     expect(trigger()).toHaveAccessibleName('Filter by project: All projects');
     expect(trigger()).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(trigger().querySelector('svg')).toHaveClass('lucide-funnel');
+    expect(trigger().querySelector('.project-filter__dot')).not.toBeInTheDocument();
     expect(listed()).toEqual(['Álgebra', 'Biología', 'Bosquejo']);
 
     // Open from the keyboard: the search field takes the focus, and the chosen choice is highlighted.
@@ -108,6 +110,9 @@ describe('the project filter', () => {
     await user.keyboard('{Backspace}{Enter}');
     expect(screen.queryByRole('dialog', { name: 'Filter by project' })).not.toBeInTheDocument();
     expect(trigger()).toHaveAccessibleName('Filter by project: Álgebra');
+    // Still a funnel, now with the dot that says the list is filtered.
+    expect(trigger().querySelector('svg')).toHaveClass('lucide-funnel');
+    expect(trigger().querySelector('.project-filter__dot')).toBeInTheDocument();
     expect(trigger()).toHaveFocus();
     expect(listed()).toEqual(['Álgebra']);
     expect(within(sidebar()).queryByRole('list', { name: 'Loose diagrams' })).not.toBeInTheDocument();

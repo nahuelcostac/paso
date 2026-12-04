@@ -1,6 +1,6 @@
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { LOOSE_PROJECT_ID } from '@paso/shared';
-import { Check, Folders, ListFilter, Search, Shapes } from 'lucide-react';
+import { Check, Folders, Funnel, Search, Shapes } from 'lucide-react';
 import { ProjectIcon } from '../lib/icons';
 import { matchChoices, type ProjectFilter as Filter } from '../lib/project-filter';
 import { Popover } from './Popover';
@@ -17,8 +17,9 @@ type Props = {
 
 /**
  * The sidebar's project filter, after T3 Code's: an icon button in the row of “Search”, named after what the list shows,
- * “All projects”, one project or “Loose diagrams”, that opens a searchable list of those choices. With a choice other
- * than “All projects” it shows that choice's icon on the selected grey, so a filtered list is never mistaken for all. As in T3 Code the focus stays in the search field
+ * “All projects”, one project or “Loose diagrams”, that opens a searchable list of those choices. Its icon is always a
+ * funnel, so it reads as a filter; with a choice other than “All projects” a dot marks it, so a filtered list is never
+ * mistaken for all, without a filled box that would crowd “Search”. As in T3 Code the focus stays in the search field
  * while the arrow keys move through the list, Enter chooses, and Escape closes it.
  */
 export function ProjectFilter({ projects, value, disabled = false, onChange }: Props) {
@@ -37,7 +38,8 @@ export function ProjectFilter({ projects, value, disabled = false, onChange }: P
         aria-label={`Filter by project: ${chosen.label}`} title={`Filter by project: ${chosen.label}`} disabled={disabled}
         data-filtered={value === null ? undefined : 'true'} onClick={() => setOpen(!open)}
       >
-        {value === null ? <ListFilter className="i" aria-hidden="true" /> : chosen.icon}
+        <Funnel className="i" aria-hidden="true" />
+        {value !== null && <span className="project-filter__dot" aria-hidden="true" />}
       </button>
       {open && trigger.current && (
         <FilterList
