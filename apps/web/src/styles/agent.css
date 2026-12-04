@@ -264,8 +264,8 @@ button.chip:hover {
 .composer__attach:disabled { opacity: 0.45; cursor: default; }
 
 /*
- * Attachments: a row of small chips, above the composer's text and above a sent message. Images are 56px thumbnails;
- * each chip in the composer has a round × on its corner. Other kinds of chip (AG-13) join the same row.
+ * Attachments: a row of small chips, above the composer's text and above a sent message. Images are 56px thumbnails and
+ * documents 56px cards; each chip in the composer has a round × on its corner. Steps (AG-13) join the same row.
  */
 .attachments { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-2); padding: 6px var(--space-1) 0; list-style: none; }
 .attachment { position: relative; flex: none; }
@@ -292,6 +292,31 @@ button.chip:hover {
 .attachment__remove svg.i { width: 12px; height: 12px; }
 .attachment__remove:hover { background: var(--ink-2); }
 .attachment__remove:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface-raised), var(--focus-ring); }
+/*
+ * A document (AG-15): a card as tall as an image's thumbnail, its file icon in a sunken tile, its name on the first line
+ * and its type and size under it, in the step chip's surface and line.
+ */
+.attachment--document { max-width: 100%; min-width: 0; }
+.attachment__doc {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 200px;
+  max-width: 100%;
+  height: 56px;
+  padding: 0 12px 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  font-size: var(--text-12);
+}
+.attachment--document:has(.attachment__remove) .attachment__doc { padding-right: 20px; }
+.attachment__icon { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--surface-sunken); color: var(--ink-2); }
+.attachment__icon svg.i { width: 16px; height: 16px; }
+.attachment__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.attachment__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--weight-medium); }
+.attachment__meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-3); font-size: var(--text-11); font-variant-numeric: tabular-nums; }
 /* A Studio step: “Scene · 02 Title” on one 32px line, its number in the step card's small bordered badge. */
 .attachment--step { max-width: 100%; min-width: 0; }
 .attachment__step {

@@ -1,10 +1,11 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ClipboardEvent, type Dispatch, type DragEvent, type KeyboardEvent, type SetStateAction } from 'react';
-import { ArrowUp, Eye, FilePlus, History, ImagePlus, LoaderCircle, Paperclip, Pencil, Square, SquarePen, Trash2, TriangleAlert, Undo2, X } from 'lucide-react';
+import { ArrowUp, Eye, FilePlus, History, LoaderCircle, Paperclip, Pencil, Square, SquarePen, Trash2, TriangleAlert, Undo2, X } from 'lucide-react';
 import type { Scene } from '@paso/shared';
 import { ApiRequestError, UnavailableError, type AgentAttachment, type AgentSessionInfo, type HarnessId, type RunSummary, type UndoPlan, type UndoWarning } from '../lib/api';
-import { formatSteps } from '../lib/format';
+import { formatBytes, formatSteps } from '../lib/format';
 import {
-  HARNESS_ACCEPTS_IMAGES, HARNESS_EFFORTS, HARNESS_MODELS, HARNESS_NAMES, IMAGE_TYPES, conversationKey, countRunChanges, undoErrorMessage, undoableRun, useAgent,
+  DOCUMENT_TYPES, HARNESS_ACCEPTS_IMAGES, HARNESS_DOCUMENT_TYPES, HARNESS_EFFORTS, HARNESS_MODELS, HARNESS_NAMES, acceptedFiles, attachmentsBlocked,
+  conversationKey, countRunChanges, documentTypesInWords, undoErrorMessage, undoableRun, useAgent, type DocumentType,
   type AgentStore, type AgentTurn, type ToolItem,
 } from '../state/agent-store';
 import { AgentPicker } from './AgentPicker';
@@ -147,18 +148,37 @@ function stepItem(step: { key: string; stepId: string; sceneName: string; number
   };
 }
 
-/** What went with a sent message: its steps, which open on a click, and its images, read from the service the first time they are shown. */
+/** A document's chip: its name, its type in a word and its size. */
+const documentItem = (key: string, document: { name?: string; mediaType: string; size: number }, index: number): AttachmentItem => ({
+  key, kind: 'document', label: document.name ?? `Document ${index + 1}`,
+  type: DOCUMENT_TYPES[document.mediaType as DocumentType] ?? 'Document', size: formatBytes(document.size),
+});
+
+/**
+ * What the paperclip says it attaches, for the agent in the picker: “Attach images or PDF, Markdown or text documents”.
+ * Only what that agent can read is offered.
+ */
+function attachHint(harness: Parameters<typeof acceptedFiles>[0]) {
+  const images = HARNESS_ACCEPTS_IMAGES[harness];
+  const documents = HARNESS_DOCUMENT_TYPES[harness];
+  const parts = [...(images ? ['images'] : []), ...(documents.length ? [`${documentTypesInWords(documents)} documents`] : [])];
+  return parts.length ? parts.join(' or ') : '';
+}
+
+/** What went with a sent message: its steps, which open on a click, its documents, and its images, read from the service the first time they are shown. */
 function SentAttachments({ store, sessionId, attachments, scenes, onOpenStep }: {
   store: AgentStore; sessionId: string; attachments: AgentAttachment[]; scenes: Scene[]; onOpenStep: (sceneId: string, stepId: string) => void;
 }) {
   const images = attachments.filter((item) => item.kind === 'image');
+  const documents = attachments.filter((item) => item.kind === 'document');
   const urls = useResolved(images.map((item) => item.id), (id) => store.imageUrl(sessionId, id));
   return (
     <AttachmentRow
       className="attachments--sent" label="Attached to this message"
       items={attachments.map((item): AttachmentItem => item.kind === 'step'
         ? stepItem({ ...item, key: `step-${item.stepId}` }, scenes, onOpenStep)
-        : { key: item.id, kind: 'image', label: item.name ?? `Image ${images.indexOf(item) + 1}`, src: urls[item.id] ?? undefined, failed: urls[item.id] === null })}
+        : item.kind === 'document' ? documentItem(item.id, item, documents.indexOf(item))
+          : { key: item.id, kind: 'image', label: item.name ?? `Image ${images.indexOf(item) + 1}`, src: urls[item.id] ?? undefined, failed: urls[item.id] === null })}
     />
   );
 }
@@ -265,14 +285,15 @@ export function AgentPanel({ store, input, setInput, projectId, projectName, sce
   const draftKey = conversationKey(projectId, targetSceneId);
   const drafts = state.drafts[draftKey] ?? [];
   const attachNotice = state.attachNotice[draftKey];
-  const acceptsImages = HARNESS_ACCEPTS_IMAGES[harness];
+  // What the agent in the picker can read: the paperclip, the file picker and a drop offer only that.
+  const attachable = attachHint(harness);
   const stepExists = (stepId: string) => locateStep(scenes, stepId) !== undefined;
-  const draftImages = drafts.filter((item) => item.kind === 'image');
+  const draftFiles = drafts.filter((item) => item.kind !== 'step');
   // A deleted step's chip stays, saying so, but it is not sent: it does not make a message on its own.
   const liveSteps = drafts.filter((item) => item.kind === 'step' && stepExists(item.stepId));
-  // Said before sending: images the agent in the picker can't read keep the message from going.
-  const imagesBlocked = draftImages.length > 0 && !acceptsImages;
-  const canSend = usable && !running && !imagesBlocked && Boolean(input.trim() || draftImages.length || liveSteps.length);
+  // Said before sending: files the agent in the picker can't read keep the message from going. Nothing is converted.
+  const blocked = attachmentsBlocked(harness, drafts);
+  const canSend = usable && !running && !blocked && Boolean(input.trim() || draftFiles.length || liveSteps.length);
 
   // The latest turn stays in view.
   useEffect(() => {
@@ -289,9 +310,9 @@ export function AgentPanel({ store, input, setInput, projectId, projectName, sce
   const onComposerKey = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(); }
   };
-  // Until the scenes are read it is not known which conversation the images would go with.
+  // Until the scenes are read it is not known which conversation the files would go with.
   const attach = (files: File[]) => { if (scenesReady) void store.attach(projectId, targetSceneId, files, harness); };
-  // A pasted image is attached; pasted text stays text.
+  // A pasted file is attached; pasted text stays text.
   const onPaste = (event: ClipboardEvent<HTMLTextAreaElement>) => {
     const files = Array.from(event.clipboardData?.files ?? []);
     if (!files.length) return;
@@ -508,18 +529,20 @@ export function AgentPanel({ store, input, setInput, projectId, projectName, sce
       </div>
 
       <div className="composer">
-        {(attachNotice || imagesBlocked) && (
+        {(attachNotice || blocked) && (
           <div className="composer__notice" role="alert">
             <TriangleAlert className="i" aria-hidden="true" />
-            <span>{imagesBlocked ? `${HARNESS_NAMES[harness]} can't read images. Remove them or pick another agent.` : attachNotice}</span>
-            {!imagesBlocked && (
+            <span>{blocked ?? attachNotice}</span>
+            {!blocked && (
               <button type="button" className="icon-btn" aria-label="Dismiss notice" onClick={() => store.clearAttachNotice(projectId, targetSceneId)}><X className="i" aria-hidden="true" /></button>
             )}
           </div>
         )}
         <AttachmentRow
           label="Attachments"
-          items={drafts.map((item): AttachmentItem => item.kind === 'step' ? stepItem(item, scenes, onOpenStep, true) : { key: item.key, kind: 'image', label: item.name, src: item.url })}
+          items={drafts.map((item): AttachmentItem => item.kind === 'step' ? stepItem(item, scenes, onOpenStep, true)
+            : item.kind === 'document' ? documentItem(item.key, item, 0)
+              : { key: item.key, kind: 'image', label: item.name, src: item.url })}
           onRemove={(key) => { store.detach(projectId, targetSceneId, key); textarea.current?.focus(); }}
         />
         <textarea
@@ -528,14 +551,14 @@ export function AgentPanel({ store, input, setInput, projectId, projectName, sce
         />
         <div className="composer__foot">
           <button
-            type="button" className="composer__control composer__attach" aria-label="Attach images"
-            title={acceptsImages ? 'Attach images (PNG, JPEG, GIF or WebP, up to 5 MB)' : `${HARNESS_NAMES[harness]} can't read images`}
-            disabled={!acceptsImages || !scenesReady} onClick={() => picker.current?.click()}
+            type="button" className="composer__control composer__attach" aria-label="Attach files"
+            title={attachable ? `Attach ${attachable}` : `${HARNESS_NAMES[harness]} can't read files`}
+            disabled={!attachable || !scenesReady} onClick={() => picker.current?.click()}
           >
             <Paperclip className="i" aria-hidden="true" />
           </button>
           <input
-            ref={picker} type="file" className="composer__file" accept={Object.keys(IMAGE_TYPES).join(',')} multiple hidden tabIndex={-1}
+            ref={picker} type="file" className="composer__file" accept={acceptedFiles(harness)} multiple hidden tabIndex={-1}
             onChange={(event) => { attach(Array.from(event.target.files ?? [])); event.target.value = ''; textarea.current?.focus(); }}
           />
           <AgentPicker
@@ -560,8 +583,8 @@ export function AgentPanel({ store, input, setInput, projectId, projectName, sce
 
       {dropping && (
         <div className="agent__drop" aria-hidden="true">
-          <ImagePlus className="i" />
-          <span>{acceptsImages ? 'Drop images to attach them' : `${HARNESS_NAMES[harness]} can't read images`}</span>
+          <Paperclip className="i" />
+          <span>{attachable ? `Drop ${attachable} to attach them` : `${HARNESS_NAMES[harness]} can't read files`}</span>
         </div>
       )}
 

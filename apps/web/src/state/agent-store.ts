@@ -69,22 +69,81 @@ const AGY_XHIGH_MODELS = new Set(['gemini-4-neon', 'gemini-4-hydrogen']);
 
 /** Harnesses that take images as message content. A harness without it says so before anything is sent. */
 export const HARNESS_ACCEPTS_IMAGES: Record<HarnessId, boolean> = { claude: true, codex: true, agy: false };
+/**
+ * The document types each harness takes as message content, as they are (see the service's adapters). Paso never
+ * converts a document: a type the harness can't take is not offered, and the composer says why.
+ */
+export const HARNESS_DOCUMENT_TYPES: Record<HarnessId, readonly DocumentType[]> = {
+  claude: ['application/pdf', 'text/markdown', 'text/plain'],
+  codex: ['text/markdown', 'text/plain'],
+  agy: ['text/markdown', 'text/plain'],
+};
 /** What a message may carry, as the service checks it too. */
 export const IMAGE_TYPES: Record<string, string> = { 'image/png': 'PNG', 'image/jpeg': 'JPEG', 'image/gif': 'GIF', 'image/webp': 'WebP' };
+export type DocumentType = 'application/pdf' | 'text/markdown' | 'text/plain';
+export const DOCUMENT_TYPES: Record<DocumentType, string> = { 'application/pdf': 'PDF', 'text/markdown': 'Markdown', 'text/plain': 'Text' };
+/** The file name endings the picker offers for each document type, next to its media type. */
+const DOCUMENT_EXTENSIONS: Record<DocumentType, string[]> = { 'application/pdf': ['.pdf'], 'text/markdown': ['.md', '.markdown'], 'text/plain': ['.txt'] };
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+export const MAX_PDF_BYTES = 10 * 1024 * 1024;
+export const MAX_TEXT_DOCUMENT_BYTES = 256 * 1024;
+export const MAX_TEXT_DOCUMENTS_BYTES = 512 * 1024;
+export const MAX_ATTACHMENTS_BYTES = 25 * 1024 * 1024;
+/** Images and documents together. */
 export const MAX_ATTACHMENTS = 5;
+
+/** “PDF”, “PDF or Markdown”, “PDF, Markdown or text”: document types in a sentence. */
+export function documentTypesInWords(types: readonly DocumentType[]) {
+  const names = types.map((type) => type === 'text/plain' ? 'text' : DOCUMENT_TYPES[type]);
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names.at(-1)}` : names[0] ?? '';
+}
+/** What the file picker offers to a harness: the images and document types it takes, by media type and name ending. */
+export function acceptedFiles(harness: HarnessId) {
+  return [
+    ...(HARNESS_ACCEPTS_IMAGES[harness] ? Object.keys(IMAGE_TYPES) : []),
+    ...HARNESS_DOCUMENT_TYPES[harness].flatMap((type) => [type, ...DOCUMENT_EXTENSIONS[type]]),
+  ].join(',');
+}
+/**
+ * Which document type a file claims to be: its media type when the system gave one, else its name's ending (browsers
+ * often give Markdown no type). Only a claim: its content is checked before it is attached, and by the service.
+ */
+export function documentTypeOf(file: File): DocumentType | undefined {
+  if (file.type === 'text/x-markdown') return 'text/markdown';
+  if (file.type in DOCUMENT_TYPES) return file.type as DocumentType;
+  if (file.type && file.type !== 'application/octet-stream') return undefined;
+  const name = file.name.toLowerCase();
+  return (Object.keys(DOCUMENT_EXTENSIONS) as DocumentType[]).find((type) => DOCUMENT_EXTENSIONS[type].some((ending) => name.endsWith(ending)));
+}
+/** Whether the bytes are what the document type says, by content as the service checks: `%PDF-`, or UTF-8 with no NUL. */
+export function documentMatches(bytes: Uint8Array, type: DocumentType) {
+  if (type === 'application/pdf') return [0x25, 0x50, 0x44, 0x46, 0x2d].every((byte, index) => bytes[index] === byte);
+  try { return !new TextDecoder('utf-8', { fatal: true }).decode(bytes).includes('\0'); } catch { return false; }
+}
+/**
+ * Why the files attached to the next message can't go to this harness, or undefined when they can. Said in the
+ * composer before sending: drafts stay when the person picks another agent.
+ */
+export function attachmentsBlocked(harness: HarnessId, drafts: DraftAttachment[]) {
+  const name = HARNESS_NAMES[harness];
+  if (!HARNESS_ACCEPTS_IMAGES[harness] && drafts.some((item) => item.kind === 'image')) return `${name} can't read images. Remove them or pick another agent.`;
+  const refused = [...new Set(drafts.flatMap((item) => item.kind === 'document' && !HARNESS_DOCUMENT_TYPES[harness].includes(item.mediaType) ? [item.mediaType] : []))];
+  return refused.length ? `${name} can't read ${documentTypesInWords(refused)} documents. Remove them or pick another agent.` : undefined;
+}
 /** How many steps one message may name, as the service checks it too. */
 export const MAX_STEPS = 50;
 
 /** An image attached to the next message, read into memory. */
 export type DraftImage = { key: string; kind: 'image'; name: string; mediaType: string; size: number; blob: Blob; url: string };
+/** A document attached to the next message, read into memory as it is. */
+export type DraftDocument = { key: string; kind: 'document'; name: string; mediaType: DocumentType; size: number; blob: Blob };
 /**
  * A Studio step attached to the next message: only its IDs go, and the service finds it. Its scene's name, place and
  * title are kept to name its chip, from when it was added.
  */
 export type DraftStep = { key: string; kind: 'step'; sceneId: string; stepId: string; sceneName: string; number: number; title?: string };
 /** Something attached to the next message, before it is sent. */
-export type DraftAttachment = DraftImage | DraftStep;
+export type DraftAttachment = DraftImage | DraftDocument | DraftStep;
 /** A step to attach, as the Studio sees it. */
 export type StepToAttach = Omit<DraftStep, 'key' | 'kind'>;
 
@@ -252,44 +311,69 @@ export class AgentStore {
   // Attachments --------------------------------------------------------------------------------------------
 
   /**
-   * Attaches files to the next message of a project and scene. Only PNG, JPEG, GIF and WebP images of up to 5 MB, and
-   * five per message: anything else is left out, and the notice says why.
+   * Attaches files to the next message of a project and scene: PNG, JPEG, GIF and WebP images of up to 5 MB, PDFs of up
+   * to 10 MB and Markdown and text files of up to 256 KB, five files per message, as far as the harness takes them.
+   * Anything else is left out, and the notice says why. Documents are checked by content, as the service does.
    */
   async attach(projectId: string, sceneId: string | null, files: File[], harness: HarnessId) {
     const key = conversationKey(projectId, sceneId);
     if (!files.length) return;
-    if (!HARNESS_ACCEPTS_IMAGES[harness]) {
-      this.set({ attachNotice: { ...this.state.attachNotice, [key]: `${HARNESS_NAMES[harness]} can't read images. Pick another agent to send them.` } });
-      return;
-    }
+    const agent = HARNESS_NAMES[harness];
+    const takes = HARNESS_DOCUMENT_TYPES[harness];
     const problems: string[] = [];
-    const accepted = files.filter((file) => {
-      const name = file.name || 'Pasted image';
-      if (!IMAGE_TYPES[file.type]) problems.push(`“${name}” isn't a PNG, JPEG, GIF or WebP image.`);
-      else if (file.size > MAX_IMAGE_BYTES) problems.push(`“${name}” is larger than 5 MB.`);
-      else if (!file.size) problems.push(`“${name}” is empty.`);
-      else return true;
-      return false;
+    type Candidate = { file: File; name: string; kind: 'image' | 'document'; mediaType: string };
+    const candidates = files.flatMap((file): Candidate[] => {
+      const isImage = Boolean(IMAGE_TYPES[file.type]);
+      const documentType = isImage ? undefined : documentTypeOf(file);
+      const name = file.name || (isImage ? 'Pasted image' : 'Pasted file');
+      const fail = (problem: string) => { problems.push(problem); return []; };
+      if (isImage) {
+        if (!HARNESS_ACCEPTS_IMAGES[harness]) return fail(`${agent} can't read images. Pick another agent to send them.`);
+        if (file.size > MAX_IMAGE_BYTES) return fail(`“${name}” is larger than 5 MB.`);
+      } else if (documentType) {
+        if (!takes.includes(documentType)) return fail(`${agent} can't read ${documentTypesInWords([documentType])} documents. Pick another agent to send “${name}”.`);
+        if (documentType === 'application/pdf' && file.size > MAX_PDF_BYTES) return fail(`“${name}” is larger than 10 MB.`);
+        if (documentType !== 'application/pdf' && file.size > MAX_TEXT_DOCUMENT_BYTES) return fail(`“${name}” is larger than 256 KB.`);
+      } else {
+        const kinds = [...(HARNESS_ACCEPTS_IMAGES[harness] ? ['a PNG, JPEG, GIF or WebP image'] : []), ...(takes.length ? [`a ${documentTypesInWords(takes)} document`] : [])];
+        return fail(`“${name}” isn't ${kinds.join(' or ')}.`);
+      }
+      if (!file.size) return fail(`“${name}” is empty.`);
+      return [{ file, name, kind: isImage ? 'image' : 'document', mediaType: isImage ? file.type : documentType! }];
     });
-    // Each image is read now, into memory: what is sent is what was attached, even if the file on disk changes or goes.
-    const read = await Promise.all(accepted.map(async (file) => {
-      try { return new Blob([await bytesOf(file)], { type: file.type }); }
-      catch { problems.push(`“${file.name || 'Pasted image'}” couldn't be read.`); return undefined; }
+    // Each file is read now, into memory: what is sent is what was attached, even if the file on disk changes or goes.
+    const read = await Promise.all(candidates.map(async ({ file, name, kind, mediaType }) => {
+      let bytes: ArrayBuffer;
+      try { bytes = await bytesOf(file); } catch { problems.push(`“${name}” couldn't be read.`); return undefined; }
+      if (kind === 'document' && !documentMatches(new Uint8Array(bytes), mediaType as DocumentType)) {
+        problems.push(mediaType === 'application/pdf' ? `“${name}” isn't a PDF file.` : `“${name}” isn't UTF-8 text.`);
+        return undefined;
+      }
+      return new Blob([bytes], { type: mediaType });
     }));
     const current = this.state.drafts[key] ?? [];
-    const images = current.filter((item) => item.kind === 'image').length;
-    const added: DraftAttachment[] = [];
-    let overLimit = false;
-    accepted.forEach((file, index) => {
+    const kept = current.filter((item): item is DraftImage | DraftDocument => item.kind !== 'step');
+    const added: (DraftImage | DraftDocument)[] = [];
+    const sum = (list: (DraftImage | DraftDocument)[], only?: (item: DraftImage | DraftDocument) => boolean) => list.filter(only ?? (() => true)).reduce((total, item) => total + item.size, 0);
+    const isText = (item: DraftImage | DraftDocument) => item.kind === 'document' && item.mediaType !== 'application/pdf';
+    const limits = new Set<string>();
+    candidates.forEach(({ name, kind, mediaType }, index) => {
       const blob = read[index];
       if (!blob) return;
-      if (images + added.length >= MAX_ATTACHMENTS) { overLimit = true; return; }
-      added.push({ key: `draft-${++this.draftCount}`, kind: 'image', name: file.name || 'Pasted image', mediaType: file.type, size: blob.size, blob, url: URL.createObjectURL(blob) });
+      const item: DraftImage | DraftDocument = kind === 'image'
+        ? { key: `draft-${++this.draftCount}`, kind: 'image', name, mediaType, size: blob.size, blob, url: URL.createObjectURL(blob) }
+        : { key: `draft-${++this.draftCount}`, kind: 'document', name, mediaType: mediaType as DocumentType, size: blob.size, blob };
+      const all = [...kept, ...added, item];
+      const over = all.length > MAX_ATTACHMENTS ? `A message can have up to ${MAX_ATTACHMENTS} images and documents.`
+        : sum(all, isText) > MAX_TEXT_DOCUMENTS_BYTES ? 'The Markdown and text files of one message must be 512 KB or smaller together.'
+          : sum(all) > MAX_ATTACHMENTS_BYTES ? 'The files of one message must be 25 MB or smaller together.' : undefined;
+      if (over) { limits.add(over); if (item.kind === 'image') URL.revokeObjectURL(item.url); return; }
+      added.push(item);
     });
-    if (overLimit) problems.push(`A message can have up to ${MAX_ATTACHMENTS} images.`);
+    problems.push(...limits);
     this.set({
       drafts: added.length ? { ...this.state.drafts, [key]: [...current, ...added] } : this.state.drafts,
-      attachNotice: { ...this.state.attachNotice, [key]: problems.length ? problems.join(' ') : undefined },
+      attachNotice: { ...this.state.attachNotice, [key]: problems.length ? [...new Set(problems)].join(' ') : undefined },
     });
   }
 
@@ -305,7 +389,7 @@ export class AgentStore {
     const fresh: StepToAttach[] = [];
     for (const step of steps) if (!have.has(step.stepId)) { have.add(step.stepId); fresh.push(step); }
     const added: DraftStep[] = fresh.slice(0, room).map((step) => ({ ...step, key: `draft-${++this.draftCount}`, kind: 'step' }));
-    // Steps come before images, as the service keeps them.
+    // Steps come before files, as the service keeps them.
     const before = current.filter((item) => item.kind === 'step');
     const after = current.filter((item) => item.kind !== 'step');
     this.set({
@@ -519,12 +603,13 @@ export class AgentStore {
     const key = conversationKey(projectId, sceneId);
     const drafts = this.state.drafts[key] ?? [];
     const imageDrafts = drafts.filter((draft): draft is DraftImage => draft.kind === 'image');
+    const fileDrafts = drafts.filter((draft): draft is DraftImage | DraftDocument => draft.kind !== 'step');
     const stepDrafts = drafts.filter((draft): draft is DraftStep => draft.kind === 'step' && stepExists(draft.stepId));
-    if (!trimmed && !imageDrafts.length && !stepDrafts.length) return false;
+    if (!trimmed && !fileDrafts.length && !stepDrafts.length) return false;
     this.setNotice(projectId, undefined);
     try {
-      const images: OutgoingAttachment[] = await Promise.all(imageDrafts.map(async (draft) => ({ kind: draft.kind, mediaType: draft.mediaType, data: await base64(draft.blob), name: draft.name })));
-      const outgoing: OutgoingAttachment[] = [...stepDrafts.map((draft) => ({ kind: 'step' as const, stepId: draft.stepId })), ...images];
+      const files: OutgoingAttachment[] = await Promise.all(fileDrafts.map(async (draft) => ({ kind: draft.kind, mediaType: draft.mediaType, data: await base64(draft.blob), name: draft.name })));
+      const outgoing: OutgoingAttachment[] = [...stepDrafts.map((draft) => ({ kind: 'step' as const, stepId: draft.stepId })), ...files];
       // The open conversation keeps its own session, harness and model. Changing either ends it (see `choose`).
       let sessionId = this.state.conversation[key];
       if (sessionId && !this.state.sessions[sessionId]) sessionId = undefined;
@@ -800,9 +885,12 @@ function messageTitle(text: string, attachments: AgentAttachment[]) {
   const named = text.trim().replace(/\s+/g, ' ').slice(0, 120);
   if (named) return named;
   const steps = attachments.filter((item) => item.kind === 'step').length;
-  const images = attachments.length - steps;
+  const documents = attachments.filter((item) => item.kind === 'document');
+  const files = attachments.length - steps;
   if (steps) return steps === 1 ? 'Step' : `${steps} steps`;
-  return images === 1 ? 'Image' : images ? `${images} images` : '';
+  if (documents.length === 1 && files === 1) return documents[0].name ?? 'Document';
+  if (documents.length) return documents.length === files ? `${files} documents` : `${files} files`;
+  return files === 1 ? 'Image' : files ? `${files} images` : '';
 }
 
 /** A file's bytes. */

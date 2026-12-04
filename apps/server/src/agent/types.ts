@@ -6,9 +6,9 @@
  * adapter only translates between this interface and one CLI. Nothing in these types is
  * specific to a particular CLI: `resumeToken` is opaque and tool names are Paso board tools.
  */
-import type { AttachmentRef, ImageInput, StepAttachmentRef } from './attachments.js';
+import type { AttachmentRef, DocumentInput, DocumentMediaType, ImageInput, StepAttachmentRef } from './attachments.js';
 
-export type { AttachmentRef, ImageInput, StepAttachmentRef };
+export type { AttachmentRef, DocumentInput, DocumentMediaType, ImageInput, StepAttachmentRef };
 export const harnessIds = ['claude', 'codex', 'agy'] as const;
 export type HarnessId = typeof harnessIds[number];
 
@@ -72,6 +72,11 @@ export type AgentRunRequest = {
    * message, never as a path. Only sent to an adapter with `acceptsImages`.
    */
   images?: ImageInput[];
+  /**
+   * Documents attached to this message, in memory: a PDF as base64, Markdown or text as its text. They reach the
+   * harness only as content of the message, never as a path. Only types in the adapter's `documentTypes` are sent.
+   */
+  documents?: DocumentInput[];
   /** Continue an earlier conversation. */
   resumeToken?: string;
   /** Passed only when set. Otherwise the CLI's own default applies. */
@@ -98,6 +103,11 @@ export interface HarnessAdapter {
   readonly id: HarnessId;
   /** Whether the harness can take images as message content. Without it, a message with images is refused before it is sent. */
   readonly acceptsImages?: boolean;
+  /**
+   * The document types the harness takes as message content, as it is. A message with any other document is refused
+   * before it is sent: Paso never converts a document into something the harness takes.
+   */
+  readonly documentTypes?: readonly DocumentMediaType[];
   /** The text of a failure the service reports itself (not installed, signed out...), in this harness's name. */
   readonly failureMessage?: (code: FailureCode) => string;
   /**

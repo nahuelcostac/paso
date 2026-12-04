@@ -4,7 +4,7 @@ import { atomicRename } from '../atomic-rename.js';
 import { randomBytes } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { idSchema } from '@paso/shared';
-import { describeSteps, describeTarget } from './where.js';
+import { describeSteps, describeTarget, textDocument } from './where.js';
 import { forgetAgy } from './forget.js';
 import { harnessEnvironment, startProcess, type ManagedProcess } from './process.js';
 import { harnessLaunch } from './launch.js';
@@ -127,12 +127,17 @@ export function agyEnvironment(request: Pick<AgentRunRequest, 'board'>, source: 
 }
 
 /**
- * The turn's one stdin line. agy's stream input takes text blocks only, so a message with images never gets here
- * (`acceptsImages` is false). Where the agent works is said first, as the agent file is the same for every session.
+ * The turn's one stdin line. agy's stream input takes text blocks only, so a message with images or a PDF never gets
+ * here (`acceptsImages` is false, `documentTypes` has no PDF). Where the agent works is said first, as the agent file
+ * is the same for every session; then each Markdown or text document as a text block of its own.
  */
-export function agyInput(request: Pick<AgentRunRequest, 'text' | 'context'>) {
+export function agyInput(request: Pick<AgentRunRequest, 'text' | 'context' | 'documents'>) {
   const where = `[Paso] You are working in the ${describeTarget(request.context)} (service IDs).${describeSteps(request.context.steps)}`;
-  return JSON.stringify({ event: 'user', message: { content: [{ type: 'text', text: request.text ? `${where}\n\n${request.text}` : where }] } });
+  const documents = (request.documents ?? []).flatMap((document, index) => document.mediaType === 'application/pdf' ? [] : [{ type: 'text', text: textDocument(document, index) }]);
+  const text = documents.length
+    ? [{ type: 'text', text: where }, ...documents, ...(request.text ? [{ type: 'text', text: request.text }] : [])]
+    : [{ type: 'text', text: request.text ? `${where}\n\n${request.text}` : where }];
+  return JSON.stringify({ event: 'user', message: { content: text } });
 }
 
 /** Decides a failure from what agy said. Text is only inspected, never forwarded. */
@@ -296,8 +301,10 @@ const exitGraceMs = 5000;
 
 export const agyAdapter: HarnessAdapter = {
   id: 'agy',
-  // agy's stream input takes text only. The paperclip is disabled and the service refuses images before sending.
+  // agy's stream input takes text blocks only (1.5.24 says `content block type "image"/"document" is not supported`).
+  // The service refuses images and PDFs before sending; Markdown and text go as text blocks (AG-15).
   acceptsImages: false,
+  documentTypes: ['text/markdown', 'text/plain'],
   failureMessage: agyFailureMessage,
   forget: (token) => forgetAgy(token),
   async *run(request, signal) {

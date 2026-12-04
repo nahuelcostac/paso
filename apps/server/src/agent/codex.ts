@@ -1,5 +1,5 @@
 import { idSchema } from '@paso/shared';
-import { describeSteps, describeTarget } from './where.js';
+import { describeSteps, describeTarget, textDocument } from './where.js';
 import { connectCodexBoard, codexBoardTools, codexReadOnlyTools } from './codex-board.js';
 import { classifyCodexFailure, codexDefaultEffort, codexFailureMessage, codexVersion, prepareCodex } from './codex-policy.js';
 import { forgetCodex } from './forget.js';
@@ -18,12 +18,15 @@ function targetOf(input: Record<string, unknown>) {
 }
 
 /**
- * The turn's input: the text, then each image as a `data:` URL. Codex's `localImage` input, which names a file, is
- * never used: the model is given the image, not a path.
+ * The turn's input: each Markdown or text document, then the text, then each image as a `data:` URL. Codex's
+ * `localImage` and `mention` inputs, which name a file, are never used: the model is given the content, not a path.
+ * Codex has no input for a PDF, so a message with one never gets here.
  */
-export function codexInput(request: Pick<AgentRunRequest, 'text' | 'images'>) {
+export function codexInput(request: Pick<AgentRunRequest, 'text' | 'images' | 'documents'>) {
+  const documents = (request.documents ?? []).flatMap((document, index) => document.mediaType === 'application/pdf' ? [] : [{ type: 'text', text: textDocument(document, index) }]);
   return [
-    ...(request.text || !request.images?.length ? [{ type: 'text', text: request.text }] : []),
+    ...documents,
+    ...(request.text || (!request.images?.length && !documents.length) ? [{ type: 'text', text: request.text }] : []),
     ...(request.images ?? []).map((image) => ({ type: 'image', url: `data:${image.mediaType};base64,${image.data}` })),
   ];
 }
@@ -31,6 +34,9 @@ export function codexInput(request: Pick<AgentRunRequest, 'text' | 'images'>) {
 export const codexAdapter: HarnessAdapter = {
   id: 'codex',
   acceptsImages: true,
+  // `turn/start` takes text, image and audio items, and items that name a path. A PDF has no item, so it is refused;
+  // Markdown and text go as text items (AG-15).
+  documentTypes: ['text/markdown', 'text/plain'],
   forget: (token, workDir) => forgetCodex(token, workDir),
   async *run(request, signal) {
     let board: Awaited<ReturnType<typeof connectCodexBoard>> | undefined;

@@ -20,5 +20,13 @@ export function explainProjectError(message: string) {
   return { short: "Can't be read: damaged files", long: "This project's files aren't valid. Repair them on disk or restore a copy; your other projects keep working." };
 }
 
+/** A file's size for a chip: "820 B", "14 KB", "2.4 MB". */
+export function formatBytes(bytes: number) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  const mb = bytes / (1024 * 1024);
+  return `${mb < 10 ? mb.toFixed(1) : Math.round(mb)} MB`;
+}
+
 /** "4 steps" for a scene's heading. An empty scene says so. */
 export const formatSteps = (count: number) => count === 0 ? 'No steps' : plural(count, 'step', 'steps');
