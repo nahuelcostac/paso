@@ -27,21 +27,23 @@ export function outsideRun(runs: RunSummary[] | undefined, dismissed: string[], 
  * An agent the person runs outside Paso, on the open project: a floating pill at the foot of the main view, as the
  * chat's own agent has. While it works: a pink pulse, its name and scene, the step it is changing, and “Finish”, which
  * ends its session so what it did can be undone now. Once its session ends: what it changed, with “Undo” and a close.
+ * On the Canvas it sits over the drawing, centred between Excalidraw's zoom and help, so the step bar stays free.
  */
-export function OutsideAgent({ store, projectId, session, run, scenes, onOpenStep }: {
-  store: AgentStore; projectId: string; session?: ExternalSession; run?: RunSummary; scenes: Scene[];
+export function OutsideAgent({ store, projectId, session, run, scenes, onCanvas = false, onOpenStep }: {
+  store: AgentStore; projectId: string; session?: ExternalSession; run?: RunSummary; scenes: Scene[]; onCanvas?: boolean;
   onOpenStep: (sceneId: string, stepId: string) => void;
 }) {
   const { undo, setUndo, startUndo, confirmUndo } = useRunUndo(store, projectId);
   const [ending, setEnding] = useState(false);
   const [problem, setProblem] = useState<string>();
+  const className = `agent-working outside-agent${onCanvas ? ' outside-agent--canvas' : ''}`;
   if (session) {
     const scene = scenes.find((item) => item.id === session.sceneId);
     const sceneIndex = scene ? scenes.indexOf(scene) : -1;
     const stepNumber = scene && session.stepId ? scene.stepIds.indexOf(session.stepId) + 1 : 0;
     const sentence = `“${session.name}” is working${scene ? ` on ${scene.name}` : ''}`;
     return (
-      <div className="agent-working outside-agent" role="status" aria-label="Outside agent working">
+      <div className={className} role="status" aria-label="Outside agent working">
         <span className="agent-working__pulse" aria-hidden="true" />
         {problem ? <span className="outside-agent__text outside-agent__error" role="alert">{problem}</span>
           : <span className="outside-agent__text" title={sentence}>{sentence}</span>}
@@ -69,7 +71,7 @@ export function OutsideAgent({ store, projectId, session, run, scenes, onOpenSte
   const sentence = `“${agent.name}” made ${plural(changes, 'change', 'changes')}`;
   return (
     <>
-      <div className="agent-working outside-agent" role="status" aria-label="Outside agent finished">
+      <div className={className} role="status" aria-label="Outside agent finished">
         {undo && !undo.plan && undo.error ? <span className="outside-agent__text outside-agent__error" role="alert">{undo.error}</span>
           : <span className="outside-agent__text" title={sentence}>{sentence}</span>}
         <button type="button" className="btn btn--bare outside-agent__action" disabled={undo?.busy} onClick={() => void startUndo(run.id)}>

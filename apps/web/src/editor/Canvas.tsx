@@ -39,13 +39,15 @@ function keyboardInCarousel() {
   try { return active.matches(':focus-visible'); } catch { return true; }
 }
 
-export default function Canvas({ api, store, actions, projectId, projectName, scenes, structureRevision, refreshScenes, route, navigate, stepAgentStates, notices, views, corner, subscribeEvents, loose = false, menu }: {
+export default function Canvas({ api, store, actions, projectId, projectName, scenes, structureRevision, refreshScenes, route, navigate, stepAgentStates, notices, overlay, views, corner, subscribeEvents, loose = false, menu }: {
   api: ApiClient; store: StepStore; actions: StepActions; projectId: string; projectName: string;
   scenes: SceneEnvelope[] | undefined; structureRevision: string; refreshScenes: () => Promise<SceneEnvelope[]>;
   route: Route; navigate: (route: Route, options?: { replace?: boolean }) => void;
   stepAgentStates?: Record<string, 'working' | 'changed'>;
   /** The app's failures with no place of their own while the sidebar is folded. */
   notices?: React.ReactNode;
+  /** Floats over the drawing, at the foot of its area, above the step strip: an outside agent's pill. */
+  overlay?: React.ReactNode;
   /** The view switch, in the canvas's top right corner, left of Present. */
   views?: React.ReactNode;
   /** Over the canvas's top right corner, where Excalidraw's library button was: Present. */
@@ -177,6 +179,7 @@ export default function Canvas({ api, store, actions, projectId, projectName, sc
       {typeof session?.document.camera === 'object' && !framing && <CameraOverlay camera={session.document.camera} view={view} onChange={(next) => store.setCamera(session, next)} />}
       {session && kept?.camera && !framing && <KeptCameraOverlay camera={kept.camera} number={kept.number} view={view} onOpen={() => navigate({ ...routeRef.current, sceneId: session.target.sceneId, stepId: shownIds?.[kept.number - 1] })} />}
       {session && framing && <CameraDraw view={view} onCancel={() => setFraming(false)} onDone={(next) => { setFraming(false); store.setCamera(session, next); }} />}
+      {overlay}
     </div>
     {notices && <div className="canvas-page__notices">{notices}</div>}
     {/* The strip, then its bar, which stays when the strip is hidden: its chevron never moves under the pointer. */}

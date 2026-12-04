@@ -38,7 +38,7 @@ function Snippet({ text, label }: { text: string; label: string }) {
   return (
     <div className="connect__snippet">
       <pre ref={code} className="connect__code" tabIndex={0} aria-label={label}><code>{text}</code></pre>
-      <button type="button" className="btn btn--soft connect__copy" onClick={() => void copy()} aria-label={copied ? 'Copied' : `Copy ${label.toLowerCase()}`}>
+      <button type="button" className="btn btn--soft connect__copy" onClick={() => void copy()} aria-label={copied ? 'Copied' : `Copy the ${label}`}>
         {copied ? <Check className="i" aria-hidden="true" /> : <Copy className="i" aria-hidden="true" />}{copied ? 'Copied' : 'Copy'}
       </button>
     </div>
@@ -184,7 +184,8 @@ export function ConnectAgentDialog({ api, external, onClose }: { api: ApiClient;
     } catch (error) { setCreateError(problem(error, "Couldn't create the credential. Try again.")); }
     finally { setCreating(false); }
   };
-  const working = new Set(external.map((session) => session.clientId));
+  // At work on a board, not merely connected: a session that has only asked what is open has no place yet.
+  const working = new Set(external.filter((session) => session.projectId).map((session) => session.clientId));
 
   return (
     <Dialog title="Connect an agent" role="dialog" className="dialog--connect" onClose={onClose}>

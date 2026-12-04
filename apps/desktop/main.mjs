@@ -1,5 +1,5 @@
 import { app, BrowserWindow, dialog, ipcMain, Menu, net, protocol, screen, session, shell } from 'electron';
-import { dataDirectory, startServer } from './service.mjs';
+import { dataDirectory, discoveryPath, startServer } from './service.mjs';
 import { join, resolve, dirname } from 'node:path';
 import { menuTemplate } from './lib/menu.mjs';
 import { placeWindow, readState, trackWindowState } from './lib/window-state.mjs';
@@ -34,6 +34,9 @@ async function start() {
   await configureLoopbackProxy(session.defaultSession);
   service = await startServer({
     dataDir, port: 0, allowedOrigins: [APP_ORIGIN],
+    // Where agents run outside Paso find it while it is open (Settings › “Connect an agent…”). Their credentials sit
+    // beside it, in clients.json.
+    discoveryPath: process.env.PASO_DISCOVERY_FILE || discoveryPath(dataDir), clientsPath: process.env.PASO_CLIENTS_PATH,
     agent: { mcp: { command: process.execPath, entry: join(root, 'mcp', 'cli.mjs'), electronRunAsNode: true } },
     openFolder: async (path) => { const error = await shell.openPath(path); if (error) throw new Error(error); },
   });

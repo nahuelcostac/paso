@@ -90,6 +90,91 @@ These tools do not restrict other abilities of a harness. Its launcher must
 apply the intended board-only policy separately. No real model session is
 needed to run the protocol tests below.
 
+## Agents run outside Paso
+
+A person can connect an agent they run themselves, such as Claude Code, Codex,
+Cursor, Antigravity or any MCP client, and ask it to “create the scene …”. The
+harness starts this same MCP server with a **client credential** instead of a
+session token. Paso must be open while it works; the MCP server never starts
+it. With Paso closed, every tool answers at once:
+
+```text
+PASO_NOT_RUNNING. Open Paso to use its board tools. Paso is not running on this computer, so nothing was read or changed.
+```
+
+| Variable | Meaning |
+| --- | --- |
+| `PASO_CLIENT_TOKEN` | The credential from Settings › “Connect an agent…”, `paso-client.<id>.<secret>`. Never together with `PASO_SESSION_TOKEN`. |
+| `PASO_DISCOVERY_FILE` | Optional. Where to find the running Paso. Default: `service.json` beside the projects folder (`~/Library/Application Support/Paso/service.json` on macOS, `%APPDATA%\Paso\service.json` on Windows, `~/.local/share/paso/service.json` on Linux), or beside `PASO_DATA_DIR`. |
+| `PASO_SERVICE_URL` | Optional. A fixed service origin instead of discovery. |
+| `ELECTRON_RUN_AS_NODE` | `1` when the command is the desktop app's own executable, which then runs the MCP server as Node. |
+
+Each process is one session. Everything it changes in a project is one restore
+point that the person undoes in one action; the app shows the credential's name
+and the scene it works on. The session ends when the harness stops the server,
+after 90 seconds without a call, when the person presses “Finish”, or when the
+credential is revoked. A revoked credential gets `UNAUTHORIZED`. A project held
+by another agent's run gets `PROJECT_BUSY`, and nothing is written. The routes a
+credential can reach, the storage and the threat model are in
+[server-api.md](server-api.md#outside-agents).
+
+Settings › “Connect an agent…” creates a named credential and shows, once, the
+configuration for each harness. It points at the MCP server this Paso ships:
+
+| Paso | Command and argument |
+| --- | --- |
+| macOS app | `/Applications/Paso.app/Contents/MacOS/Paso` `/Applications/Paso.app/Contents/Resources/app/mcp/cli.mjs`, with `ELECTRON_RUN_AS_NODE=1` |
+| Windows app | `%LOCALAPPDATA%\Programs\Paso\Paso.exe` `%LOCALAPPDATA%\Programs\Paso\resources\app\mcp\cli.mjs`, with `ELECTRON_RUN_AS_NODE=1` |
+| `pnpm dev` or the desktop dev app | The Node that runs Paso, and `<repo>/apps/mcp/dist/cli.js`. Run `pnpm build` first. |
+
+The examples use the macOS app. Copy the real values from Settings, which uses
+the paths of the Paso that is running.
+
+Claude Code, for every folder of this user:
+
+```sh
+claude mcp add --scope user paso -e PASO_CLIENT_TOKEN=paso-client.… -e ELECTRON_RUN_AS_NODE=1 -- /Applications/Paso.app/Contents/MacOS/Paso /Applications/Paso.app/Contents/Resources/app/mcp/cli.mjs
+```
+
+Codex, by command or in `~/.codex/config.toml`:
+
+```sh
+codex mcp add paso --env PASO_CLIENT_TOKEN=paso-client.… --env ELECTRON_RUN_AS_NODE=1 -- /Applications/Paso.app/Contents/MacOS/Paso /Applications/Paso.app/Contents/Resources/app/mcp/cli.mjs
+```
+
+```toml
+[mcp_servers.paso]
+command = "/Applications/Paso.app/Contents/MacOS/Paso"
+args = ["/Applications/Paso.app/Contents/Resources/app/mcp/cli.mjs"]
+env = { PASO_CLIENT_TOKEN = "paso-client.…", ELECTRON_RUN_AS_NODE = "1" }
+```
+
+Cursor, in `~/.cursor/mcp.json` (not a project's `.cursor` folder, which may be
+committed):
+
+```json
+{
+  "mcpServers": {
+    "paso": {
+      "command": "/Applications/Paso.app/Contents/MacOS/Paso",
+      "args": ["/Applications/Paso.app/Contents/Resources/app/mcp/cli.mjs"],
+      "env": { "PASO_CLIENT_TOKEN": "paso-client.…", "ELECTRON_RUN_AS_NODE": "1" }
+    }
+  }
+}
+```
+
+Antigravity (its options come before the server's name):
+
+```sh
+agy mcp add --env PASO_CLIENT_TOKEN=paso-client.… --env ELECTRON_RUN_AS_NODE=1 paso /Applications/Paso.app/Contents/MacOS/Paso /Applications/Paso.app/Contents/Resources/app/mcp/cli.mjs
+```
+
+Any other MCP client takes a stdio server with that `command`, `args` and `env`.
+The credential lives in the harness's own user configuration. Never put it in a
+repository, a project's files or a prompt. To stop an agent, revoke its
+credential in Settings; to replace a lost one, revoke it and connect again.
+
 ## Tools
 
 Each tool has a strict JSON schema. Unknown input fields are errors.
@@ -114,11 +199,21 @@ IDs for projects, scenes and steps are service IDs, not names or paths.
 | `delete_elements` | Step target, `revision`, `ids`. Tombstones elements in this step. Deleting a shape also deletes bound labels and connected arrows. Cleans reciprocal bindings. |
 | `get_step_image` | Step target with optional `theme` (`light` by default or `dark`). Returns an MCP `image/png` content block and its source revision, or `isError` with a useful layout fallback. |
 
+An outside agent (with `PASO_CLIENT_TOKEN`) has these tools too, and different
+instructions. Paso's own agents do not.
+
+| Tool | Input and result |
+| --- | --- |
+| `get_open_board` | No arguments. What the person has open in Paso: `{ open: null }`, or `kind` (`project` or `loose-diagram`), `projectId`, `projectName` and, as far as something is open, `sceneId`, `sceneName`, `sceneNumber`, `stepCount`, `stepId`, `stepNumber`, `stepTitle`. |
+| `create_loose_diagram` | `name`, optional `id`. Creates a loose diagram with one empty step, as “New diagram” does. Returns `projectId` (`_loose`), `sceneId`, `stepId` and the step's revision. |
+| `create_scene` | As above, but the project is `projectId` or `projectName`: the exact name, or else the only one equal ignoring case, spacing at the ends and Unicode form. Several matches give `AMBIGUOUS_PROJECT`, none `PROJECT_NOT_FOUND` with the existing names. |
+
 There are deliberately no tools to create or delete a project, delete a scene,
 access harness credentials, or read or write arbitrary files. Project
-creation stays with the user or host. The MCP token is a full local-service
+creation stays with the user or host. The session token is a full local-service
 credential, not a service-enforced tool-specific capability. A host must not
-make that credential available to an untrusted model through another tool.
+make that credential available to an untrusted model through another tool. A
+client credential, by contrast, is limited by the service to these tools' routes.
 
 ### Drawing format
 

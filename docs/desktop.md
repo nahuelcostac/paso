@@ -26,6 +26,17 @@ The main process stays small: `main.mjs` wires the pieces in `apps/desktop/lib/`
 - **Full screen.** Present asks the page for full screen, and the window enters real macOS full screen (`isFullScreen()`, not simple full screen) and covers the whole display. Before this change the permission handler refused that request, so Present only filled the window.
 - **Icon.** The Dock, Finder and ⌘Tab icon is the sidebar mark, with nothing redrawn. See [The icon](#the-icon).
 
+## Agents run outside Paso
+
+Settings › “Connect an agent…” lets a person's own Claude Code, Codex, Cursor or Antigravity draw on the boards (see [mcp.md](mcp.md#agents-run-outside-paso)). The configuration it gives starts the MCP server this app ships, with the app's own executable as Node:
+
+- macOS: `/Applications/Paso.app/Contents/MacOS/Paso` with `/Applications/Paso.app/Contents/Resources/app/mcp/cli.mjs` and `ELECTRON_RUN_AS_NODE=1`.
+- Windows: `%LOCALAPPDATA%\Programs\Paso\Paso.exe` with `%LOCALAPPDATA%\Programs\Paso\resources\app\mcp\cli.mjs` and `ELECTRON_RUN_AS_NODE=1`.
+
+Both paths come from the running app (`process.execPath` and the packaged `mcp/cli.mjs`, which is plain files because the app is not packed in an asar archive), so they stay valid across updates that install to the same place. Run from a disk image or from macOS's temporary copy of a downloaded app (App Translocation) the path would change on the next launch, so the dialog asks the person to move Paso to Applications first. With `ELECTRON_RUN_AS_NODE` the executable opens no window and starts no second Paso: it is only Node running the MCP server, which never starts the service.
+
+The MCP server finds the running app through `service.json`, which the app writes beside the projects folder (`~/Library/Application Support/Paso/service.json`, `%APPDATA%\Paso\service.json`) when its service listens, and removes when it quits. It holds the address and process ID, never a token. Credentials are hashed in `clients.json` in the same folder. Both follow `PASO_DATA_DIR`, and `PASO_DISCOVERY_FILE` and `PASO_CLIENTS_PATH` move them. `pnpm dev:desktop` and `pnpm dev` publish the same file for their data folder, and their configuration uses the Node that runs them with `apps/mcp/dist/cli.js`, so `pnpm build` must have run. Only one Paso per data folder should be open at a time: the last one opened owns `service.json`, and when it quits, outside agents see Paso as closed until the other is reopened.
+
 ## The icon
 
 Paso's mark, a rising step on an ink tile, is defined once, in `brandMark` in `packages/shared/src/brand.ts`. That object holds the tile size and corner radius, the step path, its box, the stroke and the two colours. Everything else is drawn from it:

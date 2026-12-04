@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-const mocks = vi.hoisted(() => ({ handlers: new Map(), ipc: new Map(), windows: [], showOpenDialog: vi.fn(), listen: vi.fn(), schemes: [], protocolHandlers: new Map(), beforeRequest: undefined }));
+const mocks = vi.hoisted(() => ({ started: [], handlers: new Map(), ipc: new Map(), windows: [], showOpenDialog: vi.fn(), listen: vi.fn(), schemes: [], protocolHandlers: new Map(), beforeRequest: undefined }));
 
 vi.mock('electron', () => ({
   app: { getPath: () => process.cwd(), setPath: vi.fn(), whenReady: () => Promise.resolve(), on: vi.fn(), quit: vi.fn() },
@@ -24,7 +24,7 @@ vi.mock('electron', () => ({
   } },
   shell: { openPath: vi.fn(), openExternal: vi.fn() },
 }));
-vi.mock('@paso/server', async (importOriginal) => ({ ...await importOriginal(), startServer: async () => ({ url: 'http://127.0.0.1:50124', port: 50124, sessionToken: 'test' }) }));
+vi.mock('@paso/server', async (importOriginal) => ({ ...await importOriginal(), startServer: async (options) => { mocks.started.push(options); return { url: 'http://127.0.0.1:50124', port: 50124, sessionToken: 'test' }; } }));
 vi.mock('../../web/node_modules/vite/dist/node/index.js', () => ({ createServer: async () => ({ listen: mocks.listen }) }));
 vi.mock('node:net', () => ({ createServer: () => ({
   once() {}, listen(_port, _host, ready) { ready(); }, address: () => ({ port: 50123 }), close(done) { done(); },
@@ -70,6 +70,14 @@ describe('desktop development folder picker', () => {
       await expect(choose({ sender: webContents, senderFrame: webContents.mainFrame })).rejects.toThrow('Not allowed.');
     } finally { webContents.mainFrame.url = url; }
     expect(mocks.showOpenDialog).not.toHaveBeenCalled();
+  });
+
+  it('tells agents run outside Paso where its service is, beside its projects, and keeps their credentials there', async () => {
+    const { discoveryPath } = await vi.importActual('@paso/server');
+    expect(mocks.started).toHaveLength(1);
+    const [options] = mocks.started;
+    expect(options.discoveryPath).toBe(process.env.PASO_DISCOVERY_FILE || discoveryPath(options.dataDir));
+    expect(options.clientsPath).toBe(process.env.PASO_CLIENTS_PATH);
   });
 
   it('opens the page at paso://app on every launch, served from Vite through the scheme', () => {

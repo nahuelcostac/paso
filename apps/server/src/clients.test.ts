@@ -59,7 +59,7 @@ async function project(id = 'p', name = 'Physics') {
 function events() {
   const ws = new WebSocket(`${service!.url.replace('http', 'ws')}/api/events`, ['paso', `paso-token.${token}`]);
   sockets.push(ws);
-  const messages: Array<{ type: string; sessions?: Array<{ name: string; projectId?: string; sceneId?: string; runs: unknown[] }> }> = [];
+  const messages: Array<{ type: string; sessions?: Array<{ name: string; projectId?: string; sceneId?: string; stepId?: string; runs: unknown[] }> }> = [];
   const emitter = new EventEmitter();
   ws.on('message', (bytes) => { const message = JSON.parse(bytes.toString()); messages.push(message); emitter.emit('message'); });
   const next = (predicate: (message: typeof messages[number]) => boolean) => new Promise<typeof messages[number]>((resolve, reject) => {

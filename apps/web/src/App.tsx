@@ -373,6 +373,11 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
   // Without the panel in view, the Agent button has a dot, and a pill says who is changing which step where nothing else
   // shows it: in the Studio, and on a plain whiteboard, which hides its step strip. The Canvas's strip marks the step.
   const statusShown = Boolean(openProject && (overview || plainLoose) && working && shown !== 'agent');
+  // An outside agent's pill: on the Canvas it floats over the drawing, above the step strip; elsewhere at the foot of the view.
+  const outsidePill = openProject && (outside || outsideDone) && !(statusShown && working) ? <OutsideAgent
+    key={outside?.id ?? outsideDone?.id} store={agentStore} projectId={openProject.id} session={outside} run={outsideDone} scenes={sceneDocuments}
+    onCanvas={route.view === 'canvas'} onOpenStep={(id, stepId) => navigate({ projectId: openProject.id, view: 'canvas', sceneId: id, stepId })}
+  /> : null;
   const workingAt = working?.step && sceneDocuments.length ? (() => {
     for (const [index, scene] of sceneDocuments.entries()) {
       const at = scene.stepIds.indexOf(working.step!.stepId);
@@ -542,10 +547,7 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
           onStop: () => void agentStore.stop(openProject.id),
         }}
       />}
-      {openProject && (outside || outsideDone) && !(statusShown && working) && <OutsideAgent
-        key={outside?.id ?? outsideDone?.id} store={agentStore} projectId={openProject.id} session={outside} run={outsideDone} scenes={sceneDocuments}
-        onOpenStep={(id, stepId) => navigate({ projectId: openProject.id, view: 'canvas', sceneId: id, stepId })}
-      />}
+      {route.view !== 'canvas' && outsidePill}
       {shown === 'projects' && (
         // On a narrow window the projects open over the content, and a press beside them closes them.
         <div className="projects-scrim" aria-hidden="true" onPointerDown={() => chooseSide(null)} />
@@ -553,7 +555,7 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
       {row?.kind === 'ok' ? <div className="main">{route.view === 'canvas' ? <Suspense fallback={<main className="main-message" aria-label="Canvas">Loading…</main>}>
           <Canvas
             key={row.id} api={api} store={steps} actions={actions} projectId={row.id} projectName={row.project.name} scenes={scenes} structureRevision={row.revision} refreshScenes={refreshScenes} route={route} navigate={navigate} stepAgentStates={marks}
-            notices={shown === 'projects' ? undefined : notices}
+            notices={shown === 'projects' ? undefined : notices} overlay={outsidePill}
             views={viewSwitch} corner={presentButton} subscribeEvents={store.subscribeEvents} loose={looseOpen} menu={canvasMenu}
           />
         </Suspense> : <Storyboard key={row.id} api={api} projectId={row.id} projectName={row.project.name} onlySceneId={onlySceneId} listedSize={onlySceneId ? stepCount(row.steps) : formatSize(row.scenes, row.steps)} events={store.subscribeEvents} thumbnails={thumbnails} route={route} navigate={navigate} stepAgentStates={marks} notices={shown === 'projects' ? undefined : notices} views={viewSwitch} corner={presentButton} renameStep={(target, title) => steps.retitleStep(target, title)} addToChat={addToChat} />}</div>
