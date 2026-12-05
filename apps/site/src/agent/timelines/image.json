@@ -1,0 +1,713 @@
+{
+  "id": "image",
+  "source": "0b373280019735e0952c63c1e69cf76d622444e1a3d0b7396d2d3a8f44bddcca",
+  "content": [
+    -100,
+    -120,
+    1182.912,
+    631
+  ],
+  "anchor": [
+    -164,
+    -184,
+    1246.912,
+    695
+  ],
+  "start": {
+    "scene": null,
+    "steps": []
+  },
+  "calls": [
+    {
+      "tool": "create_scene",
+      "weight": 67,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": []
+      }
+    },
+    {
+      "tool": "create_step",
+      "stepId": "t1-electrodes",
+      "weight": 90,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Three electrodes",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [],
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "t1-electrodes",
+      "count": 9,
+      "weight": 1344,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Three electrodes",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01"
+            ],
+            "text": "Einthoven's triangle · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "t2-lead-i",
+      "weight": 202,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Three electrodes",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01"
+            ],
+            "text": "Einthoven's triangle · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Lead I: right arm to left arm",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01"
+            ],
+            "text": "Einthoven's triangle · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "t2-lead-i",
+      "count": 2,
+      "weight": 346,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Three electrodes",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01"
+            ],
+            "text": "Einthoven's triangle · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Lead I: right arm to left arm",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01",
+              "agent/image/02"
+            ],
+            "text": "Einthoven's triangle · I · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "t2-lead-i",
+      "count": 1,
+      "weight": 288,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Three electrodes",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01"
+            ],
+            "text": "Einthoven's triangle · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Lead I: right arm to left arm",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/03"
+            ],
+            "text": "Einthoven's triangle · I · A lead compares two electrodes. Lead I: from RA (−) to LA (+). A wave moving towards LA shows as a bump up. · right arm · RA · LA · left arm · heart · LL · left leg"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "t3-lead-ii",
+      "weight": 200,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Three electrodes",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01"
+            ],
+            "text": "Einthoven's triangle · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Lead I: right arm to left arm",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/03"
+            ],
+            "text": "Einthoven's triangle · I · A lead compares two electrodes. Lead I: from RA (−) to LA (+). A wave moving towards LA shows as a bump up. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Lead II: right arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/03"
+            ],
+            "text": "Einthoven's triangle · I · A lead compares two electrodes. Lead I: from RA (−) to LA (+). A wave moving towards LA shows as a bump up. · right arm · RA · LA · left arm · heart · LL · left leg"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "t3-lead-ii",
+      "count": 2,
+      "weight": 230,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Three electrodes",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01"
+            ],
+            "text": "Einthoven's triangle · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Lead I: right arm to left arm",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/03"
+            ],
+            "text": "Einthoven's triangle · I · A lead compares two electrodes. Lead I: from RA (−) to LA (+). A wave moving towards LA shows as a bump up. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Lead II: right arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/04"
+            ],
+            "text": "Einthoven's triangle · I · A lead compares two electrodes. Lead I: from RA (−) to LA (+). A wave moving towards LA shows as a bump up. · right arm · RA · LA · left arm · heart · LL · left leg"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "t3-lead-ii",
+      "count": 2,
+      "weight": 351,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Three electrodes",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01"
+            ],
+            "text": "Einthoven's triangle · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Lead I: right arm to left arm",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/03"
+            ],
+            "text": "Einthoven's triangle · I · A lead compares two electrodes. Lead I: from RA (−) to LA (+). A wave moving towards LA shows as a bump up. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Lead II: right arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/04",
+              "agent/image/05"
+            ],
+            "text": "Einthoven's triangle · I · A lead compares two electrodes. Lead I: from RA (−) to LA (+). A wave moving towards LA shows as a bump up. · right arm · RA · LA · left arm · heart · II · LL · left leg"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "t3-lead-ii",
+      "count": 1,
+      "weight": 296,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Three electrodes",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01"
+            ],
+            "text": "Einthoven's triangle · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Lead I: right arm to left arm",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/03"
+            ],
+            "text": "Einthoven's triangle · I · A lead compares two electrodes. Lead I: from RA (−) to LA (+). A wave moving towards LA shows as a bump up. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Lead II: right arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/06"
+            ],
+            "text": "Einthoven's triangle · I · Lead II: from RA (−) to LL (+). It runs along the heart’s own wiring, so it shows the clearest P, QRS and T waves. · right arm · RA · LA · left arm · heart · II · LL · left leg"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "t4-lead-iii",
+      "weight": 202,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Three electrodes",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01"
+            ],
+            "text": "Einthoven's triangle · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Lead I: right arm to left arm",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/03"
+            ],
+            "text": "Einthoven's triangle · I · A lead compares two electrodes. Lead I: from RA (−) to LA (+). A wave moving towards LA shows as a bump up. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Lead II: right arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/06"
+            ],
+            "text": "Einthoven's triangle · I · Lead II: from RA (−) to LL (+). It runs along the heart’s own wiring, so it shows the clearest P, QRS and T waves. · right arm · RA · LA · left arm · heart · II · LL · left leg"
+          },
+          {
+            "id": "t4-lead-iii",
+            "title": "Lead III: left arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/06"
+            ],
+            "text": "Einthoven's triangle · I · Lead II: from RA (−) to LL (+). It runs along the heart’s own wiring, so it shows the clearest P, QRS and T waves. · right arm · RA · LA · left arm · heart · II · LL · left leg"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "t4-lead-iii",
+      "count": 2,
+      "weight": 233,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Three electrodes",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01"
+            ],
+            "text": "Einthoven's triangle · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Lead I: right arm to left arm",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/03"
+            ],
+            "text": "Einthoven's triangle · I · A lead compares two electrodes. Lead I: from RA (−) to LA (+). A wave moving towards LA shows as a bump up. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Lead II: right arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/06"
+            ],
+            "text": "Einthoven's triangle · I · Lead II: from RA (−) to LL (+). It runs along the heart’s own wiring, so it shows the clearest P, QRS and T waves. · right arm · RA · LA · left arm · heart · II · LL · left leg"
+          },
+          {
+            "id": "t4-lead-iii",
+            "title": "Lead III: left arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/07"
+            ],
+            "text": "Einthoven's triangle · I · Lead II: from RA (−) to LL (+). It runs along the heart’s own wiring, so it shows the clearest P, QRS and T waves. · right arm · RA · LA · left arm · heart · II · LL · left leg"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "t4-lead-iii",
+      "count": 2,
+      "weight": 355,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Three electrodes",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01"
+            ],
+            "text": "Einthoven's triangle · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Lead I: right arm to left arm",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/03"
+            ],
+            "text": "Einthoven's triangle · I · A lead compares two electrodes. Lead I: from RA (−) to LA (+). A wave moving towards LA shows as a bump up. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Lead II: right arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/06"
+            ],
+            "text": "Einthoven's triangle · I · Lead II: from RA (−) to LL (+). It runs along the heart’s own wiring, so it shows the clearest P, QRS and T waves. · right arm · RA · LA · left arm · heart · II · LL · left leg"
+          },
+          {
+            "id": "t4-lead-iii",
+            "title": "Lead III: left arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/07",
+              "agent/image/08"
+            ],
+            "text": "Einthoven's triangle · I · Lead II: from RA (−) to LL (+). It runs along the heart’s own wiring, so it shows the clearest P, QRS and T waves. · right arm · RA · LA · left arm · heart · II · III · LL · left leg"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "t4-lead-iii",
+      "count": 1,
+      "weight": 275,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Three electrodes",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01"
+            ],
+            "text": "Einthoven's triangle · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Lead I: right arm to left arm",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/03"
+            ],
+            "text": "Einthoven's triangle · I · A lead compares two electrodes. Lead I: from RA (−) to LA (+). A wave moving towards LA shows as a bump up. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Lead II: right arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/06"
+            ],
+            "text": "Einthoven's triangle · I · Lead II: from RA (−) to LL (+). It runs along the heart’s own wiring, so it shows the clearest P, QRS and T waves. · right arm · RA · LA · left arm · heart · II · LL · left leg"
+          },
+          {
+            "id": "t4-lead-iii",
+            "title": "Lead III: left arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/09"
+            ],
+            "text": "Einthoven's triangle · I · Lead III: from LA (−) to LL (+). The three leads look at the same heartbeat from three sides. · right arm · RA · LA · left arm · heart · II · III · LL · left leg"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "t5-law",
+      "weight": 183,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Three electrodes",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01"
+            ],
+            "text": "Einthoven's triangle · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Lead I: right arm to left arm",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/03"
+            ],
+            "text": "Einthoven's triangle · I · A lead compares two electrodes. Lead I: from RA (−) to LA (+). A wave moving towards LA shows as a bump up. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Lead II: right arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/06"
+            ],
+            "text": "Einthoven's triangle · I · Lead II: from RA (−) to LL (+). It runs along the heart’s own wiring, so it shows the clearest P, QRS and T waves. · right arm · RA · LA · left arm · heart · II · LL · left leg"
+          },
+          {
+            "id": "t4-lead-iii",
+            "title": "Lead III: left arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/09"
+            ],
+            "text": "Einthoven's triangle · I · Lead III: from LA (−) to LL (+). The three leads look at the same heartbeat from three sides. · right arm · RA · LA · left arm · heart · II · III · LL · left leg"
+          },
+          {
+            "id": "t5-law",
+            "title": "Einthoven's law",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/09"
+            ],
+            "text": "Einthoven's triangle · I · Lead III: from LA (−) to LL (+). The three leads look at the same heartbeat from three sides. · right arm · RA · LA · left arm · heart · II · III · LL · left leg"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "t5-law",
+      "count": 5,
+      "weight": 418,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Three electrodes",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01"
+            ],
+            "text": "Einthoven's triangle · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Lead I: right arm to left arm",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/03"
+            ],
+            "text": "Einthoven's triangle · I · A lead compares two electrodes. Lead I: from RA (−) to LA (+). A wave moving towards LA shows as a bump up. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Lead II: right arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/06"
+            ],
+            "text": "Einthoven's triangle · I · Lead II: from RA (−) to LL (+). It runs along the heart’s own wiring, so it shows the clearest P, QRS and T waves. · right arm · RA · LA · left arm · heart · II · LL · left leg"
+          },
+          {
+            "id": "t4-lead-iii",
+            "title": "Lead III: left arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/09"
+            ],
+            "text": "Einthoven's triangle · I · Lead III: from LA (−) to LL (+). The three leads look at the same heartbeat from three sides. · right arm · RA · LA · left arm · heart · II · III · LL · left leg"
+          },
+          {
+            "id": "t5-law",
+            "title": "Einthoven's law",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/10"
+            ],
+            "text": "Einthoven's triangle · I · Going round the triangle, the voltages must add up. At every moment of the heartbeat: · right arm · RA · LA · left arm · heart · II · III · LL · left leg"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "t5-law",
+      "count": 2,
+      "weight": 402,
+      "board": {
+        "scene": "Einthoven's triangle",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Three electrodes",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/01"
+            ],
+            "text": "Einthoven's triangle · Three electrodes on the limbs, far from the heart. Together they make a triangle around it. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Lead I: right arm to left arm",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/03"
+            ],
+            "text": "Einthoven's triangle · I · A lead compares two electrodes. Lead I: from RA (−) to LA (+). A wave moving towards LA shows as a bump up. · right arm · RA · LA · left arm · heart · LL · left leg"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Lead II: right arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/06"
+            ],
+            "text": "Einthoven's triangle · I · Lead II: from RA (−) to LL (+). It runs along the heart’s own wiring, so it shows the clearest P, QRS and T waves. · right arm · RA · LA · left arm · heart · II · LL · left leg"
+          },
+          {
+            "id": "t4-lead-iii",
+            "title": "Lead III: left arm to left leg",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/09"
+            ],
+            "text": "Einthoven's triangle · I · Lead III: from LA (−) to LL (+). The three leads look at the same heartbeat from three sides. · right arm · RA · LA · left arm · heart · II · III · LL · left leg"
+          },
+          {
+            "id": "t5-law",
+            "title": "Einthoven's law",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image/10",
+              "agent/image/11"
+            ],
+            "text": "Einthoven's triangle · I · Going round the triangle, the voltages must add up. At every moment of the heartbeat: · right arm · RA · LA · left arm · heart · So two leads are enough to work out the third. · II · III · LL · left leg"
+          }
+        ]
+      }
+    }
+  ]
+}

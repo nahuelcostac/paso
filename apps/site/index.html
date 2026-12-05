@@ -26,67 +26,72 @@
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
     <header class="top">
       <div class="wrap top__inner">
-        <a class="brand" href="./" aria-label="Paso, home"><!--brand-mark--><span class="brand__name">Paso</span></a>
-        <nav class="top__nav" aria-label="Site">
+        <a class="brand" href="./" aria-label="Paso, home" data-i18n-attrs="aria-label"><!--brand-mark--><span class="brand__name">Paso</span></a>
+        <nav class="top__nav" aria-label="Site" data-i18n-attrs="aria-label">
           <a href="#demo">Demo</a>
-          <a href="#facts">Facts</a>
+          <a href="#agent" data-i18n="nav.agent">Agent</a>
+          <a href="#facts" data-i18n="nav.facts">Facts</a>
           <a href="https://github.com/nahuelcostac/paso">GitHub</a>
         </nav>
+        <div class="lang" role="group" aria-label="Language" data-lang-switch data-i18n-attrs="aria-label">
+          <button type="button" lang="en" aria-label="English" aria-pressed="true" data-lang="en">EN</button>
+          <button type="button" lang="es" aria-label="Español" aria-pressed="false" data-lang="es">ES</button>
+        </div>
       </div>
     </header>
 
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
         <h1 id="hero-title">Paso</h1>
-        <p class="hero__lede">A whiteboard for explaining a concept one step at a time, and presenting it in class.</p>
-        <p class="hero__more">Draw a diagram, build it up step by step, then walk your class through it with the arrow keys. It runs on your own computer, with no account, and the AI agent you already use can draw on the same board.</p>
+        <p class="hero__lede" data-i18n="hero.lede">A whiteboard for explaining a concept one step at a time, and presenting it in class.</p>
+        <p class="hero__more" data-i18n="hero.more">Draw a diagram, build it up step by step, then walk your class through it with the arrow keys. It runs on your own computer, with no account, and the AI agent you already use can draw on the same board.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="https://github.com/nahuelcostac/paso/releases/latest" data-platform="mac">Download for Mac</a>
-          <a class="btn btn--primary" href="https://github.com/nahuelcostac/paso/releases/latest" data-platform="windows">Download for Windows</a>
-          <a class="btn btn--soft" href="https://github.com/nahuelcostac/paso">Source on GitHub</a>
+          <a class="btn btn--primary" href="https://github.com/nahuelcostac/paso/releases/latest" data-platform="mac" data-i18n="hero.mac">Download for Mac</a>
+          <a class="btn btn--primary" href="https://github.com/nahuelcostac/paso/releases/latest" data-platform="windows" data-i18n="hero.windows">Download for Windows</a>
+          <a class="btn btn--soft" href="https://github.com/nahuelcostac/paso" data-i18n="hero.source">Source on GitHub</a>
         </div>
-        <p class="hero__note">Free and open source (MIT). The Windows installer is for Windows 10 and 11 (x64). There is no Mac installer in the releases yet: on a Mac with Apple Silicon, <a href="https://github.com/nahuelcostac/paso/blob/main/docs/desktop.md">build it from the source</a>.</p>
+        <p class="hero__note" data-i18n="hero.note">Free and open source (MIT). The Windows installer is for Windows 10 and 11 (x64). There is no Mac installer in the releases yet: on a Mac with Apple Silicon, <a href="https://github.com/nahuelcostac/paso/blob/main/docs/desktop.md">build it from the source</a>.</p>
       </section>
 
       <section class="demo wrap" id="demo" aria-labelledby="demo-title">
         <div class="section-head">
           <p class="eyebrow">Demo</p>
-          <h2 id="demo-title">Step through it</h2>
-          <p>Two real Paso scenes, drawn by the app's own code and framed the way Present frames them. Use <kbd>←</kbd> <kbd>→</kbd> or the buttons.</p>
+          <h2 id="demo-title" data-i18n="demo.title">Step through it</h2>
+          <p data-i18n="demo.intro">Two real Paso scenes, drawn by the app's own code and framed the way Present frames them. Use <kbd>←</kbd> <kbd>→</kbd> or the buttons, and hold the pointer on the drawing for the laser.</p>
         </div>
         <div class="player" data-player>
-          <div class="player__tabs" role="tablist" aria-label="Diagrams">
-            <button type="button" role="tab" id="tab-model-vs-agent" aria-controls="player-panel" aria-selected="true" data-slug="model-vs-agent">Model vs agent</button>
-            <button type="button" role="tab" id="tab-batteries" aria-controls="player-panel" aria-selected="false" tabindex="-1" data-slug="batteries">Batteries</button>
+          <div class="player__tabs" role="tablist" aria-label="Diagrams" data-i18n-attrs="aria-label">
+            <button type="button" role="tab" id="tab-model-vs-agent" aria-controls="player-panel" aria-selected="true" data-slug="model-vs-agent" data-i18n="demo.tab.model">Model vs agent</button>
+            <button type="button" role="tab" id="tab-batteries" aria-controls="player-panel" aria-selected="false" tabindex="-1" data-slug="batteries" data-i18n="demo.tab.batteries">Batteries</button>
           </div>
           <div class="player__panel" id="player-panel" role="tabpanel" aria-labelledby="tab-model-vs-agent">
-            <div class="player__screen" tabindex="0" role="group" aria-roledescription="presentation" aria-label="Model vs agent" aria-describedby="player-text" data-screen>
+            <div class="player__screen" tabindex="0" role="group" aria-roledescription="presentation" aria-label="Model vs agent" aria-describedby="player-text" data-screen data-i18n-attrs="aria-roledescription">
               <div class="player__view" data-view>
                 <div class="present__paper" data-paper></div>
                 <div class="present__stage" data-stage data-motion="none"></div>
               </div>
-              <button type="button" class="player__full" data-fullscreen hidden aria-label="Full screen" title="Full screen">
+              <button type="button" class="player__full" data-fullscreen hidden aria-label="Full screen" title="Full screen" data-i18n-attrs="aria-label,title">
                 <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
               </button>
-              <p class="player__loading" data-loading>Loading the drawing…</p>
+              <p class="player__loading" data-loading data-i18n="demo.loading">Loading the drawing…</p>
             </div>
             <div class="player__bar">
               <p class="player__title" data-title aria-live="polite"></p>
               <div class="indicator">
-                <button type="button" class="indicator__btn" data-action="first" aria-label="First step" title="First step (Home)">
+                <button type="button" class="indicator__btn" data-action="first" aria-label="First step" title="First step (Home)" data-i18n-attrs="aria-label,title">
                   <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 18-6-6 6-6M7 6v12"/></svg>
                 </button>
-                <button type="button" class="indicator__btn" data-action="previous" aria-label="Previous step" title="Previous step (←)">
+                <button type="button" class="indicator__btn" data-action="previous" aria-label="Previous step" title="Previous step (←)" data-i18n-attrs="aria-label,title">
                   <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
                 </button>
                 <span class="indicator__where" role="status" data-where><span class="indicator__ticks" aria-hidden="true" data-ticks></span><span aria-hidden="true" data-count></span></span>
-                <button type="button" class="indicator__btn" data-action="next" aria-label="Next step" title="Next step (→)">
+                <button type="button" class="indicator__btn" data-action="next" aria-label="Next step" title="Next step (→)" data-i18n-attrs="aria-label,title">
                   <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
-                <button type="button" class="indicator__btn" data-action="last" aria-label="Last step" title="Last step (End)">
+                <button type="button" class="indicator__btn" data-action="last" aria-label="Last step" title="Last step (End)" data-i18n-attrs="aria-label,title">
                   <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 18 6-6-6-6M17 6v12"/></svg>
                 </button>
               </div>
@@ -97,45 +102,111 @@
         </div>
       </section>
 
+      <section class="agent-demo wrap" id="agent" aria-labelledby="agent-title">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="agent.eyebrow">Agent</p>
+          <h2 id="agent-title" data-i18n="agent.title">Ask an agent for a change</h2>
+          <p data-i18n="agent.intro">Pick a request and send it. The agent says what it will do, works through Paso’s board tools, and each change lands on the canvas as it makes it. Undo takes the whole run back.</p>
+        </div>
+        <div class="studio" data-agent-demo>
+          <section class="agent" aria-label="Agent chat" data-i18n-attrs="aria-label">
+            <div class="agent__head">
+              <h3 class="agent__target" data-agent-target><span class="agent__title" data-i18n="agent.whole">The whole project</span></h3>
+              <span class="agent__badge" data-i18n="agent.badge">Recorded demo</span>
+            </div>
+            <div class="agent__log" role="log" aria-label="Conversation with the agent" data-agent-log data-i18n-attrs="aria-label"></div>
+            <fieldset class="requests">
+              <legend class="requests__legend" data-i18n="agent.pick">Pick a request</legend>
+              <label class="request"><input type="radio" name="agent-request" value="scratch" checked /><span data-i18n="agent.req.scratch">From scratch</span></label>
+              <label class="request"><input type="radio" name="agent-request" value="steps" /><span data-i18n="agent.req.steps">Change two steps</span></label>
+              <label class="request"><input type="radio" name="agent-request" value="file" /><span data-i18n="agent.req.file">From a handout</span></label>
+              <label class="request"><input type="radio" name="agent-request" value="image" /><span data-i18n="agent.req.image">From a sketch</span></label>
+            </fieldset>
+            <div class="composer">
+              <div data-agent-attachments></div>
+              <p class="composer__input" data-agent-request data-i18n="agent.request">Explain how an ECG reads the heart, step by step.</p>
+              <div class="composer__foot">
+                <span class="composer__agent" data-i18n="agent.yours">Your own agent</span>
+                <span class="spacer"></span>
+                <button type="button" class="composer__send" aria-label="Send" title="Send" data-agent-send disabled data-i18n-attrs="aria-label,title">
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+          <div class="board">
+            <div class="board__screen" tabindex="0" role="group" aria-roledescription="canvas" aria-label="Canvas" aria-describedby="board-text" data-board-screen data-i18n-attrs="aria-roledescription,aria-label">
+              <div class="board__paper" data-board-paper></div>
+              <div class="board__stage" data-board-stage></div>
+              <p class="board__empty" data-board-empty data-i18n="agent.empty">This project has no scenes yet.</p>
+              <div class="agent-working board__pill" data-board-pill hidden>
+                <span class="agent-working__pulse" aria-hidden="true"></span>
+                <span class="board__pill-text" data-board-pill-text data-i18n="agent.thinking">Your agent is thinking</span>
+                <span class="chip chip--agent" data-board-pill-chip hidden></span>
+                <button type="button" class="icon-btn" aria-label="Stop" title="Stop" data-board-stop data-i18n-attrs="aria-label,title">
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="5" y="5" rx="2"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="board__bar">
+              <span class="board__scene" data-board-scene data-i18n="agent.noscenes">No scenes yet</span>
+              <div class="board__steps" role="group" aria-label="Steps" data-board-steps data-i18n-attrs="aria-label"></div>
+              <span class="board__title" data-board-title></span>
+            </div>
+            <p class="sr-only" id="board-text" data-board-text></p>
+          </div>
+          <dialog class="dialog" aria-labelledby="undo-title" data-agent-undo>
+            <h3 class="dialog__title" id="undo-title" data-i18n="agent.undo.title">Undo this run?</h3>
+            <ul class="dialog__list" data-undo-lines></ul>
+            <div class="dialog__actions">
+              <button type="button" class="btn btn--soft btn--sm" data-undo-cancel data-i18n="agent.undo.cancel">Cancel</button>
+              <button type="button" class="btn btn--soft btn--sm" data-undo-confirm data-i18n="agent.undo.confirm">Undo run</button>
+            </div>
+          </dialog>
+        </div>
+        <p class="agent-demo__note" data-i18n="agent.note">A recorded demo: no model runs on this page, and nothing you pick is sent anywhere. Each run was recorded once through Paso’s real board tools, and the scenes it makes are in the repository. In the app, your own agent (Claude Code, Codex or Antigravity) does the work, on your computer.</p>
+      </section>
+
       <section class="class wrap" aria-labelledby="class-title">
         <div class="section-head">
-          <p class="eyebrow">In class</p>
-          <h2 id="class-title">How a lesson is made</h2>
+          <p class="eyebrow" data-i18n="class.eyebrow">In class</p>
+          <h2 id="class-title" data-i18n="class.title">How a lesson is made</h2>
         </div>
         <ol class="how">
-          <li><h3>Draw the first step</h3><p>A scene is a whiteboard. Draw the starting point with Excalidraw's shapes, arrows, text, images and LaTeX formulas.</p></li>
-          <li><h3>Build it up</h3><p>Each step is a full copy of the drawing. Duplicate it and add the next part, so nothing jumps on screen between steps.</p></li>
-          <li><h3>Present it</h3><p>Walk through the steps with the arrow keys. A step can zoom to the part that matters, and holding the pointer draws with a laser.</p></li>
-          <li><h3>Hand it out</h3><p>Export the scene to PowerPoint or PDF, one slide per step, to share it with your students afterwards.</p></li>
+          <li data-i18n="class.1"><h3>Draw the first step</h3><p>A scene is a whiteboard. Draw the starting point with Excalidraw's shapes, arrows, text, images and LaTeX formulas.</p></li>
+          <li data-i18n="class.2"><h3>Build it up</h3><p>Each step is a full copy of the drawing. Duplicate it and add the next part, so nothing jumps on screen between steps.</p></li>
+          <li data-i18n="class.3"><h3>Present it</h3><p>Walk through the steps with the arrow keys. A step can zoom to the part that matters, and holding the pointer draws with a laser.</p></li>
+          <li data-i18n="class.4"><h3>Hand it out</h3><p>Export the scene to PowerPoint or PDF, one slide per step, to share it with your students afterwards.</p></li>
         </ol>
       </section>
 
       <section class="facts wrap" id="facts" aria-labelledby="facts-title">
         <div class="section-head">
-          <p class="eyebrow">Facts</p>
-          <h2 id="facts-title">What Paso is, plainly</h2>
+          <p class="eyebrow" data-i18n="facts.eyebrow">Facts</p>
+          <h2 id="facts-title" data-i18n="facts.title">What Paso is, plainly</h2>
         </div>
         <dl class="facts__list">
-          <div><dt>Local-first</dt><dd>Your projects are folders on your computer, with one readable JSON file per step. It works offline.</dd></div>
-          <div><dt>No account, no analytics</dt><dd>There is nothing to sign up for. Paso sends no telemetry or crash reports and does not check for updates.</dd></div>
-          <div><dt>Talks only to your computer</dt><dd>The app talks only to its own service, which listens on 127.0.0.1. Fonts and everything else ship with it.</dd></div>
-          <div><dt>Your own agents</dt><dd>The chat runs Claude Code, Codex or Antigravity (<code>agy</code>), installed and signed in by you. Paso stores no API keys, and by default the agent gets only the board tools: no shell, no file editing. That program sends your messages to its provider, under its terms.</dd></div>
-          <div><dt>Changes you can undo</dt><dd>An agent's changes appear live on the canvas, and each run can be undone in one action.</dd></div>
-          <div><dt>MCP for agents outside the app</dt><dd>Connect an agent you run yourself (Claude Code, Codex, Cursor, Antigravity or any MCP client) to work on your boards while Paso is open.</dd></div>
-          <div><dt>Documents and images in the chat</dt><dd>Attach images and PDF, Markdown or text documents to a message, as far as the agent you picked can read them.</dd></div>
-          <div><dt>PowerPoint and PDF</dt><dd>Export a scene to <code>.pptx</code> or PDF, one slide per step, framed as in Present.</dd></div>
-          <div><dt>LaTeX formulas</dt><dd>Write a formula in LaTeX and it is drawn on the board, rendered on your computer.</dd></div>
-          <div><dt>Open source</dt><dd>MIT licence. The whole app is on <a href="https://github.com/nahuelcostac/paso">GitHub</a>.</dd></div>
-          <div><dt>Platforms</dt><dd>Windows 10 and 11 (x64), with an installer. A Mac with Apple Silicon, built from the source. From the source it also runs as a web app (Node 22.14, pnpm 10.28) in Chrome 123, Safari 17.5 or Firefox 120 and later.</dd></div>
-          <div><dt>Requirements for the chat</dt><dd>Optional. The in-app agent needs Claude Code, Codex or Antigravity installed and signed in. Without one, everything else works.</dd></div>
+          <div data-i18n="facts.local"><dt>Local-first</dt><dd>Your projects are folders on your computer, with one readable JSON file per step. It works offline.</dd></div>
+          <div data-i18n="facts.account"><dt>No account, no analytics</dt><dd>There is nothing to sign up for. Paso sends no telemetry or crash reports and does not check for updates.</dd></div>
+          <div data-i18n="facts.talks"><dt>Talks only to your computer</dt><dd>The app talks only to its own service, which listens on 127.0.0.1. Fonts and everything else ship with it.</dd></div>
+          <div data-i18n="facts.agents"><dt>Your own agents</dt><dd>The chat runs Claude Code, Codex or Antigravity (<code>agy</code>), installed and signed in by you. Paso stores no API keys, and by default the agent gets only the board tools: no shell, no file editing. That program sends your messages to its provider, under its terms.</dd></div>
+          <div data-i18n="facts.undo"><dt>Changes you can undo</dt><dd>An agent's changes appear live on the canvas, and each run can be undone in one action.</dd></div>
+          <div data-i18n="facts.mcp"><dt>MCP for agents outside the app</dt><dd>Connect an agent you run yourself (Claude Code, Codex, Cursor, Antigravity or any MCP client) to work on your boards while Paso is open.</dd></div>
+          <div data-i18n="facts.attach"><dt>Documents and images in the chat</dt><dd>Attach images and PDF, Markdown or text documents to a message, as far as the agent you picked can read them.</dd></div>
+          <div data-i18n="facts.export"><dt>PowerPoint and PDF</dt><dd>Export a scene to <code>.pptx</code> or PDF, one slide per step, framed as in Present.</dd></div>
+          <div data-i18n="facts.latex"><dt>LaTeX formulas</dt><dd>Write a formula in LaTeX and it is drawn on the board, rendered on your computer.</dd></div>
+          <div data-i18n="facts.open"><dt>Open source</dt><dd>MIT licence. The whole app is on <a href="https://github.com/nahuelcostac/paso">GitHub</a>.</dd></div>
+          <div data-i18n="facts.platforms"><dt>Platforms</dt><dd>Windows 10 and 11 (x64), with an installer. A Mac with Apple Silicon, built from the source. From the source it also runs as a web app (Node 22.14, pnpm 10.28) in Chrome 123, Safari 17.5 or Firefox 120 and later.</dd></div>
+          <div data-i18n="facts.language"><dt>Language</dt><dd>The app is in English. Your scenes and their text can be in any language.</dd></div>
+          <div data-i18n="facts.chat"><dt>Requirements for the chat</dt><dd>Optional. The in-app agent needs Claude Code, Codex or Antigravity installed and signed in. Without one, everything else works.</dd></div>
         </dl>
       </section>
     </main>
 
     <footer class="foot">
       <div class="wrap foot__inner">
-        <p>Designed and built by Nahuel Costa</p>
-        <p><a href="https://github.com/nahuelcostac/paso/blob/main/LICENSE">MIT licence</a> · <a href="https://github.com/nahuelcostac/paso">github.com/nahuelcostac/paso</a> · <a href="llms.txt">llms.txt</a></p>
+        <p data-i18n="foot.by">Designed and built by <a href="https://nahuelcosta.com">Nahuel Costa</a></p>
+        <p data-i18n="foot.links"><a href="https://github.com/nahuelcostac/paso/blob/main/LICENSE">MIT licence</a> · <a href="https://github.com/nahuelcostac/paso">github.com/nahuelcostac/paso</a> · <a href="llms.txt">llms.txt</a></p>
       </div>
     </footer>
   </body>

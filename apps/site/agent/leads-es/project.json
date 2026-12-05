@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "leads-es",
+  "name": "Derivaciones del ECG",
+  "createdAt": "2026-12-05T16:10:30.675Z",
+  "updatedAt": "2026-12-05T16:10:31.247Z",
+  "sceneIds": [
+    "triangle"
+  ]
+}

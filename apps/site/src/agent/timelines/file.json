@@ -1,0 +1,682 @@
+{
+  "id": "file",
+  "source": "417c1a74009889165b6e2707d2e6b609b5ba12c95a4fb1b84ead391781ce457c",
+  "content": [
+    -72,
+    -90,
+    871.904,
+    335
+  ],
+  "anchor": [
+    -136,
+    -154,
+    935.904,
+    399
+  ],
+  "start": {
+    "scene": null,
+    "steps": []
+  },
+  "calls": [
+    {
+      "tool": "create_scene",
+      "weight": 56,
+      "board": {
+        "scene": "Battery packs",
+        "steps": []
+      }
+    },
+    {
+      "tool": "create_step",
+      "stepId": "p1-cell",
+      "weight": 72,
+      "board": {
+        "scene": "Battery packs",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "One cell",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [],
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "p1-cell",
+      "count": 6,
+      "weight": 939,
+      "board": {
+        "scene": "Battery packs",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "One cell",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "p2-series",
+      "weight": 190,
+      "board": {
+        "scene": "Battery packs",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "One cell",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "In series, the voltages add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "p2-series",
+      "count": 3,
+      "weight": 545,
+      "board": {
+        "scene": "Battery packs",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "One cell",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "In series, the voltages add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01",
+              "agent/file/02"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 3.6 V + 3.6 V = 7.2 V"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "p2-series",
+      "count": 2,
+      "weight": 297,
+      "board": {
+        "scene": "Battery packs",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "One cell",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "In series, the voltages add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/03"
+            ],
+            "text": "Building a battery pack from cells · Two cells in series (2S): the + of one touches the − of the next. 7.2 V and still 3 Ah: 21.6 Wh · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 3.6 V + 3.6 V = 7.2 V"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "p3-parallel",
+      "weight": 196,
+      "board": {
+        "scene": "Battery packs",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "One cell",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "In series, the voltages add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/03"
+            ],
+            "text": "Building a battery pack from cells · Two cells in series (2S): the + of one touches the − of the next. 7.2 V and still 3 Ah: 21.6 Wh · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 3.6 V + 3.6 V = 7.2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "In parallel, the capacities add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "p3-parallel",
+      "count": 9,
+      "weight": 1367,
+      "board": {
+        "scene": "Battery packs",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "One cell",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "In series, the voltages add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/03"
+            ],
+            "text": "Building a battery pack from cells · Two cells in series (2S): the + of one touches the − of the next. 7.2 V and still 3 Ah: 21.6 Wh · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 3.6 V + 3.6 V = 7.2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "In parallel, the capacities add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01",
+              "agent/file/04"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "p3-parallel",
+      "count": 3,
+      "weight": 341,
+      "board": {
+        "scene": "Battery packs",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "One cell",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "In series, the voltages add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/03"
+            ],
+            "text": "Building a battery pack from cells · Two cells in series (2S): the + of one touches the − of the next. 7.2 V and still 3 Ah: 21.6 Wh · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 3.6 V + 3.6 V = 7.2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "In parallel, the capacities add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/05"
+            ],
+            "text": "Building a battery pack from cells · Two cells in parallel (2P): all the + together, all the − together. Still 3.6 V, but 6 Ah: 21.6 Wh · 3.6 V · 3 Ah · − · + · 3.6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "p4-both",
+      "weight": 181,
+      "board": {
+        "scene": "Battery packs",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "One cell",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "In series, the voltages add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/03"
+            ],
+            "text": "Building a battery pack from cells · Two cells in series (2S): the + of one touches the − of the next. 7.2 V and still 3 Ah: 21.6 Wh · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 3.6 V + 3.6 V = 7.2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "In parallel, the capacities add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/05"
+            ],
+            "text": "Building a battery pack from cells · Two cells in parallel (2P): all the + together, all the − together. Still 3.6 V, but 6 Ah: 21.6 Wh · 3.6 V · 3 Ah · − · + · 3.6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          },
+          {
+            "id": "p4-both",
+            "title": "Both at once: 2S2P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/03"
+            ],
+            "text": "Building a battery pack from cells · Two cells in series (2S): the + of one touches the − of the next. 7.2 V and still 3 Ah: 21.6 Wh · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 3.6 V + 3.6 V = 7.2 V"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "p4-both",
+      "count": 10,
+      "weight": 1540,
+      "board": {
+        "scene": "Battery packs",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "One cell",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "In series, the voltages add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/03"
+            ],
+            "text": "Building a battery pack from cells · Two cells in series (2S): the + of one touches the − of the next. 7.2 V and still 3 Ah: 21.6 Wh · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 3.6 V + 3.6 V = 7.2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "In parallel, the capacities add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/05"
+            ],
+            "text": "Building a battery pack from cells · Two cells in parallel (2P): all the + together, all the − together. Still 3.6 V, but 6 Ah: 21.6 Wh · 3.6 V · 3 Ah · − · + · 3.6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          },
+          {
+            "id": "p4-both",
+            "title": "Both at once: 2S2P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/03",
+              "agent/file/06"
+            ],
+            "text": "Building a battery pack from cells · Two cells in series (2S): the + of one touches the − of the next. 7.2 V and still 3 Ah: 21.6 Wh · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 3.6 V + 3.6 V = 7.2 V · 3.6 V · 3 Ah · 3.6 V · 3 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "p4-both",
+      "count": 4,
+      "weight": 389,
+      "board": {
+        "scene": "Battery packs",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "One cell",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "In series, the voltages add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/03"
+            ],
+            "text": "Building a battery pack from cells · Two cells in series (2S): the + of one touches the − of the next. 7.2 V and still 3 Ah: 21.6 Wh · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 3.6 V + 3.6 V = 7.2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "In parallel, the capacities add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/05"
+            ],
+            "text": "Building a battery pack from cells · Two cells in parallel (2P): all the + together, all the − together. Still 3.6 V, but 6 Ah: 21.6 Wh · 3.6 V · 3 Ah · − · + · 3.6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          },
+          {
+            "id": "p4-both",
+            "title": "Both at once: 2S2P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/07"
+            ],
+            "text": "Building a battery pack from cells · Two pairs in parallel, each pair in series (2S2P). 7.2 V and 6 Ah: 43.2 Wh · 3.6 V · 3 Ah · 3.6 V · 3 Ah · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 2 in series: 7.2 V 2 in parallel: 6 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "p5-ebike",
+      "weight": 184,
+      "board": {
+        "scene": "Battery packs",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "One cell",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "In series, the voltages add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/03"
+            ],
+            "text": "Building a battery pack from cells · Two cells in series (2S): the + of one touches the − of the next. 7.2 V and still 3 Ah: 21.6 Wh · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 3.6 V + 3.6 V = 7.2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "In parallel, the capacities add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/05"
+            ],
+            "text": "Building a battery pack from cells · Two cells in parallel (2P): all the + together, all the − together. Still 3.6 V, but 6 Ah: 21.6 Wh · 3.6 V · 3 Ah · − · + · 3.6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          },
+          {
+            "id": "p4-both",
+            "title": "Both at once: 2S2P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/07"
+            ],
+            "text": "Building a battery pack from cells · Two pairs in parallel, each pair in series (2S2P). 7.2 V and 6 Ah: 43.2 Wh · 3.6 V · 3 Ah · 3.6 V · 3 Ah · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 2 in series: 7.2 V 2 in parallel: 6 Ah"
+          },
+          {
+            "id": "p5-ebike",
+            "title": "A real pack: an e-bike",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/07"
+            ],
+            "text": "Building a battery pack from cells · Two pairs in parallel, each pair in series (2S2P). 7.2 V and 6 Ah: 43.2 Wh · 3.6 V · 3 Ah · 3.6 V · 3 Ah · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 2 in series: 7.2 V 2 in parallel: 6 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "delete_elements",
+      "stepId": "p5-ebike",
+      "count": 17,
+      "weight": 252,
+      "board": {
+        "scene": "Battery packs",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "One cell",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "In series, the voltages add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/03"
+            ],
+            "text": "Building a battery pack from cells · Two cells in series (2S): the + of one touches the − of the next. 7.2 V and still 3 Ah: 21.6 Wh · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 3.6 V + 3.6 V = 7.2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "In parallel, the capacities add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/05"
+            ],
+            "text": "Building a battery pack from cells · Two cells in parallel (2P): all the + together, all the − together. Still 3.6 V, but 6 Ah: 21.6 Wh · 3.6 V · 3 Ah · − · + · 3.6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          },
+          {
+            "id": "p4-both",
+            "title": "Both at once: 2S2P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/07"
+            ],
+            "text": "Building a battery pack from cells · Two pairs in parallel, each pair in series (2S2P). 7.2 V and 6 Ah: 43.2 Wh · 3.6 V · 3 Ah · 3.6 V · 3 Ah · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 2 in series: 7.2 V 2 in parallel: 6 Ah"
+          },
+          {
+            "id": "p5-ebike",
+            "title": "A real pack: an e-bike",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/08"
+            ],
+            "text": "Building a battery pack from cells · Two pairs in parallel, each pair in series (2S2P). 7.2 V and 6 Ah: 43.2 Wh"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "p5-ebike",
+      "count": 42,
+      "weight": 5301,
+      "board": {
+        "scene": "Battery packs",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "One cell",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "In series, the voltages add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/03"
+            ],
+            "text": "Building a battery pack from cells · Two cells in series (2S): the + of one touches the − of the next. 7.2 V and still 3 Ah: 21.6 Wh · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 3.6 V + 3.6 V = 7.2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "In parallel, the capacities add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/05"
+            ],
+            "text": "Building a battery pack from cells · Two cells in parallel (2P): all the + together, all the − together. Still 3.6 V, but 6 Ah: 21.6 Wh · 3.6 V · 3 Ah · − · + · 3.6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          },
+          {
+            "id": "p4-both",
+            "title": "Both at once: 2S2P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/07"
+            ],
+            "text": "Building a battery pack from cells · Two pairs in parallel, each pair in series (2S2P). 7.2 V and 6 Ah: 43.2 Wh · 3.6 V · 3 Ah · 3.6 V · 3 Ah · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 2 in series: 7.2 V 2 in parallel: 6 Ah"
+          },
+          {
+            "id": "p5-ebike",
+            "title": "A real pack: an e-bike",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/08",
+              "agent/file/09"
+            ],
+            "text": "Building a battery pack from cells · Two pairs in parallel, each pair in series (2S2P). 7.2 V and 6 Ah: 43.2 Wh · 10 in series, across: 10 × 3.6 V = 36 V · 4 in parallel, down: 4 × 3 Ah = 12 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "p5-ebike",
+      "count": 1,
+      "weight": 247,
+      "board": {
+        "scene": "Battery packs",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "One cell",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/01"
+            ],
+            "text": "Building a battery pack from cells · One lithium-ion cell: 3.6 V and 3 Ah. The energy it holds is voltage × capacity: 3.6 V × 3 Ah = 10.8 Wh · − · + · 3.6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "In series, the voltages add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/03"
+            ],
+            "text": "Building a battery pack from cells · Two cells in series (2S): the + of one touches the − of the next. 7.2 V and still 3 Ah: 21.6 Wh · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 3.6 V + 3.6 V = 7.2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "In parallel, the capacities add",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/05"
+            ],
+            "text": "Building a battery pack from cells · Two cells in parallel (2P): all the + together, all the − together. Still 3.6 V, but 6 Ah: 21.6 Wh · 3.6 V · 3 Ah · − · + · 3.6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          },
+          {
+            "id": "p4-both",
+            "title": "Both at once: 2S2P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/07"
+            ],
+            "text": "Building a battery pack from cells · Two pairs in parallel, each pair in series (2S2P). 7.2 V and 6 Ah: 43.2 Wh · 3.6 V · 3 Ah · 3.6 V · 3 Ah · − · + · 3.6 V · 3 Ah · 3.6 V · 3 Ah · 2 in series: 7.2 V 2 in parallel: 6 Ah"
+          },
+          {
+            "id": "p5-ebike",
+            "title": "A real pack: an e-bike",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file/10"
+            ],
+            "text": "Building a battery pack from cells · An e-bike pack: 10S4P, 40 cells. 36 V and 12 Ah 36 V × 12 Ah = 432 Wh · 10 in series, across: 10 × 3.6 V = 36 V · 4 in parallel, down: 4 × 3 Ah = 12 Ah"
+          }
+        ]
+      }
+    }
+  ]
+}

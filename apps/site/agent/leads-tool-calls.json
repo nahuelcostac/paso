@@ -1,0 +1,461 @@
+{
+  "description": "How the agent demo turned the photo public/agent/files/einthoven-sketch.jpg into the scene in agent/leads: every board tool call, in order, with its arguments, as Paso's MCP server (apps/mcp) received it.",
+  "setup": {
+    "method": "POST",
+    "path": "/api/projects",
+    "body": {
+      "id": "leads",
+      "name": "ECG leads"
+    },
+    "note": "The project was made through the service API first; the board tools add scenes to an existing project."
+  },
+  "revisions": "Each call that changes a step takes the step’s revision. In this record it is always the revision returned by an earlier call (result.revision) on the same step, reads included, so a replay must pass the revision its own earlier call returned instead of the recorded one.",
+  "calls": [
+    {
+      "tool": "create_scene",
+      "arguments": {
+        "projectId": "leads",
+        "name": "Einthoven's triangle",
+        "id": "triangle"
+      },
+      "result": {
+        "revision": "2b5b23306442ac3bbc28ee3353dbb92ee0fd8b31c3a72dc9e2c7d69917949755"
+      }
+    },
+    {
+      "tool": "create_step",
+      "arguments": {
+        "projectId": "leads",
+        "sceneId": "triangle",
+        "id": "t1-electrodes",
+        "title": "Three electrodes"
+      },
+      "result": {
+        "revision": "89753cf1e160cc201a17ae5f7308d437ebf3f909349d4ed9b4ffa9f27ea0eaeb"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "leads",
+        "sceneId": "triangle",
+        "stepId": "t1-electrodes",
+        "elements": [
+          {
+            "type": "text",
+            "id": "title",
+            "x": 0,
+            "y": -120,
+            "text": "Einthoven's triangle",
+            "fontSize": 36,
+            "strokeColor": "#1e1e1e"
+          },
+          {
+            "type": "ellipse",
+            "id": "ra",
+            "x": 0,
+            "y": 0,
+            "width": 76,
+            "height": 76,
+            "label": "RA",
+            "fontSize": 22,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#ffffff"
+          },
+          {
+            "type": "ellipse",
+            "id": "la",
+            "x": 600,
+            "y": 0,
+            "width": 76,
+            "height": 76,
+            "label": "LA",
+            "fontSize": 22,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#ffffff"
+          },
+          {
+            "type": "ellipse",
+            "id": "ll",
+            "x": 300,
+            "y": 520,
+            "width": 76,
+            "height": 76,
+            "label": "LL",
+            "fontSize": 22,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#ffffff"
+          },
+          {
+            "type": "ellipse",
+            "id": "heart",
+            "x": 290,
+            "y": 170,
+            "width": 96,
+            "height": 80,
+            "label": "heart",
+            "fontSize": 20,
+            "strokeColor": "#c2255c",
+            "backgroundColor": "#ffdeeb"
+          },
+          {
+            "type": "text",
+            "id": "raLbl",
+            "x": -100,
+            "y": 26,
+            "text": "right arm",
+            "fontSize": 20,
+            "strokeColor": "#495057"
+          },
+          {
+            "type": "text",
+            "id": "laLbl",
+            "x": 690,
+            "y": 26,
+            "text": "left arm",
+            "fontSize": 20,
+            "strokeColor": "#495057"
+          },
+          {
+            "type": "text",
+            "id": "llLbl",
+            "x": 298,
+            "y": 606,
+            "text": "left leg",
+            "fontSize": 20,
+            "strokeColor": "#495057"
+          },
+          {
+            "type": "text",
+            "id": "note",
+            "x": 820,
+            "y": 0,
+            "fontSize": 22,
+            "strokeColor": "#1e1e1e",
+            "text": "Three electrodes on the limbs,\nfar from the heart. Together\nthey make a triangle around it."
+          }
+        ],
+        "revision": "89753cf1e160cc201a17ae5f7308d437ebf3f909349d4ed9b4ffa9f27ea0eaeb"
+      },
+      "result": {
+        "revision": "fca58892d9a95ddf256d6a67be13c1ad2cb1c2cb2448a67be720b34ec3257411"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "leads",
+        "sceneId": "triangle",
+        "stepId": "t1-electrodes",
+        "id": "t2-lead-i",
+        "title": "Lead I: right arm to left arm",
+        "revision": "fca58892d9a95ddf256d6a67be13c1ad2cb1c2cb2448a67be720b34ec3257411"
+      },
+      "result": {
+        "revision": "af47b69e55f8cfa797afd7d4929d8a364d8062ca20cec92353cdd0e7e346791d"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "leads",
+        "sceneId": "triangle",
+        "stepId": "t2-lead-i",
+        "elements": [
+          {
+            "type": "arrow",
+            "id": "leadI",
+            "fromId": "ra",
+            "toId": "la",
+            "strokeColor": "#1971c2",
+            "strokeWidth": 4
+          },
+          {
+            "type": "text",
+            "id": "leadILbl",
+            "x": 326,
+            "y": -2,
+            "text": "I",
+            "fontSize": 32,
+            "strokeColor": "#1971c2"
+          }
+        ],
+        "revision": "af47b69e55f8cfa797afd7d4929d8a364d8062ca20cec92353cdd0e7e346791d"
+      },
+      "result": {
+        "revision": "3f455cf58f6a8e2792d5dedc0dcc1abcb9ba9b3e35627b5ee63aad27289ab23a"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "leads",
+        "sceneId": "triangle",
+        "stepId": "t2-lead-i",
+        "elements": [
+          {
+            "id": "note",
+            "text": "A lead compares two electrodes.\nLead I: from RA (−) to LA (+).\nA wave moving towards LA\nshows as a bump up."
+          }
+        ],
+        "revision": "3f455cf58f6a8e2792d5dedc0dcc1abcb9ba9b3e35627b5ee63aad27289ab23a"
+      },
+      "result": {
+        "revision": "6f60f4775571c7776e8f27bb27f925ff2fd2fe4a4df0fbde0206c6e12ab0e702"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "leads",
+        "sceneId": "triangle",
+        "stepId": "t2-lead-i",
+        "id": "t3-lead-ii",
+        "title": "Lead II: right arm to left leg",
+        "revision": "6f60f4775571c7776e8f27bb27f925ff2fd2fe4a4df0fbde0206c6e12ab0e702"
+      },
+      "result": {
+        "revision": "da1627d3abc0721c85fdd8709871e4d389af5720fcc580c0c446ea03fc8f9c7d"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "leads",
+        "sceneId": "triangle",
+        "stepId": "t3-lead-ii",
+        "elements": [
+          {
+            "id": "leadI",
+            "strokeWidth": 2,
+            "opacity": 40
+          },
+          {
+            "id": "leadILbl",
+            "opacity": 40
+          }
+        ],
+        "revision": "da1627d3abc0721c85fdd8709871e4d389af5720fcc580c0c446ea03fc8f9c7d"
+      },
+      "result": {
+        "revision": "848d2ac11595d817d890f09943b166dc23047052a7a1cf4c7a21adf3bd2e3146"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "leads",
+        "sceneId": "triangle",
+        "stepId": "t3-lead-ii",
+        "elements": [
+          {
+            "type": "arrow",
+            "id": "leadII",
+            "fromId": "ra",
+            "toId": "ll",
+            "strokeColor": "#e8590c",
+            "strokeWidth": 4
+          },
+          {
+            "type": "text",
+            "id": "leadIILbl",
+            "x": 108,
+            "y": 300,
+            "text": "II",
+            "fontSize": 32,
+            "strokeColor": "#e8590c"
+          }
+        ],
+        "revision": "848d2ac11595d817d890f09943b166dc23047052a7a1cf4c7a21adf3bd2e3146"
+      },
+      "result": {
+        "revision": "cca08024e3f53879c5c54b540b0d03ff3d6352bb272003203d73b8ee42171a07"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "leads",
+        "sceneId": "triangle",
+        "stepId": "t3-lead-ii",
+        "elements": [
+          {
+            "id": "note",
+            "text": "Lead II: from RA (−) to LL (+).\nIt runs along the heart’s own\nwiring, so it shows the clearest\nP, QRS and T waves."
+          }
+        ],
+        "revision": "cca08024e3f53879c5c54b540b0d03ff3d6352bb272003203d73b8ee42171a07"
+      },
+      "result": {
+        "revision": "4e6981acbf720337b842648e625524e21e22a6d081afc1bfae43ea5580c8e94e"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "leads",
+        "sceneId": "triangle",
+        "stepId": "t3-lead-ii",
+        "id": "t4-lead-iii",
+        "title": "Lead III: left arm to left leg",
+        "revision": "4e6981acbf720337b842648e625524e21e22a6d081afc1bfae43ea5580c8e94e"
+      },
+      "result": {
+        "revision": "978343d2ca391cf917ae341717eeba50a73c332ca42d6b038feb43003f4aea1f"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "leads",
+        "sceneId": "triangle",
+        "stepId": "t4-lead-iii",
+        "elements": [
+          {
+            "id": "leadII",
+            "strokeWidth": 2,
+            "opacity": 40
+          },
+          {
+            "id": "leadIILbl",
+            "opacity": 40
+          }
+        ],
+        "revision": "978343d2ca391cf917ae341717eeba50a73c332ca42d6b038feb43003f4aea1f"
+      },
+      "result": {
+        "revision": "7349263a68fdccfe5281e8707ae161864bf8f82999db9f51d15c4455682162ae"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "leads",
+        "sceneId": "triangle",
+        "stepId": "t4-lead-iii",
+        "elements": [
+          {
+            "type": "arrow",
+            "id": "leadIII",
+            "fromId": "la",
+            "toId": "ll",
+            "strokeColor": "#2f9e44",
+            "strokeWidth": 4
+          },
+          {
+            "type": "text",
+            "id": "leadIIILbl",
+            "x": 528,
+            "y": 300,
+            "text": "III",
+            "fontSize": 32,
+            "strokeColor": "#2f9e44"
+          }
+        ],
+        "revision": "7349263a68fdccfe5281e8707ae161864bf8f82999db9f51d15c4455682162ae"
+      },
+      "result": {
+        "revision": "efefb12c246b49ecb314ff6590253d70fcecc53c899f87d623fc71c24614e98c"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "leads",
+        "sceneId": "triangle",
+        "stepId": "t4-lead-iii",
+        "elements": [
+          {
+            "id": "note",
+            "text": "Lead III: from LA (−) to LL (+).\nThe three leads look at the same\nheartbeat from three sides."
+          }
+        ],
+        "revision": "efefb12c246b49ecb314ff6590253d70fcecc53c899f87d623fc71c24614e98c"
+      },
+      "result": {
+        "revision": "03599f36a06cd008d56f107ab0e0a960c59ab4d529ff22a354710f8e95f2b5e9"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "leads",
+        "sceneId": "triangle",
+        "stepId": "t4-lead-iii",
+        "id": "t5-law",
+        "title": "Einthoven's law",
+        "revision": "03599f36a06cd008d56f107ab0e0a960c59ab4d529ff22a354710f8e95f2b5e9"
+      },
+      "result": {
+        "revision": "e5c6cfbaa7d9273dd50bb68707563032a6a806027fcda700da1948cb3c649433"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "leads",
+        "sceneId": "triangle",
+        "stepId": "t5-law",
+        "elements": [
+          {
+            "id": "leadI",
+            "strokeWidth": 4,
+            "opacity": 100
+          },
+          {
+            "id": "leadILbl",
+            "opacity": 100
+          },
+          {
+            "id": "leadII",
+            "strokeWidth": 4,
+            "opacity": 100
+          },
+          {
+            "id": "leadIILbl",
+            "opacity": 100
+          },
+          {
+            "id": "note",
+            "text": "Going round the triangle, the\nvoltages must add up. At every\nmoment of the heartbeat:"
+          }
+        ],
+        "revision": "e5c6cfbaa7d9273dd50bb68707563032a6a806027fcda700da1948cb3c649433"
+      },
+      "result": {
+        "revision": "b4c63ff9a19ec1f7deb2c148fcff07a431ab0f29ba5f8dccb7ba72fabecbbfaa"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "leads",
+        "sceneId": "triangle",
+        "stepId": "t5-law",
+        "elements": [
+          {
+            "type": "formula",
+            "id": "law",
+            "x": 820,
+            "y": 130,
+            "latex": "\\mathrm{II} = \\mathrm{I} + \\mathrm{III}",
+            "size": 44
+          },
+          {
+            "type": "text",
+            "id": "lawNote",
+            "x": 820,
+            "y": 220,
+            "fontSize": 20,
+            "strokeColor": "#495057",
+            "text": "So two leads are enough\nto work out the third."
+          }
+        ],
+        "revision": "b4c63ff9a19ec1f7deb2c148fcff07a431ab0f29ba5f8dccb7ba72fabecbbfaa"
+      },
+      "result": {
+        "revision": "084a22652bb24b61ac36214bfc020350d626a1cd059aec11a660609f9574dd42"
+      }
+    }
+  ]
+}

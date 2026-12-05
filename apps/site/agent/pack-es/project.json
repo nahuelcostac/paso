@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "pack-es",
+  "name": "Packs de baterías",
+  "createdAt": "2026-12-05T16:09:59.429Z",
+  "updatedAt": "2026-12-05T16:09:59.881Z",
+  "sceneIds": [
+    "cells"
+  ]
+}

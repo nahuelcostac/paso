@@ -1,0 +1,251 @@
+{
+  "description": "How the Spanish agent demo changed two attached steps of the Baterías scene (demo/batteries-es), giving agent/batteries-es: every board tool call, in order, with its arguments, as Paso's MCP server (apps/mcp) received it. The service started with a copy of demo/batteries-es.",
+  "start": "demo/batteries-es",
+  "revisions": "Each call that changes a step takes the step's revision. In this record it is always the revision returned by an earlier call (result.revision) on the same step, or read by an earlier read_scene, so a replay must pass the revision its own earlier call returned instead of the recorded one.",
+  "calls": [
+    {
+      "tool": "read_scene",
+      "arguments": {
+        "projectId": "batteries-es",
+        "sceneId": "lithium-ion"
+      },
+      "result": {
+        "revision": "1a69167a0c55144d34443a860b40383311bdf609ccba17078c0718ca0e6cccfb"
+      }
+    },
+    {
+      "tool": "read_step",
+      "arguments": {
+        "projectId": "batteries-es",
+        "sceneId": "lithium-ion",
+        "stepId": "b3-discharge"
+      },
+      "result": {
+        "revision": "f156a0c65f2548c84e83b8292e08fef563b8ed1fcf30996824c3dbc133328d83"
+      }
+    },
+    {
+      "tool": "read_step",
+      "arguments": {
+        "projectId": "batteries-es",
+        "sceneId": "lithium-ion",
+        "stepId": "b5-charge"
+      },
+      "result": {
+        "revision": "e9ce3ab6a743c150d0a481a58810b06337607112919a00ad55cf0e9873f57bb8"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "batteries-es",
+        "sceneId": "lithium-ion",
+        "stepId": "b3-discharge",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "iPos",
+            "x": 792,
+            "y": -17,
+            "width": 10,
+            "height": 10,
+            "opacity": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "iDevR",
+            "x": 607,
+            "y": -96,
+            "width": 10,
+            "height": 10,
+            "opacity": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "iDevL",
+            "x": 282,
+            "y": -96,
+            "width": 10,
+            "height": 10,
+            "opacity": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "iNeg",
+            "x": 97,
+            "y": -17,
+            "width": 10,
+            "height": 10,
+            "opacity": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "arrow",
+            "id": "iRight",
+            "fromId": "iPos",
+            "toId": "iDevR",
+            "strokeColor": "#c2255c",
+            "strokeWidth": 3
+          },
+          {
+            "type": "arrow",
+            "id": "iLeft",
+            "fromId": "iDevL",
+            "toId": "iNeg",
+            "strokeColor": "#c2255c",
+            "strokeWidth": 3
+          },
+          {
+            "type": "text",
+            "id": "iLbl",
+            "x": 690,
+            "y": -128,
+            "text": "corriente (I)",
+            "fontSize": 20,
+            "strokeColor": "#c2255c"
+          }
+        ],
+        "revision": "f156a0c65f2548c84e83b8292e08fef563b8ed1fcf30996824c3dbc133328d83"
+      },
+      "result": {
+        "revision": "cef6da01e326a3cc4731d04471da80ed18119dc016a1b3496f349b4d30d21215"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "batteries-es",
+        "sceneId": "lithium-ion",
+        "stepId": "b3-discharge",
+        "elements": [
+          {
+            "type": "text",
+            "id": "iNote",
+            "x": 960,
+            "y": 360,
+            "fontSize": 20,
+            "strokeColor": "#c2255c",
+            "text": "La corriente (I) se dibuja al revés:\nsale por +, pasa por el móvil y entra por −.\nLos electrones son negativos, así que\nse mueven en contra."
+          }
+        ],
+        "revision": "cef6da01e326a3cc4731d04471da80ed18119dc016a1b3496f349b4d30d21215"
+      },
+      "result": {
+        "revision": "c32c57ce027f41b7ee37ada1ac4c575409d9682f980532826d44125a21e1c522"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "batteries-es",
+        "sceneId": "lithium-ion",
+        "stepId": "b5-charge",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "iNeg",
+            "x": 97,
+            "y": -17,
+            "width": 10,
+            "height": 10,
+            "opacity": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "iDevL",
+            "x": 282,
+            "y": -96,
+            "width": 10,
+            "height": 10,
+            "opacity": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "iDevR",
+            "x": 607,
+            "y": -96,
+            "width": 10,
+            "height": 10,
+            "opacity": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "iPos",
+            "x": 792,
+            "y": -17,
+            "width": 10,
+            "height": 10,
+            "opacity": 0,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "arrow",
+            "id": "iLeft",
+            "fromId": "iNeg",
+            "toId": "iDevL",
+            "strokeColor": "#c2255c",
+            "strokeWidth": 3
+          },
+          {
+            "type": "arrow",
+            "id": "iRight",
+            "fromId": "iDevR",
+            "toId": "iPos",
+            "strokeColor": "#c2255c",
+            "strokeWidth": 3
+          },
+          {
+            "type": "text",
+            "id": "iLbl",
+            "x": 690,
+            "y": -128,
+            "text": "corriente (I)",
+            "fontSize": 20,
+            "strokeColor": "#c2255c"
+          }
+        ],
+        "revision": "e9ce3ab6a743c150d0a481a58810b06337607112919a00ad55cf0e9873f57bb8"
+      },
+      "result": {
+        "revision": "cae977ab08b8c0227e5eb18853aade39a4512965ad06f8dfe7d0cdf24bd4eff7"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "batteries-es",
+        "sceneId": "lithium-ion",
+        "stepId": "b5-charge",
+        "elements": [
+          {
+            "type": "text",
+            "id": "iNote",
+            "x": 960,
+            "y": 340,
+            "fontSize": 20,
+            "strokeColor": "#c2255c",
+            "text": "La corriente (I) va al revés:\nel cargador la mete por +\ny la saca por −."
+          }
+        ],
+        "revision": "cae977ab08b8c0227e5eb18853aade39a4512965ad06f8dfe7d0cdf24bd4eff7"
+      },
+      "result": {
+        "revision": "c2de598e7fb815dbe1029611f62446d6ef31b18ce3e26220f9cf3354247df4b4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2456 @@
+{
+  "description": "How the ECG scene in demo/ecg-es was drawn: the Spanish version of demo/ecg-tool-calls.json, with the same calls, IDs, positions and cameras. Every board tool call, in order, with its arguments, as Paso's MCP server (apps/mcp) received it.",
+  "setup": {
+    "method": "POST",
+    "path": "/api/projects",
+    "body": {
+      "id": "ecg-es",
+      "name": "ECG"
+    },
+    "note": "The project was made through the service API first; the board tools add scenes to an existing project."
+  },
+  "revisions": "Each call that changes a step takes the step's revision. In this record it is always the revision returned by an earlier call (result.revision) on the same step, or read by an earlier read_scene, so a replay must pass the revision its own earlier call returned instead of the recorded one.",
+  "calls": [
+    {
+      "tool": "create_scene",
+      "arguments": {
+        "projectId": "ecg-es",
+        "name": "ECG",
+        "id": "heart"
+      },
+      "result": {
+        "revision": "bb5e6ed54a590caa9c3b8ea2ccb1c65e702243e95612b9abac784c6d9fe6a76f"
+      }
+    },
+    {
+      "tool": "create_step",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "id": "e1-wiring",
+        "title": "El cableado del propio corazón"
+      },
+      "result": {
+        "revision": "4e4d60b2fc7bde16def079c3f4aa721af2e578c12c4b2acc20670faf23487137"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e1-wiring",
+        "elements": [
+          {
+            "type": "text",
+            "id": "title",
+            "x": 0,
+            "y": -110,
+            "text": "Cómo lee un ECG el corazón",
+            "fontSize": 36,
+            "strokeColor": "#1e1e1e"
+          },
+          {
+            "type": "rectangle",
+            "id": "ra",
+            "x": 40,
+            "y": 80,
+            "width": 180,
+            "height": 150,
+            "label": "Aurícula\nderecha",
+            "fontSize": 18,
+            "strokeColor": "#495057",
+            "backgroundColor": "#f8f9fa"
+          },
+          {
+            "type": "rectangle",
+            "id": "la",
+            "x": 240,
+            "y": 80,
+            "width": 200,
+            "height": 150,
+            "label": "Aurícula\nizquierda",
+            "fontSize": 18,
+            "strokeColor": "#495057",
+            "backgroundColor": "#f8f9fa"
+          },
+          {
+            "type": "rectangle",
+            "id": "rv",
+            "x": 40,
+            "y": 250,
+            "width": 180,
+            "height": 230,
+            "label": "Ventrículo\nderecho",
+            "fontSize": 18,
+            "strokeColor": "#495057",
+            "backgroundColor": "#f8f9fa"
+          },
+          {
+            "type": "rectangle",
+            "id": "lv",
+            "x": 240,
+            "y": 250,
+            "width": 200,
+            "height": 270,
+            "label": "Ventrículo\nizquierdo",
+            "fontSize": 18,
+            "strokeColor": "#495057",
+            "backgroundColor": "#f8f9fa",
+            "strokeWidth": 4
+          },
+          {
+            "type": "ellipse",
+            "id": "sa",
+            "x": 168,
+            "y": 92,
+            "width": 36,
+            "height": 36,
+            "strokeColor": "#e8590c",
+            "backgroundColor": "#ffd8a8"
+          },
+          {
+            "type": "ellipse",
+            "id": "av",
+            "x": 206,
+            "y": 212,
+            "width": 40,
+            "height": 36,
+            "strokeColor": "#e8590c",
+            "backgroundColor": "#ffd8a8"
+          },
+          {
+            "type": "rectangle",
+            "id": "his",
+            "x": 223,
+            "y": 262,
+            "width": 12,
+            "height": 170,
+            "strokeColor": "#e8590c",
+            "backgroundColor": "#ffd8a8"
+          },
+          {
+            "type": "ellipse",
+            "id": "pkR",
+            "x": 100,
+            "y": 436,
+            "width": 18,
+            "height": 18,
+            "strokeColor": "#e8590c",
+            "backgroundColor": "#ffd8a8"
+          },
+          {
+            "type": "ellipse",
+            "id": "pkL",
+            "x": 330,
+            "y": 476,
+            "width": 18,
+            "height": 18,
+            "strokeColor": "#e8590c",
+            "backgroundColor": "#ffd8a8"
+          },
+          {
+            "type": "text",
+            "id": "saLbl",
+            "x": 104,
+            "y": 50,
+            "text": "nódulo sinusal (marcapasos)",
+            "fontSize": 16,
+            "strokeColor": "#e8590c"
+          },
+          {
+            "type": "text",
+            "id": "avLbl",
+            "x": 116,
+            "y": 198,
+            "text": "nódulo AV",
+            "fontSize": 16,
+            "strokeColor": "#e8590c"
+          },
+          {
+            "type": "text",
+            "id": "hisLbl",
+            "x": 250,
+            "y": 262,
+            "text": "haz de His",
+            "fontSize": 16,
+            "strokeColor": "#e8590c"
+          },
+          {
+            "type": "text",
+            "id": "pkLbl",
+            "x": 40,
+            "y": 534,
+            "text": "fibras de Purkinje en las paredes de los ventrículos",
+            "fontSize": 16,
+            "strokeColor": "#e8590c"
+          },
+          {
+            "type": "text",
+            "id": "note",
+            "x": 560,
+            "y": 630,
+            "text": "Cada latido empieza como una señal eléctrica.\nNace en el nódulo sinusal, el marcapasos\ndel propio corazón, y siempre sigue el mismo camino.",
+            "fontSize": 20,
+            "strokeColor": "#1e1e1e"
+          }
+        ],
+        "revision": "4e4d60b2fc7bde16def079c3f4aa721af2e578c12c4b2acc20670faf23487137"
+      },
+      "result": {
+        "revision": "31759d5995448bdbe346209b97fa08458e304b23ee107eba5ce43175bd688449"
+      }
+    },
+    {
+      "tool": "update_step",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e1-wiring",
+        "camera": {
+          "x": -160,
+          "y": -130,
+          "width": 1560,
+          "height": 920
+        },
+        "revision": "31759d5995448bdbe346209b97fa08458e304b23ee107eba5ce43175bd688449"
+      },
+      "result": {
+        "revision": "18ab1e62a4aba42378f19b8d8046b5723a1c13ccf28f0b82b6e3eccead79d7f5"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e1-wiring",
+        "id": "e2-p",
+        "title": "Onda P: las aurículas",
+        "revision": "18ab1e62a4aba42378f19b8d8046b5723a1c13ccf28f0b82b6e3eccead79d7f5"
+      },
+      "result": {
+        "revision": "8a87137f1fc7e10996fbbc9276ca3e2de03b9a7efb4e3101a16f58e515043cfd"
+      }
+    },
+    {
+      "tool": "update_step",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e2-p",
+        "camera": "previous",
+        "revision": "8a87137f1fc7e10996fbbc9276ca3e2de03b9a7efb4e3101a16f58e515043cfd"
+      },
+      "result": {
+        "revision": "abcebe892d9514a9b4152862f94945a9bce000e305bda4eebb578d360a14b03f"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e2-p",
+        "elements": [
+          {
+            "id": "ra",
+            "backgroundColor": "#fff3bf",
+            "strokeColor": "#f08c00"
+          },
+          {
+            "id": "la",
+            "backgroundColor": "#fff3bf",
+            "strokeColor": "#f08c00"
+          },
+          {
+            "id": "note",
+            "text": "El nódulo sinusal dispara y la señal recorre\nlas dos aurículas, que se contraen. En el ECG\ndibuja un pequeño bulto: la onda P."
+          }
+        ],
+        "revision": "abcebe892d9514a9b4152862f94945a9bce000e305bda4eebb578d360a14b03f"
+      },
+      "result": {
+        "revision": "962704af765e1423784638979405be69acfae539c17a1bd6366fa1785fa135a5"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e2-p",
+        "elements": [
+          {
+            "type": "arrow",
+            "id": "aSaLa",
+            "fromId": "sa",
+            "toId": "la",
+            "strokeColor": "#f08c00",
+            "strokeWidth": 2
+          },
+          {
+            "type": "arrow",
+            "id": "aSaAv",
+            "fromId": "sa",
+            "toId": "av",
+            "strokeColor": "#f08c00",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "wIn",
+            "x": 560,
+            "y": 359,
+            "width": 80,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "wP",
+            "x": 640,
+            "y": 330,
+            "width": 90,
+            "height": 60,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "rectangle",
+            "id": "wPc",
+            "x": 636,
+            "y": 362,
+            "width": 98,
+            "height": 36,
+            "strokeColor": "#ffffff",
+            "backgroundColor": "#ffffff",
+            "strokeWidth": 1
+          },
+          {
+            "type": "text",
+            "id": "lP",
+            "x": 674,
+            "y": 284,
+            "text": "P",
+            "fontSize": 24,
+            "strokeColor": "#1971c2"
+          }
+        ],
+        "revision": "962704af765e1423784638979405be69acfae539c17a1bd6366fa1785fa135a5"
+      },
+      "result": {
+        "revision": "49fa3afe6b314cff8f31e0945757bfa7b43432501002dc9e688232489dc3a943"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e2-p",
+        "id": "e3-pr",
+        "title": "PR: una pausa en el nódulo AV",
+        "revision": "49fa3afe6b314cff8f31e0945757bfa7b43432501002dc9e688232489dc3a943"
+      },
+      "result": {
+        "revision": "3d094a11fd1d277f08af85f560e5a438955c47463748f6af12188829ca053c08"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e3-pr",
+        "elements": [
+          {
+            "id": "ra",
+            "backgroundColor": "#f8f9fa",
+            "strokeColor": "#495057"
+          },
+          {
+            "id": "la",
+            "backgroundColor": "#f8f9fa",
+            "strokeColor": "#495057"
+          },
+          {
+            "id": "av",
+            "backgroundColor": "#ffd43b"
+          },
+          {
+            "id": "note",
+            "text": "El nódulo AV retiene la señal un momento,\npara que las aurículas se vacíen en los ventrículos.\nDel inicio de P al inicio del QRS:\nel intervalo PR, normalmente de 0,12 a 0,20 s."
+          }
+        ],
+        "revision": "3d094a11fd1d277f08af85f560e5a438955c47463748f6af12188829ca053c08"
+      },
+      "result": {
+        "revision": "292df9e73df3a3784e2f9e18c6b841bc204f1952981f31a6e36e42cc58e07f5b"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e3-pr",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "wPR",
+            "x": 730,
+            "y": 359,
+            "width": 70,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "bPR",
+            "x": 640,
+            "y": 434,
+            "width": 160,
+            "height": 2,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "#1971c2",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "bPRa",
+            "x": 639,
+            "y": 426,
+            "width": 2,
+            "height": 18,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "#1971c2",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "bPRb",
+            "x": 799,
+            "y": 426,
+            "width": 2,
+            "height": 18,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "#1971c2",
+            "strokeWidth": 1
+          },
+          {
+            "type": "text",
+            "id": "lPR",
+            "x": 686,
+            "y": 450,
+            "text": "PR",
+            "fontSize": 18,
+            "strokeColor": "#1971c2"
+          }
+        ],
+        "revision": "292df9e73df3a3784e2f9e18c6b841bc204f1952981f31a6e36e42cc58e07f5b"
+      },
+      "result": {
+        "revision": "6a984ae3a15ae33b8a616ccdf5df4d45fbf1a546b4434b1a130d08081f0ff076"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e3-pr",
+        "id": "e4-qrs",
+        "title": "QRS: disparan los ventrículos",
+        "revision": "6a984ae3a15ae33b8a616ccdf5df4d45fbf1a546b4434b1a130d08081f0ff076"
+      },
+      "result": {
+        "revision": "ff92caa9b2f2fb1b1d9294121e0727066c26fbdedff16d262ad67063ade9a35f"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e4-qrs",
+        "elements": [
+          {
+            "id": "av",
+            "backgroundColor": "#ffd8a8"
+          },
+          {
+            "id": "rv",
+            "backgroundColor": "#fff3bf",
+            "strokeColor": "#f08c00"
+          },
+          {
+            "id": "lv",
+            "backgroundColor": "#fff3bf",
+            "strokeColor": "#f08c00"
+          },
+          {
+            "id": "note",
+            "text": "La señal baja a toda velocidad por el haz de His\ny las fibras de Purkinje, y los dos ventrículos\nse contraen. Mucho músculo, gran pico: el\ncomplejo QRS, normalmente de menos de 0,12 s."
+          }
+        ],
+        "revision": "ff92caa9b2f2fb1b1d9294121e0727066c26fbdedff16d262ad67063ade9a35f"
+      },
+      "result": {
+        "revision": "3f81dceb651a0bd8a9e65081e019c25e29658ae4a1c5e8b1f84ce781be11611c"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e4-qrs",
+        "elements": [
+          {
+            "type": "arrow",
+            "id": "aAvHis",
+            "fromId": "av",
+            "toId": "his",
+            "strokeColor": "#f08c00",
+            "strokeWidth": 2
+          },
+          {
+            "type": "arrow",
+            "id": "aHisR",
+            "fromId": "his",
+            "toId": "pkR",
+            "strokeColor": "#f08c00",
+            "strokeWidth": 2
+          },
+          {
+            "type": "arrow",
+            "id": "aHisL",
+            "fromId": "his",
+            "toId": "pkL",
+            "strokeColor": "#f08c00",
+            "strokeWidth": 2
+          },
+          {
+            "type": "diamond",
+            "id": "wR",
+            "x": 820,
+            "y": 120,
+            "width": 44,
+            "height": 480,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "rectangle",
+            "id": "wRc",
+            "x": 821,
+            "y": 362,
+            "width": 42,
+            "height": 244,
+            "strokeColor": "#ffffff",
+            "backgroundColor": "#ffffff",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "wQ",
+            "x": 800,
+            "y": 340,
+            "width": 20,
+            "height": 40,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "rectangle",
+            "id": "wQc",
+            "x": 801,
+            "y": 336,
+            "width": 18,
+            "height": 22,
+            "strokeColor": "#ffffff",
+            "backgroundColor": "#ffffff",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "wS",
+            "x": 864,
+            "y": 310,
+            "width": 26,
+            "height": 100,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "rectangle",
+            "id": "wSc",
+            "x": 865,
+            "y": 306,
+            "width": 24,
+            "height": 52,
+            "strokeColor": "#ffffff",
+            "backgroundColor": "#ffffff",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "bQRS",
+            "x": 800,
+            "y": 434,
+            "width": 90,
+            "height": 2,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "#1971c2",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "bQRSa",
+            "x": 799,
+            "y": 426,
+            "width": 2,
+            "height": 18,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "#1971c2",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "bQRSb",
+            "x": 889,
+            "y": 426,
+            "width": 2,
+            "height": 18,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "#1971c2",
+            "strokeWidth": 1
+          },
+          {
+            "type": "text",
+            "id": "lQRS",
+            "x": 816,
+            "y": 450,
+            "text": "QRS",
+            "fontSize": 18,
+            "strokeColor": "#1971c2"
+          },
+          {
+            "type": "text",
+            "id": "lQ",
+            "x": 794,
+            "y": 380,
+            "text": "Q",
+            "fontSize": 24,
+            "strokeColor": "#1971c2"
+          },
+          {
+            "type": "text",
+            "id": "lR",
+            "x": 832,
+            "y": 74,
+            "text": "R",
+            "fontSize": 24,
+            "strokeColor": "#1971c2"
+          },
+          {
+            "type": "text",
+            "id": "lS",
+            "x": 894,
+            "y": 394,
+            "text": "S",
+            "fontSize": 24,
+            "strokeColor": "#1971c2"
+          }
+        ],
+        "revision": "3f81dceb651a0bd8a9e65081e019c25e29658ae4a1c5e8b1f84ce781be11611c"
+      },
+      "result": {
+        "revision": "a3f4a10419ab3e81a66ba74d74e179e677f384ebf5aa1a21b46d801769fa2d2e"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e4-qrs",
+        "id": "e5-t",
+        "title": "Onda T: los ventrículos se recuperan",
+        "revision": "a3f4a10419ab3e81a66ba74d74e179e677f384ebf5aa1a21b46d801769fa2d2e"
+      },
+      "result": {
+        "revision": "909a79893c81de93d56803cba5145f4ef94f63c845e02d397fdec58c41cf000d"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e5-t",
+        "elements": [
+          {
+            "id": "rv",
+            "backgroundColor": "#e7f5ff",
+            "strokeColor": "#1971c2"
+          },
+          {
+            "id": "lv",
+            "backgroundColor": "#e7f5ff",
+            "strokeColor": "#1971c2"
+          },
+          {
+            "id": "note",
+            "text": "Los ventrículos se recargan para el siguiente\nlatido: la onda T. Las aurículas también se\nrecuperan, pero su pequeña señal queda\nescondida dentro del QRS."
+          }
+        ],
+        "revision": "909a79893c81de93d56803cba5145f4ef94f63c845e02d397fdec58c41cf000d"
+      },
+      "result": {
+        "revision": "82c36ee7f0556de6f5882a15f6a30783d431a7c93879173427aeef59ed0df4af"
+      }
+    },
+    {
+      "tool": "delete_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e5-t",
+        "ids": [
+          "aSaLa",
+          "aSaAv",
+          "aAvHis",
+          "aHisR",
+          "aHisL"
+        ],
+        "revision": "82c36ee7f0556de6f5882a15f6a30783d431a7c93879173427aeef59ed0df4af"
+      },
+      "result": {
+        "revision": "f9d5f68f211cf9f88bd91fd0b07f999aa86755744907ad895a0e395c9137970a"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e5-t",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "wST",
+            "x": 890,
+            "y": 359,
+            "width": 110,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "wT",
+            "x": 1000,
+            "y": 300,
+            "width": 160,
+            "height": 120,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "rectangle",
+            "id": "wTc",
+            "x": 996,
+            "y": 362,
+            "width": 168,
+            "height": 66,
+            "strokeColor": "#ffffff",
+            "backgroundColor": "#ffffff",
+            "strokeWidth": 1
+          },
+          {
+            "type": "text",
+            "id": "lT",
+            "x": 1072,
+            "y": 254,
+            "text": "T",
+            "fontSize": 24,
+            "strokeColor": "#1971c2"
+          },
+          {
+            "type": "rectangle",
+            "id": "wOut",
+            "x": 1160,
+            "y": 359,
+            "width": 100,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          }
+        ],
+        "revision": "f9d5f68f211cf9f88bd91fd0b07f999aa86755744907ad895a0e395c9137970a"
+      },
+      "result": {
+        "revision": "82f798ec7fe7e108438e0d71e8aea3f71f5d67b1fe6bb9d51f8664af2eb3cd2d"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e5-t",
+        "id": "e6-leads",
+        "title": "Vista desde la piel: derivaciones",
+        "revision": "82f798ec7fe7e108438e0d71e8aea3f71f5d67b1fe6bb9d51f8664af2eb3cd2d"
+      },
+      "result": {
+        "revision": "988b545fc4a21e4c9224e98afa2bcf325057e659875eeee31d663665f5a4f07a"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e6-leads",
+        "elements": [
+          {
+            "id": "rv",
+            "backgroundColor": "#f8f9fa",
+            "strokeColor": "#495057"
+          },
+          {
+            "id": "lv",
+            "backgroundColor": "#f8f9fa",
+            "strokeColor": "#495057"
+          },
+          {
+            "id": "note",
+            "text": "Los electrodos en la piel captan alrededor de 1 mV.\nCada derivación compara dos puntos. La derivación II\nva del brazo derecho (−) a la pierna izquierda (+),\nen la dirección principal del corazón, así que\nen ella las ondas P, R y T apuntan hacia arriba."
+          }
+        ],
+        "revision": "988b545fc4a21e4c9224e98afa2bcf325057e659875eeee31d663665f5a4f07a"
+      },
+      "result": {
+        "revision": "9dc97e51f23413f0df90ae341e617f25f38038cbe6fa6151296fc1950beabc06"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e6-leads",
+        "elements": [
+          {
+            "type": "ellipse",
+            "id": "elR",
+            "x": -110,
+            "y": -20,
+            "width": 48,
+            "height": 48,
+            "label": "−",
+            "fontSize": 24,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "#e7f5ff"
+          },
+          {
+            "type": "ellipse",
+            "id": "elL",
+            "x": 500,
+            "y": -20,
+            "width": 48,
+            "height": 48,
+            "strokeColor": "#495057",
+            "backgroundColor": "#f8f9fa"
+          },
+          {
+            "type": "ellipse",
+            "id": "elF",
+            "x": 470,
+            "y": 570,
+            "width": 48,
+            "height": 48,
+            "label": "+",
+            "fontSize": 24,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "#e7f5ff"
+          },
+          {
+            "type": "text",
+            "id": "elRLbl",
+            "x": -124,
+            "y": -50,
+            "text": "brazo derecho",
+            "fontSize": 16,
+            "strokeColor": "#495057"
+          },
+          {
+            "type": "text",
+            "id": "elLLbl",
+            "x": 494,
+            "y": -50,
+            "text": "brazo izquierdo",
+            "fontSize": 16,
+            "strokeColor": "#495057"
+          },
+          {
+            "type": "text",
+            "id": "elFLbl",
+            "x": 530,
+            "y": 584,
+            "text": "pierna izquierda",
+            "fontSize": 16,
+            "strokeColor": "#495057"
+          },
+          {
+            "type": "arrow",
+            "id": "leadII",
+            "fromId": "elR",
+            "toId": "elF",
+            "strokeColor": "#1971c2",
+            "strokeWidth": 3
+          },
+          {
+            "type": "text",
+            "id": "leadLbl",
+            "x": -196,
+            "y": 92,
+            "text": "derivación II",
+            "fontSize": 20,
+            "strokeColor": "#1971c2"
+          }
+        ],
+        "revision": "9dc97e51f23413f0df90ae341e617f25f38038cbe6fa6151296fc1950beabc06"
+      },
+      "result": {
+        "revision": "af63f3d39c1cb9b49716d9989b3dc0e4e44867c1e4518634b94b174e7be036e9"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e6-leads",
+        "id": "e7-paper",
+        "title": "Cómo leer el papel",
+        "revision": "af63f3d39c1cb9b49716d9989b3dc0e4e44867c1e4518634b94b174e7be036e9"
+      },
+      "result": {
+        "revision": "3865747bacf90c3601f35503f06c079f85f9839d0748fd41a230c2e72db6312e"
+      }
+    },
+    {
+      "tool": "update_step",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e7-paper",
+        "camera": {
+          "x": -30,
+          "y": 720,
+          "width": 1420,
+          "height": 420
+        },
+        "revision": "3865747bacf90c3601f35503f06c079f85f9839d0748fd41a230c2e72db6312e"
+      },
+      "result": {
+        "revision": "5a45a1782c2c099f49e0a23c98838beaafb93243d0c2c5213ffd0701f6c81f74"
+      }
+    },
+    {
+      "tool": "delete_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e7-paper",
+        "ids": [
+          "note"
+        ],
+        "revision": "5a45a1782c2c099f49e0a23c98838beaafb93243d0c2c5213ffd0701f6c81f74"
+      },
+      "result": {
+        "revision": "1bc2e820d16f3b47153bb113d491e757872a0ecb1be335460f82472757551227"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e7-paper",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "strip",
+            "x": 0,
+            "y": 820,
+            "width": 1350,
+            "height": 300,
+            "strokeColor": "#f783ac",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          }
+        ],
+        "revision": "1bc2e820d16f3b47153bb113d491e757872a0ecb1be335460f82472757551227"
+      },
+      "result": {
+        "revision": "af96a021418e50f52422f3849e70478be371ea3a51b838735c05188b2b745dd3"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e7-paper",
+        "elements": [
+          {
+            "type": "ellipse",
+            "id": "k0P",
+            "x": 50,
+            "y": 985,
+            "width": 22.5,
+            "height": 30,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k0Pc",
+            "x": 46,
+            "y": 1002,
+            "width": 30.5,
+            "height": 21,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k0PR",
+            "x": 72.5,
+            "y": 999,
+            "width": 17.5,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k0R",
+            "x": 95,
+            "y": 880,
+            "width": 11,
+            "height": 240,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k0Rc",
+            "x": 96,
+            "y": 1002,
+            "width": 9,
+            "height": 124,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k0Q",
+            "x": 90,
+            "y": 990,
+            "width": 5,
+            "height": 20,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k0Qc",
+            "x": 91,
+            "y": 986,
+            "width": 3,
+            "height": 12,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k0S",
+            "x": 106,
+            "y": 975,
+            "width": 6.5,
+            "height": 50,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k0Sc",
+            "x": 107,
+            "y": 971,
+            "width": 4.5,
+            "height": 27,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k0ST",
+            "x": 112.5,
+            "y": 999,
+            "width": 27.5,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "k0T",
+            "x": 140,
+            "y": 970,
+            "width": 40,
+            "height": 60,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k0Tc",
+            "x": 136,
+            "y": 1002,
+            "width": 48,
+            "height": 36,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k0TP",
+            "x": 180,
+            "y": 999,
+            "width": 70,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "k1P",
+            "x": 250,
+            "y": 985,
+            "width": 22.5,
+            "height": 30,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k1Pc",
+            "x": 246,
+            "y": 1002,
+            "width": 30.5,
+            "height": 21,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k1PR",
+            "x": 272.5,
+            "y": 999,
+            "width": 17.5,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k1R",
+            "x": 295,
+            "y": 880,
+            "width": 11,
+            "height": 240,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k1Rc",
+            "x": 296,
+            "y": 1002,
+            "width": 9,
+            "height": 124,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k1Q",
+            "x": 290,
+            "y": 990,
+            "width": 5,
+            "height": 20,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k1Qc",
+            "x": 291,
+            "y": 986,
+            "width": 3,
+            "height": 12,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k1S",
+            "x": 306,
+            "y": 975,
+            "width": 6.5,
+            "height": 50,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k1Sc",
+            "x": 307,
+            "y": 971,
+            "width": 4.5,
+            "height": 27,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k1ST",
+            "x": 312.5,
+            "y": 999,
+            "width": 27.5,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "k1T",
+            "x": 340,
+            "y": 970,
+            "width": 40,
+            "height": 60,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k1Tc",
+            "x": 336,
+            "y": 1002,
+            "width": 48,
+            "height": 36,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k1TP",
+            "x": 380,
+            "y": 999,
+            "width": 70,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "k2P",
+            "x": 450,
+            "y": 985,
+            "width": 22.5,
+            "height": 30,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k2Pc",
+            "x": 446,
+            "y": 1002,
+            "width": 30.5,
+            "height": 21,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k2PR",
+            "x": 472.5,
+            "y": 999,
+            "width": 17.5,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k2R",
+            "x": 495,
+            "y": 880,
+            "width": 11,
+            "height": 240,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k2Rc",
+            "x": 496,
+            "y": 1002,
+            "width": 9,
+            "height": 124,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k2Q",
+            "x": 490,
+            "y": 990,
+            "width": 5,
+            "height": 20,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k2Qc",
+            "x": 491,
+            "y": 986,
+            "width": 3,
+            "height": 12,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k2S",
+            "x": 506,
+            "y": 975,
+            "width": 6.5,
+            "height": 50,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k2Sc",
+            "x": 507,
+            "y": 971,
+            "width": 4.5,
+            "height": 27,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k2ST",
+            "x": 512.5,
+            "y": 999,
+            "width": 27.5,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "k2T",
+            "x": 540,
+            "y": 970,
+            "width": 40,
+            "height": 60,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k2Tc",
+            "x": 536,
+            "y": 1002,
+            "width": 48,
+            "height": 36,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k2TP",
+            "x": 580,
+            "y": 999,
+            "width": 70,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "k3P",
+            "x": 650,
+            "y": 985,
+            "width": 22.5,
+            "height": 30,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k3Pc",
+            "x": 646,
+            "y": 1002,
+            "width": 30.5,
+            "height": 21,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k3PR",
+            "x": 672.5,
+            "y": 999,
+            "width": 17.5,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k3R",
+            "x": 695,
+            "y": 880,
+            "width": 11,
+            "height": 240,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k3Rc",
+            "x": 696,
+            "y": 1002,
+            "width": 9,
+            "height": 124,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k3Q",
+            "x": 690,
+            "y": 990,
+            "width": 5,
+            "height": 20,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k3Qc",
+            "x": 691,
+            "y": 986,
+            "width": 3,
+            "height": 12,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k3S",
+            "x": 706,
+            "y": 975,
+            "width": 6.5,
+            "height": 50,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k3Sc",
+            "x": 707,
+            "y": 971,
+            "width": 4.5,
+            "height": 27,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k3ST",
+            "x": 712.5,
+            "y": 999,
+            "width": 27.5,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "k3T",
+            "x": 740,
+            "y": 970,
+            "width": 40,
+            "height": 60,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k3Tc",
+            "x": 736,
+            "y": 1002,
+            "width": 48,
+            "height": 36,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k3TP",
+            "x": 780,
+            "y": 999,
+            "width": 70,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "k4P",
+            "x": 850,
+            "y": 985,
+            "width": 22.5,
+            "height": 30,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k4Pc",
+            "x": 846,
+            "y": 1002,
+            "width": 30.5,
+            "height": 21,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k4PR",
+            "x": 872.5,
+            "y": 999,
+            "width": 17.5,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k4R",
+            "x": 895,
+            "y": 880,
+            "width": 11,
+            "height": 240,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k4Rc",
+            "x": 896,
+            "y": 1002,
+            "width": 9,
+            "height": 124,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k4Q",
+            "x": 890,
+            "y": 990,
+            "width": 5,
+            "height": 20,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k4Qc",
+            "x": 891,
+            "y": 986,
+            "width": 3,
+            "height": 12,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k4S",
+            "x": 906,
+            "y": 975,
+            "width": 6.5,
+            "height": 50,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k4Sc",
+            "x": 907,
+            "y": 971,
+            "width": 4.5,
+            "height": 27,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k4ST",
+            "x": 912.5,
+            "y": 999,
+            "width": 27.5,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "k4T",
+            "x": 940,
+            "y": 970,
+            "width": 40,
+            "height": 60,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k4Tc",
+            "x": 936,
+            "y": 1002,
+            "width": 48,
+            "height": 36,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k4TP",
+            "x": 980,
+            "y": 999,
+            "width": 70,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "k5P",
+            "x": 1050,
+            "y": 985,
+            "width": 22.5,
+            "height": 30,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k5Pc",
+            "x": 1046,
+            "y": 1002,
+            "width": 30.5,
+            "height": 21,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k5PR",
+            "x": 1072.5,
+            "y": 999,
+            "width": 17.5,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k5R",
+            "x": 1095,
+            "y": 880,
+            "width": 11,
+            "height": 240,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k5Rc",
+            "x": 1096,
+            "y": 1002,
+            "width": 9,
+            "height": 124,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k5Q",
+            "x": 1090,
+            "y": 990,
+            "width": 5,
+            "height": 20,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k5Qc",
+            "x": 1091,
+            "y": 986,
+            "width": 3,
+            "height": 12,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "diamond",
+            "id": "k5S",
+            "x": 1106,
+            "y": 975,
+            "width": 6.5,
+            "height": 50,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k5Sc",
+            "x": 1107,
+            "y": 971,
+            "width": 4.5,
+            "height": 27,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k5ST",
+            "x": 1112.5,
+            "y": 999,
+            "width": 27.5,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "ellipse",
+            "id": "k5T",
+            "x": 1140,
+            "y": 970,
+            "width": 40,
+            "height": 60,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "transparent",
+            "strokeWidth": 2
+          },
+          {
+            "type": "rectangle",
+            "id": "k5Tc",
+            "x": 1136,
+            "y": 1002,
+            "width": 48,
+            "height": 36,
+            "strokeColor": "#fff0f6",
+            "backgroundColor": "#fff0f6",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "k5TP",
+            "x": 1180,
+            "y": 999,
+            "width": 70,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "kIn",
+            "x": 4,
+            "y": 999,
+            "width": 46,
+            "height": 2,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#1e1e1e",
+            "strokeWidth": 1
+          }
+        ],
+        "revision": "af96a021418e50f52422f3849e70478be371ea3a51b838735c05188b2b745dd3"
+      },
+      "result": {
+        "revision": "248a9a02a30dfa56740a56691bc69f6285a04a006ad578f2fd54cda6d34f530b"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e7-paper",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "gx50",
+            "x": 50,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx100",
+            "x": 100,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx150",
+            "x": 150,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx200",
+            "x": 200,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx250",
+            "x": 250,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx300",
+            "x": 300,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx350",
+            "x": 350,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx400",
+            "x": 400,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx450",
+            "x": 450,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx500",
+            "x": 500,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx550",
+            "x": 550,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx600",
+            "x": 600,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx650",
+            "x": 650,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx700",
+            "x": 700,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx750",
+            "x": 750,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx800",
+            "x": 800,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx850",
+            "x": 850,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx900",
+            "x": 900,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx950",
+            "x": 950,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx1000",
+            "x": 1000,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx1050",
+            "x": 1050,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx1100",
+            "x": 1100,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx1150",
+            "x": 1150,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx1200",
+            "x": 1200,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx1250",
+            "x": 1250,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gx1300",
+            "x": 1300,
+            "y": 821,
+            "width": 1,
+            "height": 298,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gy870",
+            "x": 1,
+            "y": 870,
+            "width": 1348,
+            "height": 1,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gy920",
+            "x": 1,
+            "y": 920,
+            "width": 1348,
+            "height": 1,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gy970",
+            "x": 1,
+            "y": 970,
+            "width": 1348,
+            "height": 1,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gy1020",
+            "x": 1,
+            "y": 1020,
+            "width": 1348,
+            "height": 1,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "gy1070",
+            "x": 1,
+            "y": 1070,
+            "width": 1348,
+            "height": 1,
+            "strokeColor": "#fcc2d7",
+            "backgroundColor": "#fcc2d7",
+            "strokeWidth": 1,
+            "opacity": 70
+          },
+          {
+            "type": "rectangle",
+            "id": "sq",
+            "x": 150,
+            "y": 870,
+            "width": 50,
+            "height": 50,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "text",
+            "id": "paperLbl",
+            "x": 0,
+            "y": 740,
+            "text": "Derivación II a la velocidad estándar de 25 mm por segundo. Un cuadro grande mide 5 mm:",
+            "fontSize": 20,
+            "strokeColor": "#1e1e1e"
+          },
+          {
+            "type": "text",
+            "id": "sqLbl",
+            "x": 0,
+            "y": 772,
+            "text": "en horizontal, 0,20 s (cada cuadrito de 1 mm que tiene dentro es 0,04 s); en vertical, 0,5 mV.",
+            "fontSize": 20,
+            "strokeColor": "#1971c2"
+          }
+        ],
+        "revision": "248a9a02a30dfa56740a56691bc69f6285a04a006ad578f2fd54cda6d34f530b"
+      },
+      "result": {
+        "revision": "4d82079fb4cbf0964a7b55cfae9108231ece4bf0cf06150460a23b8d554ec12d"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e7-paper",
+        "id": "e8-rate",
+        "title": "La frecuencia cardiaca a partir de las ondas R",
+        "revision": "4d82079fb4cbf0964a7b55cfae9108231ece4bf0cf06150460a23b8d554ec12d"
+      },
+      "result": {
+        "revision": "1adc707187d1c293112e890f798d0d6cc96283b80f3c29ff4ce89c29bec0ad0d"
+      }
+    },
+    {
+      "tool": "update_step",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e8-rate",
+        "camera": {
+          "x": -30,
+          "y": 720,
+          "width": 1420,
+          "height": 560
+        },
+        "revision": "1adc707187d1c293112e890f798d0d6cc96283b80f3c29ff4ce89c29bec0ad0d"
+      },
+      "result": {
+        "revision": "6c00de4ad31ab1dff4382998347473bc764ccaf2a462b750381da06108c1f848"
+      }
+    },
+    {
+      "tool": "delete_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e8-rate",
+        "ids": [
+          "sq"
+        ],
+        "revision": "6c00de4ad31ab1dff4382998347473bc764ccaf2a462b750381da06108c1f848"
+      },
+      "result": {
+        "revision": "5b2dbf5ca35b3a059d2a57145f47b9a51e4d141353c3f89caea968887689cf14"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e8-rate",
+        "elements": [
+          {
+            "id": "paperLbl",
+            "text": "De una onda R a la siguiente: el intervalo RR."
+          },
+          {
+            "id": "sqLbl",
+            "text": "Aquí son 4 cuadros grandes: 4 × 0,20 s = 0,8 s."
+          }
+        ],
+        "revision": "5b2dbf5ca35b3a059d2a57145f47b9a51e4d141353c3f89caea968887689cf14"
+      },
+      "result": {
+        "revision": "b71541e09d7aca808f5655de603bc79e566fffe51c558e607bcebaf47a5e335f"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "ecg-es",
+        "sceneId": "heart",
+        "stepId": "e8-rate",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "bRR",
+            "x": 100,
+            "y": 850,
+            "width": 200,
+            "height": 2,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "#1971c2",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "bRRa",
+            "x": 99,
+            "y": 842,
+            "width": 2,
+            "height": 18,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "#1971c2",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "bRRb",
+            "x": 299,
+            "y": 842,
+            "width": 2,
+            "height": 18,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "#1971c2",
+            "strokeWidth": 1
+          },
+          {
+            "type": "text",
+            "id": "lRR",
+            "x": 180,
+            "y": 824,
+            "text": "RR",
+            "fontSize": 18,
+            "strokeColor": "#1971c2"
+          },
+          {
+            "type": "formula",
+            "id": "fHR",
+            "x": 0,
+            "y": 1160,
+            "latex": "\\text{frecuencia cardiaca} = \\frac{60}{RR} = \\frac{60}{0{,}8} = 75 \\text{ lpm}",
+            "size": 36
+          },
+          {
+            "type": "text",
+            "id": "rule",
+            "x": 760,
+            "y": 1172,
+            "text": "Regla rápida: 300 ÷ cuadros grandes\nentre ondas R = 300 ÷ 4 = 75",
+            "fontSize": 20,
+            "strokeColor": "#495057"
+          }
+        ],
+        "revision": "b71541e09d7aca808f5655de603bc79e566fffe51c558e607bcebaf47a5e335f"
+      },
+      "result": {
+        "revision": "fea355be1a1cc4834cfc1e99189f72bbc14d3145fb81839241ed65b3906bd2ef"
+      }
+    }
+  ]
+}

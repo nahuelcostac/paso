@@ -1,0 +1,691 @@
+{
+  "id": "steps",
+  "source": "e4459094f5416f671410087abd031e937123ddaded55a79fce9c1a03b9a70b9e",
+  "content": [
+    0,
+    -250,
+    1394.02,
+    950
+  ],
+  "anchor": [
+    -64,
+    -314,
+    1458.02,
+    1014
+  ],
+  "start": {
+    "scene": "Batteries",
+    "steps": [
+      {
+        "id": "b1-cell",
+        "title": "Inside a lithium-ion cell",
+        "paper": "#ffffff",
+        "camera": {
+          "x": -24,
+          "y": -274,
+          "width": 1442,
+          "height": 955
+        },
+        "layers": [
+          "demo/batteries/b1-cell"
+        ],
+        "text": "Inside a lithium-ion battery · − · + · electrolyte: a lithium salt in a solvent · Two electrodes soaked in an electrolyte. The separator keeps them apart: ions can pass through it, electrons can’t. · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+      },
+      {
+        "id": "b2-charged",
+        "title": "Charged: lithium waits in the graphite",
+        "paper": "#ffffff",
+        "camera": {
+          "x": -24,
+          "y": -274,
+          "width": 1442,
+          "height": 955
+        },
+        "layers": [
+          "demo/batteries/b2-charged"
+        ],
+        "text": "Inside a lithium-ion battery · − · + · electrolyte: a lithium salt in a solvent · Charged: lithium ions (Li+) sit between the layers of graphite. The metal oxide has room for them. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+      },
+      {
+        "id": "b3-discharge",
+        "title": "Discharging: ions inside, electrons outside",
+        "paper": "#ffffff",
+        "camera": {
+          "x": -24,
+          "y": -274,
+          "width": 1442,
+          "height": 955
+        },
+        "layers": [
+          "demo/batteries/b3-discharge"
+        ],
+        "text": "Discharging: ions inside, electrons outside · Phone · electrons (e−) · − · + · electrolyte: a lithium salt in a solvent · Inside, Li+ ions leave the graphite, cross the separator and slot into the metal oxide. Outside, electrons can’t cross the separator, so they take the wire, and power the phone on the way. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+      },
+      {
+        "id": "b4-reactions",
+        "title": "What happens at each electrode",
+        "paper": "#ffffff",
+        "camera": {
+          "x": -40,
+          "y": 660,
+          "width": 960,
+          "height": 320
+        },
+        "layers": [
+          "demo/batteries/b4-reactions"
+        ],
+        "text": "What happens at each electrode · Phone · electrons (e−) · − · + · electrolyte: a lithium salt in a solvent · Inside, Li+ ions leave the graphite, cross the separator and slot into the metal oxide. Outside, electrons can’t cross the separator, so they take the wire, and power the phone on the way. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil · At the negative electrode, lithium lets go of an electron: · At the positive electrode, the oxide takes the ion and the electron back: · Shown with cobalt oxide. Other cells use nickel, manganese or iron phosphate: the metals change, the shuttle of lithium is the same."
+      },
+      {
+        "id": "b5-charge",
+        "title": "Charging: the charger pushes them back",
+        "paper": "#ffffff",
+        "camera": {
+          "x": -24,
+          "y": -274,
+          "width": 1442,
+          "height": 955
+        },
+        "layers": [
+          "demo/batteries/b5-charge"
+        ],
+        "text": "Charging: the charger pushes them back · Charger · electrons (e−) · − · + · electrolyte: a lithium salt in a solvent · The charger pulls electrons out of the metal oxide and pushes them into the graphite. The Li+ ions follow them back through the electrolyte. On charge, both reactions run backwards. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+      },
+      {
+        "id": "b6-energy",
+        "title": "How much energy it holds",
+        "paper": "#ffffff",
+        "camera": {
+          "x": -24,
+          "y": -274,
+          "width": 1442,
+          "height": 955
+        },
+        "layers": [
+          "demo/batteries/b6-energy"
+        ],
+        "text": "How much energy it holds · − · + · electrolyte: a lithium salt in a solvent · Charged again. The energy it holds is the charge it can move times its voltage: · Li+ · Li+ · Li+ · E energy, in watt-hours (Wh) Q charge, in amp-hours (Ah) V voltage, in volts (V) · Li+ · Li+ · Li+ · One lithium-ion cell gives about 3.6–3.7 V (about 3.2 V with iron phosphate). · Li+ · Li+ · Li+ · A phone battery: 4 Ah × 3.85 V ≈ 15 Wh · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+      },
+      {
+        "id": "b7-ageing",
+        "title": "Ageing: a film that traps lithium",
+        "paper": "#ffffff",
+        "camera": {
+          "x": -24,
+          "y": -274,
+          "width": 1442,
+          "height": 955
+        },
+        "layers": [
+          "demo/batteries/b7-ageing"
+        ],
+        "text": "Ageing: a film that traps lithium · − · + · electrolyte: a lithium salt in a solvent · From the first charge, a thin film (the SEI) grows on the graphite. It protects it, but it keeps some lithium for good. With less lithium to shuttle, the cell holds less charge. · SEI film · Li+ · Li+ · Li+ · Li+ · Li+ · Li · trapped lithium · Li+ · Li+ · Li · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+      },
+      {
+        "id": "b8-faster",
+        "title": "What makes it age faster",
+        "paper": "#ffffff",
+        "camera": {
+          "x": -24,
+          "y": -274,
+          "width": 1442,
+          "height": 955
+        },
+        "layers": [
+          "demo/batteries/b8-faster"
+        ],
+        "text": "What makes it age faster · − · + · electrolyte: a lithium salt in a solvent · A cell ages faster with: • heat • long stays at 100% charge • fast charging, above all in the cold, when lithium can plate onto the graphite • deep discharges, again and again · SEI film · Li+ · Li+ · Li+ · Li+ · Li+ · Li · new: 100% · trapped lithium · Li+ · Li+ · Li · worn out: about 80% · Many makers count a battery as worn out when it holds about 80% of its first charge. · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "tool": "read_scene",
+      "weight": 49
+    },
+    {
+      "tool": "read_step",
+      "stepId": "b3-discharge",
+      "weight": 73
+    },
+    {
+      "tool": "read_step",
+      "stepId": "b5-charge",
+      "weight": 70
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "b3-discharge",
+      "count": 7,
+      "weight": 1032,
+      "board": {
+        "scene": "Batteries",
+        "steps": [
+          {
+            "id": "b1-cell",
+            "title": "Inside a lithium-ion cell",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b1-cell"
+            ],
+            "text": "Inside a lithium-ion battery · − · + · electrolyte: a lithium salt in a solvent · Two electrodes soaked in an electrolyte. The separator keeps them apart: ions can pass through it, electrons can’t. · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b2-charged",
+            "title": "Charged: lithium waits in the graphite",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b2-charged"
+            ],
+            "text": "Inside a lithium-ion battery · − · + · electrolyte: a lithium salt in a solvent · Charged: lithium ions (Li+) sit between the layers of graphite. The metal oxide has room for them. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b3-discharge",
+            "title": "Discharging: ions inside, electrons outside",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b3-discharge",
+              "agent/steps/01"
+            ],
+            "text": "Discharging: ions inside, electrons outside · current (I) · Phone · electrons (e−) · − · + · electrolyte: a lithium salt in a solvent · Inside, Li+ ions leave the graphite, cross the separator and slot into the metal oxide. Outside, electrons can’t cross the separator, so they take the wire, and power the phone on the way. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b4-reactions",
+            "title": "What happens at each electrode",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -40,
+              "y": 660,
+              "width": 960,
+              "height": 320
+            },
+            "layers": [
+              "demo/batteries/b4-reactions"
+            ],
+            "text": "What happens at each electrode · Phone · electrons (e−) · − · + · electrolyte: a lithium salt in a solvent · Inside, Li+ ions leave the graphite, cross the separator and slot into the metal oxide. Outside, electrons can’t cross the separator, so they take the wire, and power the phone on the way. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil · At the negative electrode, lithium lets go of an electron: · At the positive electrode, the oxide takes the ion and the electron back: · Shown with cobalt oxide. Other cells use nickel, manganese or iron phosphate: the metals change, the shuttle of lithium is the same."
+          },
+          {
+            "id": "b5-charge",
+            "title": "Charging: the charger pushes them back",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b5-charge"
+            ],
+            "text": "Charging: the charger pushes them back · Charger · electrons (e−) · − · + · electrolyte: a lithium salt in a solvent · The charger pulls electrons out of the metal oxide and pushes them into the graphite. The Li+ ions follow them back through the electrolyte. On charge, both reactions run backwards. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b6-energy",
+            "title": "How much energy it holds",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b6-energy"
+            ],
+            "text": "How much energy it holds · − · + · electrolyte: a lithium salt in a solvent · Charged again. The energy it holds is the charge it can move times its voltage: · Li+ · Li+ · Li+ · E energy, in watt-hours (Wh) Q charge, in amp-hours (Ah) V voltage, in volts (V) · Li+ · Li+ · Li+ · One lithium-ion cell gives about 3.6–3.7 V (about 3.2 V with iron phosphate). · Li+ · Li+ · Li+ · A phone battery: 4 Ah × 3.85 V ≈ 15 Wh · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b7-ageing",
+            "title": "Ageing: a film that traps lithium",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b7-ageing"
+            ],
+            "text": "Ageing: a film that traps lithium · − · + · electrolyte: a lithium salt in a solvent · From the first charge, a thin film (the SEI) grows on the graphite. It protects it, but it keeps some lithium for good. With less lithium to shuttle, the cell holds less charge. · SEI film · Li+ · Li+ · Li+ · Li+ · Li+ · Li · trapped lithium · Li+ · Li+ · Li · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b8-faster",
+            "title": "What makes it age faster",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b8-faster"
+            ],
+            "text": "What makes it age faster · − · + · electrolyte: a lithium salt in a solvent · A cell ages faster with: • heat • long stays at 100% charge • fast charging, above all in the cold, when lithium can plate onto the graphite • deep discharges, again and again · SEI film · Li+ · Li+ · Li+ · Li+ · Li+ · Li · new: 100% · trapped lithium · Li+ · Li+ · Li · worn out: about 80% · Many makers count a battery as worn out when it holds about 80% of its first charge. · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "b3-discharge",
+      "count": 1,
+      "weight": 385,
+      "board": {
+        "scene": "Batteries",
+        "steps": [
+          {
+            "id": "b1-cell",
+            "title": "Inside a lithium-ion cell",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b1-cell"
+            ],
+            "text": "Inside a lithium-ion battery · − · + · electrolyte: a lithium salt in a solvent · Two electrodes soaked in an electrolyte. The separator keeps them apart: ions can pass through it, electrons can’t. · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b2-charged",
+            "title": "Charged: lithium waits in the graphite",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b2-charged"
+            ],
+            "text": "Inside a lithium-ion battery · − · + · electrolyte: a lithium salt in a solvent · Charged: lithium ions (Li+) sit between the layers of graphite. The metal oxide has room for them. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b3-discharge",
+            "title": "Discharging: ions inside, electrons outside",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b3-discharge",
+              "agent/steps/01",
+              "agent/steps/02"
+            ],
+            "text": "Discharging: ions inside, electrons outside · current (I) · Phone · electrons (e−) · − · + · electrolyte: a lithium salt in a solvent · Inside, Li+ ions leave the graphite, cross the separator and slot into the metal oxide. Outside, electrons can’t cross the separator, so they take the wire, and power the phone on the way. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · The current (I) is drawn the other way: out of +, through the phone, into −. Electrons are negative, so they move against it. · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b4-reactions",
+            "title": "What happens at each electrode",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -40,
+              "y": 660,
+              "width": 960,
+              "height": 320
+            },
+            "layers": [
+              "demo/batteries/b4-reactions"
+            ],
+            "text": "What happens at each electrode · Phone · electrons (e−) · − · + · electrolyte: a lithium salt in a solvent · Inside, Li+ ions leave the graphite, cross the separator and slot into the metal oxide. Outside, electrons can’t cross the separator, so they take the wire, and power the phone on the way. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil · At the negative electrode, lithium lets go of an electron: · At the positive electrode, the oxide takes the ion and the electron back: · Shown with cobalt oxide. Other cells use nickel, manganese or iron phosphate: the metals change, the shuttle of lithium is the same."
+          },
+          {
+            "id": "b5-charge",
+            "title": "Charging: the charger pushes them back",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b5-charge"
+            ],
+            "text": "Charging: the charger pushes them back · Charger · electrons (e−) · − · + · electrolyte: a lithium salt in a solvent · The charger pulls electrons out of the metal oxide and pushes them into the graphite. The Li+ ions follow them back through the electrolyte. On charge, both reactions run backwards. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b6-energy",
+            "title": "How much energy it holds",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b6-energy"
+            ],
+            "text": "How much energy it holds · − · + · electrolyte: a lithium salt in a solvent · Charged again. The energy it holds is the charge it can move times its voltage: · Li+ · Li+ · Li+ · E energy, in watt-hours (Wh) Q charge, in amp-hours (Ah) V voltage, in volts (V) · Li+ · Li+ · Li+ · One lithium-ion cell gives about 3.6–3.7 V (about 3.2 V with iron phosphate). · Li+ · Li+ · Li+ · A phone battery: 4 Ah × 3.85 V ≈ 15 Wh · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b7-ageing",
+            "title": "Ageing: a film that traps lithium",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b7-ageing"
+            ],
+            "text": "Ageing: a film that traps lithium · − · + · electrolyte: a lithium salt in a solvent · From the first charge, a thin film (the SEI) grows on the graphite. It protects it, but it keeps some lithium for good. With less lithium to shuttle, the cell holds less charge. · SEI film · Li+ · Li+ · Li+ · Li+ · Li+ · Li · trapped lithium · Li+ · Li+ · Li · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b8-faster",
+            "title": "What makes it age faster",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b8-faster"
+            ],
+            "text": "What makes it age faster · − · + · electrolyte: a lithium salt in a solvent · A cell ages faster with: • heat • long stays at 100% charge • fast charging, above all in the cold, when lithium can plate onto the graphite • deep discharges, again and again · SEI film · Li+ · Li+ · Li+ · Li+ · Li+ · Li · new: 100% · trapped lithium · Li+ · Li+ · Li · worn out: about 80% · Many makers count a battery as worn out when it holds about 80% of its first charge. · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "b5-charge",
+      "count": 7,
+      "weight": 1029,
+      "board": {
+        "scene": "Batteries",
+        "steps": [
+          {
+            "id": "b1-cell",
+            "title": "Inside a lithium-ion cell",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b1-cell"
+            ],
+            "text": "Inside a lithium-ion battery · − · + · electrolyte: a lithium salt in a solvent · Two electrodes soaked in an electrolyte. The separator keeps them apart: ions can pass through it, electrons can’t. · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b2-charged",
+            "title": "Charged: lithium waits in the graphite",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b2-charged"
+            ],
+            "text": "Inside a lithium-ion battery · − · + · electrolyte: a lithium salt in a solvent · Charged: lithium ions (Li+) sit between the layers of graphite. The metal oxide has room for them. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b3-discharge",
+            "title": "Discharging: ions inside, electrons outside",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b3-discharge",
+              "agent/steps/01",
+              "agent/steps/02"
+            ],
+            "text": "Discharging: ions inside, electrons outside · current (I) · Phone · electrons (e−) · − · + · electrolyte: a lithium salt in a solvent · Inside, Li+ ions leave the graphite, cross the separator and slot into the metal oxide. Outside, electrons can’t cross the separator, so they take the wire, and power the phone on the way. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · The current (I) is drawn the other way: out of +, through the phone, into −. Electrons are negative, so they move against it. · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b4-reactions",
+            "title": "What happens at each electrode",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -40,
+              "y": 660,
+              "width": 960,
+              "height": 320
+            },
+            "layers": [
+              "demo/batteries/b4-reactions"
+            ],
+            "text": "What happens at each electrode · Phone · electrons (e−) · − · + · electrolyte: a lithium salt in a solvent · Inside, Li+ ions leave the graphite, cross the separator and slot into the metal oxide. Outside, electrons can’t cross the separator, so they take the wire, and power the phone on the way. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil · At the negative electrode, lithium lets go of an electron: · At the positive electrode, the oxide takes the ion and the electron back: · Shown with cobalt oxide. Other cells use nickel, manganese or iron phosphate: the metals change, the shuttle of lithium is the same."
+          },
+          {
+            "id": "b5-charge",
+            "title": "Charging: the charger pushes them back",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b5-charge",
+              "agent/steps/03"
+            ],
+            "text": "Charging: the charger pushes them back · current (I) · Charger · electrons (e−) · − · + · electrolyte: a lithium salt in a solvent · The charger pulls electrons out of the metal oxide and pushes them into the graphite. The Li+ ions follow them back through the electrolyte. On charge, both reactions run backwards. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b6-energy",
+            "title": "How much energy it holds",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b6-energy"
+            ],
+            "text": "How much energy it holds · − · + · electrolyte: a lithium salt in a solvent · Charged again. The energy it holds is the charge it can move times its voltage: · Li+ · Li+ · Li+ · E energy, in watt-hours (Wh) Q charge, in amp-hours (Ah) V voltage, in volts (V) · Li+ · Li+ · Li+ · One lithium-ion cell gives about 3.6–3.7 V (about 3.2 V with iron phosphate). · Li+ · Li+ · Li+ · A phone battery: 4 Ah × 3.85 V ≈ 15 Wh · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b7-ageing",
+            "title": "Ageing: a film that traps lithium",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b7-ageing"
+            ],
+            "text": "Ageing: a film that traps lithium · − · + · electrolyte: a lithium salt in a solvent · From the first charge, a thin film (the SEI) grows on the graphite. It protects it, but it keeps some lithium for good. With less lithium to shuttle, the cell holds less charge. · SEI film · Li+ · Li+ · Li+ · Li+ · Li+ · Li · trapped lithium · Li+ · Li+ · Li · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b8-faster",
+            "title": "What makes it age faster",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b8-faster"
+            ],
+            "text": "What makes it age faster · − · + · electrolyte: a lithium salt in a solvent · A cell ages faster with: • heat • long stays at 100% charge • fast charging, above all in the cold, when lithium can plate onto the graphite • deep discharges, again and again · SEI film · Li+ · Li+ · Li+ · Li+ · Li+ · Li · new: 100% · trapped lithium · Li+ · Li+ · Li · worn out: about 80% · Many makers count a battery as worn out when it holds about 80% of its first charge. · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "b5-charge",
+      "count": 1,
+      "weight": 343,
+      "board": {
+        "scene": "Batteries",
+        "steps": [
+          {
+            "id": "b1-cell",
+            "title": "Inside a lithium-ion cell",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b1-cell"
+            ],
+            "text": "Inside a lithium-ion battery · − · + · electrolyte: a lithium salt in a solvent · Two electrodes soaked in an electrolyte. The separator keeps them apart: ions can pass through it, electrons can’t. · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b2-charged",
+            "title": "Charged: lithium waits in the graphite",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b2-charged"
+            ],
+            "text": "Inside a lithium-ion battery · − · + · electrolyte: a lithium salt in a solvent · Charged: lithium ions (Li+) sit between the layers of graphite. The metal oxide has room for them. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b3-discharge",
+            "title": "Discharging: ions inside, electrons outside",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b3-discharge",
+              "agent/steps/01",
+              "agent/steps/02"
+            ],
+            "text": "Discharging: ions inside, electrons outside · current (I) · Phone · electrons (e−) · − · + · electrolyte: a lithium salt in a solvent · Inside, Li+ ions leave the graphite, cross the separator and slot into the metal oxide. Outside, electrons can’t cross the separator, so they take the wire, and power the phone on the way. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · The current (I) is drawn the other way: out of +, through the phone, into −. Electrons are negative, so they move against it. · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b4-reactions",
+            "title": "What happens at each electrode",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -40,
+              "y": 660,
+              "width": 960,
+              "height": 320
+            },
+            "layers": [
+              "demo/batteries/b4-reactions"
+            ],
+            "text": "What happens at each electrode · Phone · electrons (e−) · − · + · electrolyte: a lithium salt in a solvent · Inside, Li+ ions leave the graphite, cross the separator and slot into the metal oxide. Outside, electrons can’t cross the separator, so they take the wire, and power the phone on the way. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil · At the negative electrode, lithium lets go of an electron: · At the positive electrode, the oxide takes the ion and the electron back: · Shown with cobalt oxide. Other cells use nickel, manganese or iron phosphate: the metals change, the shuttle of lithium is the same."
+          },
+          {
+            "id": "b5-charge",
+            "title": "Charging: the charger pushes them back",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b5-charge",
+              "agent/steps/03",
+              "agent/steps/04"
+            ],
+            "text": "Charging: the charger pushes them back · current (I) · Charger · electrons (e−) · − · + · electrolyte: a lithium salt in a solvent · The charger pulls electrons out of the metal oxide and pushes them into the graphite. The Li+ ions follow them back through the electrolyte. On charge, both reactions run backwards. · Li+ · Li+ · Li+ · The current (I) runs the other way: the charger pushes it into + and takes it out of −. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b6-energy",
+            "title": "How much energy it holds",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b6-energy"
+            ],
+            "text": "How much energy it holds · − · + · electrolyte: a lithium salt in a solvent · Charged again. The energy it holds is the charge it can move times its voltage: · Li+ · Li+ · Li+ · E energy, in watt-hours (Wh) Q charge, in amp-hours (Ah) V voltage, in volts (V) · Li+ · Li+ · Li+ · One lithium-ion cell gives about 3.6–3.7 V (about 3.2 V with iron phosphate). · Li+ · Li+ · Li+ · A phone battery: 4 Ah × 3.85 V ≈ 15 Wh · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b7-ageing",
+            "title": "Ageing: a film that traps lithium",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b7-ageing"
+            ],
+            "text": "Ageing: a film that traps lithium · − · + · electrolyte: a lithium salt in a solvent · From the first charge, a thin film (the SEI) grows on the graphite. It protects it, but it keeps some lithium for good. With less lithium to shuttle, the cell holds less charge. · SEI film · Li+ · Li+ · Li+ · Li+ · Li+ · Li · trapped lithium · Li+ · Li+ · Li · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          },
+          {
+            "id": "b8-faster",
+            "title": "What makes it age faster",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries/b8-faster"
+            ],
+            "text": "What makes it age faster · − · + · electrolyte: a lithium salt in a solvent · A cell ages faster with: • heat • long stays at 100% charge • fast charging, above all in the cold, when lithium can plate onto the graphite • deep discharges, again and again · SEI film · Li+ · Li+ · Li+ · Li+ · Li+ · Li · new: 100% · trapped lithium · Li+ · Li+ · Li · worn out: about 80% · Many makers count a battery as worn out when it holds about 80% of its first charge. · Negative electrode graphite on copper foil · Separator · Positive electrode metal oxide on aluminium foil"
+          }
+        ]
+      }
+    }
+  ]
+}

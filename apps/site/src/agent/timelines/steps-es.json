@@ -1,0 +1,691 @@
+{
+  "id": "steps-es",
+  "source": "595590fa0649a95a60bb0d9cdc6f1cd56b7b4488ca60a497aedeabe1ded770fa",
+  "content": [
+    0,
+    -250,
+    1408.16,
+    950
+  ],
+  "anchor": [
+    -64,
+    -314,
+    1472.16,
+    1014
+  ],
+  "start": {
+    "scene": "Baterías",
+    "steps": [
+      {
+        "id": "b1-cell",
+        "title": "Dentro de una celda de iones de litio",
+        "paper": "#ffffff",
+        "camera": {
+          "x": -24,
+          "y": -274,
+          "width": 1442,
+          "height": 955
+        },
+        "layers": [
+          "demo/batteries-es/b1-cell"
+        ],
+        "text": "Dentro de una batería de iones de litio · − · + · electrolito: una sal de litio en un disolvente · Dos electrodos empapados en un electrolito. El separador los mantiene apartados: los iones lo atraviesan, los electrones no. · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+      },
+      {
+        "id": "b2-charged",
+        "title": "Cargada: el litio espera en el grafito",
+        "paper": "#ffffff",
+        "camera": {
+          "x": -24,
+          "y": -274,
+          "width": 1442,
+          "height": 955
+        },
+        "layers": [
+          "demo/batteries-es/b2-charged"
+        ],
+        "text": "Dentro de una batería de iones de litio · − · + · electrolito: una sal de litio en un disolvente · Cargada: los iones de litio (Li+) están entre las capas de grafito. El óxido metálico tiene sitio para ellos. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+      },
+      {
+        "id": "b3-discharge",
+        "title": "Descarga: iones por dentro, electrones por fuera",
+        "paper": "#ffffff",
+        "camera": {
+          "x": -24,
+          "y": -274,
+          "width": 1442,
+          "height": 955
+        },
+        "layers": [
+          "demo/batteries-es/b3-discharge"
+        ],
+        "text": "Descarga: iones por dentro, electrones por fuera · Móvil · electrones (e−) · − · + · electrolito: una sal de litio en un disolvente · Por dentro, los iones Li+ salen del grafito, cruzan el separador y se colocan en el óxido metálico. Por fuera, los electrones no pueden cruzar el separador, así que van por el cable y encienden el móvil por el camino. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+      },
+      {
+        "id": "b4-reactions",
+        "title": "Qué pasa en cada electrodo",
+        "paper": "#ffffff",
+        "camera": {
+          "x": -40,
+          "y": 660,
+          "width": 960,
+          "height": 320
+        },
+        "layers": [
+          "demo/batteries-es/b4-reactions"
+        ],
+        "text": "Qué pasa en cada electrodo · Móvil · electrones (e−) · − · + · electrolito: una sal de litio en un disolvente · Por dentro, los iones Li+ salen del grafito, cruzan el separador y se colocan en el óxido metálico. Por fuera, los electrones no pueden cruzar el separador, así que van por el cable y encienden el móvil por el camino. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio · En el electrodo negativo, el litio suelta un electrón: · En el electrodo positivo, el óxido recoge el ion y el electrón: · Aquí, con óxido de cobalto. Otras celdas usan níquel, manganeso o fosfato de hierro: cambian los metales, pero el ir y venir del litio es el mismo."
+      },
+      {
+        "id": "b5-charge",
+        "title": "Carga: el cargador los devuelve",
+        "paper": "#ffffff",
+        "camera": {
+          "x": -24,
+          "y": -274,
+          "width": 1442,
+          "height": 955
+        },
+        "layers": [
+          "demo/batteries-es/b5-charge"
+        ],
+        "text": "Carga: el cargador los devuelve · Cargador · electrones (e−) · − · + · electrolito: una sal de litio en un disolvente · El cargador saca electrones del óxido metálico y los empuja hacia el grafito. Los iones Li+ los siguen de vuelta por el electrolito. Al cargar, las dos reacciones van al revés. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+      },
+      {
+        "id": "b6-energy",
+        "title": "Cuánta energía guarda",
+        "paper": "#ffffff",
+        "camera": {
+          "x": -24,
+          "y": -274,
+          "width": 1442,
+          "height": 955
+        },
+        "layers": [
+          "demo/batteries-es/b6-energy"
+        ],
+        "text": "Cuánta energía guarda · − · + · electrolito: una sal de litio en un disolvente · Cargada otra vez. La energía que guarda es la carga que puede mover por su voltaje: · Li+ · Li+ · Li+ · E energía, en vatios hora (Wh) Q carga, en amperios hora (Ah) V voltaje, en voltios (V) · Li+ · Li+ · Li+ · Una celda de iones de litio da unos 3,6–3,7 V (unos 3,2 V con fosfato de hierro). · Li+ · Li+ · Li+ · Una batería de móvil: 4 Ah × 3,85 V ≈ 15 Wh · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+      },
+      {
+        "id": "b7-ageing",
+        "title": "Envejecimiento: una capa que atrapa litio",
+        "paper": "#ffffff",
+        "camera": {
+          "x": -24,
+          "y": -274,
+          "width": 1442,
+          "height": 955
+        },
+        "layers": [
+          "demo/batteries-es/b7-ageing"
+        ],
+        "text": "Envejecimiento: una capa que atrapa litio · − · + · electrolito: una sal de litio en un disolvente · Desde la primera carga, una capa fina (la SEI) crece sobre el grafito. Lo protege, pero se queda con algo de litio para siempre. Con menos litio que mover, la celda guarda menos carga. · capa SEI · Li+ · Li+ · Li+ · Li+ · Li+ · Li · litio atrapado · Li+ · Li+ · Li · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+      },
+      {
+        "id": "b8-faster",
+        "title": "Qué la envejece más rápido",
+        "paper": "#ffffff",
+        "camera": {
+          "x": -24,
+          "y": -274,
+          "width": 1442,
+          "height": 955
+        },
+        "layers": [
+          "demo/batteries-es/b8-faster"
+        ],
+        "text": "Qué la envejece más rápido · − · + · electrolito: una sal de litio en un disolvente · Una celda envejece más rápido con: • el calor • mucho tiempo al 100 % de carga • la carga rápida, sobre todo con frío, cuando el litio se puede depositar sobre el grafito • descargas profundas, una y otra vez · capa SEI · Li+ · Li+ · Li+ · Li+ · Li+ · Li · nueva: 100 % · litio atrapado · Li+ · Li+ · Li · gastada: un 80 % · Muchos fabricantes dan una batería por gastada cuando guarda un 80 % de su primera carga. · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "tool": "read_scene",
+      "weight": 52
+    },
+    {
+      "tool": "read_step",
+      "stepId": "b3-discharge",
+      "weight": 76
+    },
+    {
+      "tool": "read_step",
+      "stepId": "b5-charge",
+      "weight": 73
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "b3-discharge",
+      "count": 7,
+      "weight": 1037,
+      "board": {
+        "scene": "Baterías",
+        "steps": [
+          {
+            "id": "b1-cell",
+            "title": "Dentro de una celda de iones de litio",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b1-cell"
+            ],
+            "text": "Dentro de una batería de iones de litio · − · + · electrolito: una sal de litio en un disolvente · Dos electrodos empapados en un electrolito. El separador los mantiene apartados: los iones lo atraviesan, los electrones no. · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b2-charged",
+            "title": "Cargada: el litio espera en el grafito",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b2-charged"
+            ],
+            "text": "Dentro de una batería de iones de litio · − · + · electrolito: una sal de litio en un disolvente · Cargada: los iones de litio (Li+) están entre las capas de grafito. El óxido metálico tiene sitio para ellos. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b3-discharge",
+            "title": "Descarga: iones por dentro, electrones por fuera",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b3-discharge",
+              "agent/steps-es/01"
+            ],
+            "text": "Descarga: iones por dentro, electrones por fuera · corriente (I) · Móvil · electrones (e−) · − · + · electrolito: una sal de litio en un disolvente · Por dentro, los iones Li+ salen del grafito, cruzan el separador y se colocan en el óxido metálico. Por fuera, los electrones no pueden cruzar el separador, así que van por el cable y encienden el móvil por el camino. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b4-reactions",
+            "title": "Qué pasa en cada electrodo",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -40,
+              "y": 660,
+              "width": 960,
+              "height": 320
+            },
+            "layers": [
+              "demo/batteries-es/b4-reactions"
+            ],
+            "text": "Qué pasa en cada electrodo · Móvil · electrones (e−) · − · + · electrolito: una sal de litio en un disolvente · Por dentro, los iones Li+ salen del grafito, cruzan el separador y se colocan en el óxido metálico. Por fuera, los electrones no pueden cruzar el separador, así que van por el cable y encienden el móvil por el camino. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio · En el electrodo negativo, el litio suelta un electrón: · En el electrodo positivo, el óxido recoge el ion y el electrón: · Aquí, con óxido de cobalto. Otras celdas usan níquel, manganeso o fosfato de hierro: cambian los metales, pero el ir y venir del litio es el mismo."
+          },
+          {
+            "id": "b5-charge",
+            "title": "Carga: el cargador los devuelve",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b5-charge"
+            ],
+            "text": "Carga: el cargador los devuelve · Cargador · electrones (e−) · − · + · electrolito: una sal de litio en un disolvente · El cargador saca electrones del óxido metálico y los empuja hacia el grafito. Los iones Li+ los siguen de vuelta por el electrolito. Al cargar, las dos reacciones van al revés. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b6-energy",
+            "title": "Cuánta energía guarda",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b6-energy"
+            ],
+            "text": "Cuánta energía guarda · − · + · electrolito: una sal de litio en un disolvente · Cargada otra vez. La energía que guarda es la carga que puede mover por su voltaje: · Li+ · Li+ · Li+ · E energía, en vatios hora (Wh) Q carga, en amperios hora (Ah) V voltaje, en voltios (V) · Li+ · Li+ · Li+ · Una celda de iones de litio da unos 3,6–3,7 V (unos 3,2 V con fosfato de hierro). · Li+ · Li+ · Li+ · Una batería de móvil: 4 Ah × 3,85 V ≈ 15 Wh · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b7-ageing",
+            "title": "Envejecimiento: una capa que atrapa litio",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b7-ageing"
+            ],
+            "text": "Envejecimiento: una capa que atrapa litio · − · + · electrolito: una sal de litio en un disolvente · Desde la primera carga, una capa fina (la SEI) crece sobre el grafito. Lo protege, pero se queda con algo de litio para siempre. Con menos litio que mover, la celda guarda menos carga. · capa SEI · Li+ · Li+ · Li+ · Li+ · Li+ · Li · litio atrapado · Li+ · Li+ · Li · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b8-faster",
+            "title": "Qué la envejece más rápido",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b8-faster"
+            ],
+            "text": "Qué la envejece más rápido · − · + · electrolito: una sal de litio en un disolvente · Una celda envejece más rápido con: • el calor • mucho tiempo al 100 % de carga • la carga rápida, sobre todo con frío, cuando el litio se puede depositar sobre el grafito • descargas profundas, una y otra vez · capa SEI · Li+ · Li+ · Li+ · Li+ · Li+ · Li · nueva: 100 % · litio atrapado · Li+ · Li+ · Li · gastada: un 80 % · Muchos fabricantes dan una batería por gastada cuando guarda un 80 % de su primera carga. · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "b3-discharge",
+      "count": 1,
+      "weight": 403,
+      "board": {
+        "scene": "Baterías",
+        "steps": [
+          {
+            "id": "b1-cell",
+            "title": "Dentro de una celda de iones de litio",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b1-cell"
+            ],
+            "text": "Dentro de una batería de iones de litio · − · + · electrolito: una sal de litio en un disolvente · Dos electrodos empapados en un electrolito. El separador los mantiene apartados: los iones lo atraviesan, los electrones no. · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b2-charged",
+            "title": "Cargada: el litio espera en el grafito",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b2-charged"
+            ],
+            "text": "Dentro de una batería de iones de litio · − · + · electrolito: una sal de litio en un disolvente · Cargada: los iones de litio (Li+) están entre las capas de grafito. El óxido metálico tiene sitio para ellos. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b3-discharge",
+            "title": "Descarga: iones por dentro, electrones por fuera",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b3-discharge",
+              "agent/steps-es/01",
+              "agent/steps-es/02"
+            ],
+            "text": "Descarga: iones por dentro, electrones por fuera · corriente (I) · Móvil · electrones (e−) · − · + · electrolito: una sal de litio en un disolvente · Por dentro, los iones Li+ salen del grafito, cruzan el separador y se colocan en el óxido metálico. Por fuera, los electrones no pueden cruzar el separador, así que van por el cable y encienden el móvil por el camino. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · La corriente (I) se dibuja al revés: sale por +, pasa por el móvil y entra por −. Los electrones son negativos, así que se mueven en contra. · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b4-reactions",
+            "title": "Qué pasa en cada electrodo",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -40,
+              "y": 660,
+              "width": 960,
+              "height": 320
+            },
+            "layers": [
+              "demo/batteries-es/b4-reactions"
+            ],
+            "text": "Qué pasa en cada electrodo · Móvil · electrones (e−) · − · + · electrolito: una sal de litio en un disolvente · Por dentro, los iones Li+ salen del grafito, cruzan el separador y se colocan en el óxido metálico. Por fuera, los electrones no pueden cruzar el separador, así que van por el cable y encienden el móvil por el camino. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio · En el electrodo negativo, el litio suelta un electrón: · En el electrodo positivo, el óxido recoge el ion y el electrón: · Aquí, con óxido de cobalto. Otras celdas usan níquel, manganeso o fosfato de hierro: cambian los metales, pero el ir y venir del litio es el mismo."
+          },
+          {
+            "id": "b5-charge",
+            "title": "Carga: el cargador los devuelve",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b5-charge"
+            ],
+            "text": "Carga: el cargador los devuelve · Cargador · electrones (e−) · − · + · electrolito: una sal de litio en un disolvente · El cargador saca electrones del óxido metálico y los empuja hacia el grafito. Los iones Li+ los siguen de vuelta por el electrolito. Al cargar, las dos reacciones van al revés. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b6-energy",
+            "title": "Cuánta energía guarda",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b6-energy"
+            ],
+            "text": "Cuánta energía guarda · − · + · electrolito: una sal de litio en un disolvente · Cargada otra vez. La energía que guarda es la carga que puede mover por su voltaje: · Li+ · Li+ · Li+ · E energía, en vatios hora (Wh) Q carga, en amperios hora (Ah) V voltaje, en voltios (V) · Li+ · Li+ · Li+ · Una celda de iones de litio da unos 3,6–3,7 V (unos 3,2 V con fosfato de hierro). · Li+ · Li+ · Li+ · Una batería de móvil: 4 Ah × 3,85 V ≈ 15 Wh · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b7-ageing",
+            "title": "Envejecimiento: una capa que atrapa litio",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b7-ageing"
+            ],
+            "text": "Envejecimiento: una capa que atrapa litio · − · + · electrolito: una sal de litio en un disolvente · Desde la primera carga, una capa fina (la SEI) crece sobre el grafito. Lo protege, pero se queda con algo de litio para siempre. Con menos litio que mover, la celda guarda menos carga. · capa SEI · Li+ · Li+ · Li+ · Li+ · Li+ · Li · litio atrapado · Li+ · Li+ · Li · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b8-faster",
+            "title": "Qué la envejece más rápido",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b8-faster"
+            ],
+            "text": "Qué la envejece más rápido · − · + · electrolito: una sal de litio en un disolvente · Una celda envejece más rápido con: • el calor • mucho tiempo al 100 % de carga • la carga rápida, sobre todo con frío, cuando el litio se puede depositar sobre el grafito • descargas profundas, una y otra vez · capa SEI · Li+ · Li+ · Li+ · Li+ · Li+ · Li · nueva: 100 % · litio atrapado · Li+ · Li+ · Li · gastada: un 80 % · Muchos fabricantes dan una batería por gastada cuando guarda un 80 % de su primera carga. · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "b5-charge",
+      "count": 7,
+      "weight": 1034,
+      "board": {
+        "scene": "Baterías",
+        "steps": [
+          {
+            "id": "b1-cell",
+            "title": "Dentro de una celda de iones de litio",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b1-cell"
+            ],
+            "text": "Dentro de una batería de iones de litio · − · + · electrolito: una sal de litio en un disolvente · Dos electrodos empapados en un electrolito. El separador los mantiene apartados: los iones lo atraviesan, los electrones no. · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b2-charged",
+            "title": "Cargada: el litio espera en el grafito",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b2-charged"
+            ],
+            "text": "Dentro de una batería de iones de litio · − · + · electrolito: una sal de litio en un disolvente · Cargada: los iones de litio (Li+) están entre las capas de grafito. El óxido metálico tiene sitio para ellos. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b3-discharge",
+            "title": "Descarga: iones por dentro, electrones por fuera",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b3-discharge",
+              "agent/steps-es/01",
+              "agent/steps-es/02"
+            ],
+            "text": "Descarga: iones por dentro, electrones por fuera · corriente (I) · Móvil · electrones (e−) · − · + · electrolito: una sal de litio en un disolvente · Por dentro, los iones Li+ salen del grafito, cruzan el separador y se colocan en el óxido metálico. Por fuera, los electrones no pueden cruzar el separador, así que van por el cable y encienden el móvil por el camino. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · La corriente (I) se dibuja al revés: sale por +, pasa por el móvil y entra por −. Los electrones son negativos, así que se mueven en contra. · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b4-reactions",
+            "title": "Qué pasa en cada electrodo",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -40,
+              "y": 660,
+              "width": 960,
+              "height": 320
+            },
+            "layers": [
+              "demo/batteries-es/b4-reactions"
+            ],
+            "text": "Qué pasa en cada electrodo · Móvil · electrones (e−) · − · + · electrolito: una sal de litio en un disolvente · Por dentro, los iones Li+ salen del grafito, cruzan el separador y se colocan en el óxido metálico. Por fuera, los electrones no pueden cruzar el separador, así que van por el cable y encienden el móvil por el camino. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio · En el electrodo negativo, el litio suelta un electrón: · En el electrodo positivo, el óxido recoge el ion y el electrón: · Aquí, con óxido de cobalto. Otras celdas usan níquel, manganeso o fosfato de hierro: cambian los metales, pero el ir y venir del litio es el mismo."
+          },
+          {
+            "id": "b5-charge",
+            "title": "Carga: el cargador los devuelve",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b5-charge",
+              "agent/steps-es/03"
+            ],
+            "text": "Carga: el cargador los devuelve · corriente (I) · Cargador · electrones (e−) · − · + · electrolito: una sal de litio en un disolvente · El cargador saca electrones del óxido metálico y los empuja hacia el grafito. Los iones Li+ los siguen de vuelta por el electrolito. Al cargar, las dos reacciones van al revés. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b6-energy",
+            "title": "Cuánta energía guarda",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b6-energy"
+            ],
+            "text": "Cuánta energía guarda · − · + · electrolito: una sal de litio en un disolvente · Cargada otra vez. La energía que guarda es la carga que puede mover por su voltaje: · Li+ · Li+ · Li+ · E energía, en vatios hora (Wh) Q carga, en amperios hora (Ah) V voltaje, en voltios (V) · Li+ · Li+ · Li+ · Una celda de iones de litio da unos 3,6–3,7 V (unos 3,2 V con fosfato de hierro). · Li+ · Li+ · Li+ · Una batería de móvil: 4 Ah × 3,85 V ≈ 15 Wh · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b7-ageing",
+            "title": "Envejecimiento: una capa que atrapa litio",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b7-ageing"
+            ],
+            "text": "Envejecimiento: una capa que atrapa litio · − · + · electrolito: una sal de litio en un disolvente · Desde la primera carga, una capa fina (la SEI) crece sobre el grafito. Lo protege, pero se queda con algo de litio para siempre. Con menos litio que mover, la celda guarda menos carga. · capa SEI · Li+ · Li+ · Li+ · Li+ · Li+ · Li · litio atrapado · Li+ · Li+ · Li · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b8-faster",
+            "title": "Qué la envejece más rápido",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b8-faster"
+            ],
+            "text": "Qué la envejece más rápido · − · + · electrolito: una sal de litio en un disolvente · Una celda envejece más rápido con: • el calor • mucho tiempo al 100 % de carga • la carga rápida, sobre todo con frío, cuando el litio se puede depositar sobre el grafito • descargas profundas, una y otra vez · capa SEI · Li+ · Li+ · Li+ · Li+ · Li+ · Li · nueva: 100 % · litio atrapado · Li+ · Li+ · Li · gastada: un 80 % · Muchos fabricantes dan una batería por gastada cuando guarda un 80 % de su primera carga. · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "b5-charge",
+      "count": 1,
+      "weight": 331,
+      "board": {
+        "scene": "Baterías",
+        "steps": [
+          {
+            "id": "b1-cell",
+            "title": "Dentro de una celda de iones de litio",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b1-cell"
+            ],
+            "text": "Dentro de una batería de iones de litio · − · + · electrolito: una sal de litio en un disolvente · Dos electrodos empapados en un electrolito. El separador los mantiene apartados: los iones lo atraviesan, los electrones no. · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b2-charged",
+            "title": "Cargada: el litio espera en el grafito",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b2-charged"
+            ],
+            "text": "Dentro de una batería de iones de litio · − · + · electrolito: una sal de litio en un disolvente · Cargada: los iones de litio (Li+) están entre las capas de grafito. El óxido metálico tiene sitio para ellos. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b3-discharge",
+            "title": "Descarga: iones por dentro, electrones por fuera",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b3-discharge",
+              "agent/steps-es/01",
+              "agent/steps-es/02"
+            ],
+            "text": "Descarga: iones por dentro, electrones por fuera · corriente (I) · Móvil · electrones (e−) · − · + · electrolito: una sal de litio en un disolvente · Por dentro, los iones Li+ salen del grafito, cruzan el separador y se colocan en el óxido metálico. Por fuera, los electrones no pueden cruzar el separador, así que van por el cable y encienden el móvil por el camino. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · La corriente (I) se dibuja al revés: sale por +, pasa por el móvil y entra por −. Los electrones son negativos, así que se mueven en contra. · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b4-reactions",
+            "title": "Qué pasa en cada electrodo",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -40,
+              "y": 660,
+              "width": 960,
+              "height": 320
+            },
+            "layers": [
+              "demo/batteries-es/b4-reactions"
+            ],
+            "text": "Qué pasa en cada electrodo · Móvil · electrones (e−) · − · + · electrolito: una sal de litio en un disolvente · Por dentro, los iones Li+ salen del grafito, cruzan el separador y se colocan en el óxido metálico. Por fuera, los electrones no pueden cruzar el separador, así que van por el cable y encienden el móvil por el camino. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio · En el electrodo negativo, el litio suelta un electrón: · En el electrodo positivo, el óxido recoge el ion y el electrón: · Aquí, con óxido de cobalto. Otras celdas usan níquel, manganeso o fosfato de hierro: cambian los metales, pero el ir y venir del litio es el mismo."
+          },
+          {
+            "id": "b5-charge",
+            "title": "Carga: el cargador los devuelve",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b5-charge",
+              "agent/steps-es/03",
+              "agent/steps-es/04"
+            ],
+            "text": "Carga: el cargador los devuelve · corriente (I) · Cargador · electrones (e−) · − · + · electrolito: una sal de litio en un disolvente · El cargador saca electrones del óxido metálico y los empuja hacia el grafito. Los iones Li+ los siguen de vuelta por el electrolito. Al cargar, las dos reacciones van al revés. · Li+ · Li+ · Li+ · La corriente (I) va al revés: el cargador la mete por + y la saca por −. · Li+ · Li+ · Li+ · Li+ · Li+ · Li+ · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b6-energy",
+            "title": "Cuánta energía guarda",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b6-energy"
+            ],
+            "text": "Cuánta energía guarda · − · + · electrolito: una sal de litio en un disolvente · Cargada otra vez. La energía que guarda es la carga que puede mover por su voltaje: · Li+ · Li+ · Li+ · E energía, en vatios hora (Wh) Q carga, en amperios hora (Ah) V voltaje, en voltios (V) · Li+ · Li+ · Li+ · Una celda de iones de litio da unos 3,6–3,7 V (unos 3,2 V con fosfato de hierro). · Li+ · Li+ · Li+ · Una batería de móvil: 4 Ah × 3,85 V ≈ 15 Wh · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b7-ageing",
+            "title": "Envejecimiento: una capa que atrapa litio",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b7-ageing"
+            ],
+            "text": "Envejecimiento: una capa que atrapa litio · − · + · electrolito: una sal de litio en un disolvente · Desde la primera carga, una capa fina (la SEI) crece sobre el grafito. Lo protege, pero se queda con algo de litio para siempre. Con menos litio que mover, la celda guarda menos carga. · capa SEI · Li+ · Li+ · Li+ · Li+ · Li+ · Li · litio atrapado · Li+ · Li+ · Li · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          },
+          {
+            "id": "b8-faster",
+            "title": "Qué la envejece más rápido",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -24,
+              "y": -274,
+              "width": 1442,
+              "height": 955
+            },
+            "layers": [
+              "demo/batteries-es/b8-faster"
+            ],
+            "text": "Qué la envejece más rápido · − · + · electrolito: una sal de litio en un disolvente · Una celda envejece más rápido con: • el calor • mucho tiempo al 100 % de carga • la carga rápida, sobre todo con frío, cuando el litio se puede depositar sobre el grafito • descargas profundas, una y otra vez · capa SEI · Li+ · Li+ · Li+ · Li+ · Li+ · Li · nueva: 100 % · litio atrapado · Li+ · Li+ · Li · gastada: un 80 % · Muchos fabricantes dan una batería por gastada cuando guarda un 80 % de su primera carga. · Electrodo negativo grafito sobre lámina de cobre · Separador · Electrodo positivo óxido metálico sobre lámina de aluminio"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "description": "How the Spanish agent demo turned the photo public/agent/files/boceto-einthoven.jpg into the scene in agent/leads-es: every board tool call, in order, with its arguments, as Paso's MCP server (apps/mcp) received it.",
+  "setup": {
+    "method": "POST",
+    "path": "/api/projects",
+    "body": {
+      "id": "leads-es",
+      "name": "Derivaciones del ECG"
+    },
+    "note": "The project was made through the service API first; the board tools add scenes to an existing project."
+  },
+  "revisions": "Each call that changes a step takes the step's revision. In this record it is always the revision returned by an earlier call (result.revision) on the same step, or read by an earlier read_scene, so a replay must pass the revision its own earlier call returned instead of the recorded one.",
+  "calls": [
+    {
+      "tool": "create_scene",
+      "arguments": {
+        "projectId": "leads-es",
+        "name": "Triángulo de Einthoven",
+        "id": "triangle"
+      },
+      "result": {
+        "revision": "3870e3f312d272f9a471af148a479fcc87529f4b4356eddd80d6adfa943202a2"
+      }
+    },
+    {
+      "tool": "create_step",
+      "arguments": {
+        "projectId": "leads-es",
+        "sceneId": "triangle",
+        "id": "t1-electrodes",
+        "title": "Tres electrodos"
+      },
+      "result": {
+        "revision": "4ee3cf14aac192f6bdfd727ef8c9d810b90494fee735f5627866c242ee44186f"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "leads-es",
+        "sceneId": "triangle",
+        "stepId": "t1-electrodes",
+        "elements": [
+          {
+            "type": "text",
+            "id": "title",
+            "x": 0,
+            "y": -120,
+            "text": "Triángulo de Einthoven",
+            "fontSize": 36,
+            "strokeColor": "#1e1e1e"
+          },
+          {
+            "type": "ellipse",
+            "id": "ra",
+            "x": 0,
+            "y": 0,
+            "width": 76,
+            "height": 76,
+            "label": "BD",
+            "fontSize": 22,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#ffffff"
+          },
+          {
+            "type": "ellipse",
+            "id": "la",
+            "x": 600,
+            "y": 0,
+            "width": 76,
+            "height": 76,
+            "label": "BI",
+            "fontSize": 22,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#ffffff"
+          },
+          {
+            "type": "ellipse",
+            "id": "ll",
+            "x": 300,
+            "y": 520,
+            "width": 76,
+            "height": 76,
+            "label": "PI",
+            "fontSize": 22,
+            "strokeColor": "#1e1e1e",
+            "backgroundColor": "#ffffff"
+          },
+          {
+            "type": "ellipse",
+            "id": "heart",
+            "x": 290,
+            "y": 170,
+            "width": 96,
+            "height": 80,
+            "label": "corazón",
+            "fontSize": 20,
+            "strokeColor": "#c2255c",
+            "backgroundColor": "#ffdeeb"
+          },
+          {
+            "type": "text",
+            "id": "raLbl",
+            "x": -150,
+            "y": 26,
+            "text": "brazo derecho",
+            "fontSize": 20,
+            "strokeColor": "#495057"
+          },
+          {
+            "type": "text",
+            "id": "laLbl",
+            "x": 690,
+            "y": 26,
+            "text": "brazo izquierdo",
+            "fontSize": 20,
+            "strokeColor": "#495057"
+          },
+          {
+            "type": "text",
+            "id": "llLbl",
+            "x": 272,
+            "y": 606,
+            "text": "pierna izquierda",
+            "fontSize": 20,
+            "strokeColor": "#495057"
+          },
+          {
+            "type": "text",
+            "id": "note",
+            "x": 872,
+            "y": 0,
+            "fontSize": 22,
+            "strokeColor": "#1e1e1e",
+            "text": "Tres electrodos en las extremidades,\nlejos del corazón. Juntos forman\nun triángulo a su alrededor."
+          }
+        ],
+        "revision": "4ee3cf14aac192f6bdfd727ef8c9d810b90494fee735f5627866c242ee44186f"
+      },
+      "result": {
+        "revision": "9ce7bc012d39221fa352ec91a5e087d377b54424143f89b8f6c13cd750cae50a"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "leads-es",
+        "sceneId": "triangle",
+        "stepId": "t1-electrodes",
+        "id": "t2-lead-i",
+        "title": "Derivación I: del brazo derecho al izquierdo",
+        "revision": "9ce7bc012d39221fa352ec91a5e087d377b54424143f89b8f6c13cd750cae50a"
+      },
+      "result": {
+        "revision": "caad14f700fc0f0073b4630f29e1d4096d41d995898ae4ddb491a09f5bfd0c1a"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "leads-es",
+        "sceneId": "triangle",
+        "stepId": "t2-lead-i",
+        "elements": [
+          {
+            "type": "arrow",
+            "id": "leadI",
+            "fromId": "ra",
+            "toId": "la",
+            "strokeColor": "#1971c2",
+            "strokeWidth": 4
+          },
+          {
+            "type": "text",
+            "id": "leadILbl",
+            "x": 326,
+            "y": -2,
+            "text": "I",
+            "fontSize": 32,
+            "strokeColor": "#1971c2"
+          }
+        ],
+        "revision": "caad14f700fc0f0073b4630f29e1d4096d41d995898ae4ddb491a09f5bfd0c1a"
+      },
+      "result": {
+        "revision": "8253f7b16e40d7076e3fff8ab2f0135c6e3ec349f0d3770f10145d95aedac1b5"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "leads-es",
+        "sceneId": "triangle",
+        "stepId": "t2-lead-i",
+        "elements": [
+          {
+            "id": "note",
+            "text": "Una derivación compara dos electrodos.\nDerivación I: de BD (−) a BI (+).\nUna onda que avanza hacia BI\nse ve como un bulto hacia arriba."
+          }
+        ],
+        "revision": "8253f7b16e40d7076e3fff8ab2f0135c6e3ec349f0d3770f10145d95aedac1b5"
+      },
+      "result": {
+        "revision": "7fec6341976910c925cc22d4640fb9c69020d3230f423ed2c9aa58cdc8607545"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "leads-es",
+        "sceneId": "triangle",
+        "stepId": "t2-lead-i",
+        "id": "t3-lead-ii",
+        "title": "Derivación II: del brazo derecho a la pierna izquierda",
+        "revision": "7fec6341976910c925cc22d4640fb9c69020d3230f423ed2c9aa58cdc8607545"
+      },
+      "result": {
+        "revision": "ce8459743a8064d8aae1244171692241069e260aede776e071e7a9e30dc42aef"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "leads-es",
+        "sceneId": "triangle",
+        "stepId": "t3-lead-ii",
+        "elements": [
+          {
+            "id": "leadI",
+            "strokeWidth": 2,
+            "opacity": 40
+          },
+          {
+            "id": "leadILbl",
+            "opacity": 40
+          }
+        ],
+        "revision": "ce8459743a8064d8aae1244171692241069e260aede776e071e7a9e30dc42aef"
+      },
+      "result": {
+        "revision": "92e45c45f004ebcc63e2bc6381549dfde818b5be68dc4f6f8d1d9f603a642cfb"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "leads-es",
+        "sceneId": "triangle",
+        "stepId": "t3-lead-ii",
+        "elements": [
+          {
+            "type": "arrow",
+            "id": "leadII",
+            "fromId": "ra",
+            "toId": "ll",
+            "strokeColor": "#e8590c",
+            "strokeWidth": 4
+          },
+          {
+            "type": "text",
+            "id": "leadIILbl",
+            "x": 108,
+            "y": 300,
+            "text": "II",
+            "fontSize": 32,
+            "strokeColor": "#e8590c"
+          }
+        ],
+        "revision": "92e45c45f004ebcc63e2bc6381549dfde818b5be68dc4f6f8d1d9f603a642cfb"
+      },
+      "result": {
+        "revision": "49cd15be7b259308ec4978aae7e4d1f1ea8fd5b57cf545a76c5066a40bd2f96b"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "leads-es",
+        "sceneId": "triangle",
+        "stepId": "t3-lead-ii",
+        "elements": [
+          {
+            "id": "note",
+            "text": "Derivación II: de BD (−) a PI (+).\nSigue el cableado del propio\ncorazón, así que muestra las ondas\nP, QRS y T más claras."
+          }
+        ],
+        "revision": "49cd15be7b259308ec4978aae7e4d1f1ea8fd5b57cf545a76c5066a40bd2f96b"
+      },
+      "result": {
+        "revision": "b45d5cc17406756d35ba6d061653ee106a2a02f5a05566f543fc358c0ded97e6"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "leads-es",
+        "sceneId": "triangle",
+        "stepId": "t3-lead-ii",
+        "id": "t4-lead-iii",
+        "title": "Derivación III: del brazo izquierdo a la pierna izquierda",
+        "revision": "b45d5cc17406756d35ba6d061653ee106a2a02f5a05566f543fc358c0ded97e6"
+      },
+      "result": {
+        "revision": "b21bda10b0625985046434d5c723bc267b0429a5d8c3a165f4f2b873e3ac1d3d"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "leads-es",
+        "sceneId": "triangle",
+        "stepId": "t4-lead-iii",
+        "elements": [
+          {
+            "id": "leadII",
+            "strokeWidth": 2,
+            "opacity": 40
+          },
+          {
+            "id": "leadIILbl",
+            "opacity": 40
+          }
+        ],
+        "revision": "b21bda10b0625985046434d5c723bc267b0429a5d8c3a165f4f2b873e3ac1d3d"
+      },
+      "result": {
+        "revision": "a643d04596df3f7ca16c060e12c6f9e482951db0b0c02977dc6ad53bf5a3c234"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "leads-es",
+        "sceneId": "triangle",
+        "stepId": "t4-lead-iii",
+        "elements": [
+          {
+            "type": "arrow",
+            "id": "leadIII",
+            "fromId": "la",
+            "toId": "ll",
+            "strokeColor": "#2f9e44",
+            "strokeWidth": 4
+          },
+          {
+            "type": "text",
+            "id": "leadIIILbl",
+            "x": 528,
+            "y": 300,
+            "text": "III",
+            "fontSize": 32,
+            "strokeColor": "#2f9e44"
+          }
+        ],
+        "revision": "a643d04596df3f7ca16c060e12c6f9e482951db0b0c02977dc6ad53bf5a3c234"
+      },
+      "result": {
+        "revision": "bee289a205608d1872161d3b5089bd16a81168686178455fdfe763d67a60ead5"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "leads-es",
+        "sceneId": "triangle",
+        "stepId": "t4-lead-iii",
+        "elements": [
+          {
+            "id": "note",
+            "text": "Derivación III: de BI (−) a PI (+).\nLas tres derivaciones miran el mismo\nlatido desde tres lados."
+          }
+        ],
+        "revision": "bee289a205608d1872161d3b5089bd16a81168686178455fdfe763d67a60ead5"
+      },
+      "result": {
+        "revision": "032f1a33d98bbc03b1f61e3734abe88ca750342c785cbfa8ee2314a11b2ac420"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "leads-es",
+        "sceneId": "triangle",
+        "stepId": "t4-lead-iii",
+        "id": "t5-law",
+        "title": "Ley de Einthoven",
+        "revision": "032f1a33d98bbc03b1f61e3734abe88ca750342c785cbfa8ee2314a11b2ac420"
+      },
+      "result": {
+        "revision": "315cc607173b84edec60b3dcd6975314c4f0e9e5ace5cf2bf58828439afe7d15"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "leads-es",
+        "sceneId": "triangle",
+        "stepId": "t5-law",
+        "elements": [
+          {
+            "id": "leadI",
+            "strokeWidth": 4,
+            "opacity": 100
+          },
+          {
+            "id": "leadILbl",
+            "opacity": 100
+          },
+          {
+            "id": "leadII",
+            "strokeWidth": 4,
+            "opacity": 100
+          },
+          {
+            "id": "leadIILbl",
+            "opacity": 100
+          },
+          {
+            "id": "note",
+            "text": "Al dar la vuelta al triángulo, los\nvoltajes tienen que cuadrar. En cada\nmomento del latido:"
+          }
+        ],
+        "revision": "315cc607173b84edec60b3dcd6975314c4f0e9e5ace5cf2bf58828439afe7d15"
+      },
+      "result": {
+        "revision": "8613e1b1d4bc0985fc04fe09ddff8580a58db42371cac2476ef8bf7a198e782c"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "leads-es",
+        "sceneId": "triangle",
+        "stepId": "t5-law",
+        "elements": [
+          {
+            "type": "formula",
+            "id": "law",
+            "x": 872,
+            "y": 130,
+            "latex": "\\mathrm{II} = \\mathrm{I} + \\mathrm{III}",
+            "size": 44
+          },
+          {
+            "type": "text",
+            "id": "lawNote",
+            "x": 872,
+            "y": 220,
+            "fontSize": 20,
+            "strokeColor": "#495057",
+            "text": "Así que con dos derivaciones\nbasta para calcular la tercera."
+          }
+        ],
+        "revision": "8613e1b1d4bc0985fc04fe09ddff8580a58db42371cac2476ef8bf7a198e782c"
+      },
+      "result": {
+        "revision": "c9dac8eb3f2c75745d08abca575276c87c1a9a0034dd2c56e23d83d3a4ed4bbc"
+      }
+    }
+  ]
+}
