@@ -106,6 +106,56 @@ describe('the agent demo, shown whole (reduced motion)', () => {
   });
 });
 
+describe('the agent demo in Spanish', () => {
+  it('plays the Spanish run, in Spanish words, from the Spanish drawings', async () => {
+    const demo = mountAgentDemo($('[data-agent-demo]'), '/paso/', { lang: 'es', reducedMotion: () => true });
+    await demo.ready;
+    expect($('[data-agent-request]').textContent).toBe('Explica paso a paso cómo lee un ECG el corazón.');
+    expect($('[data-agent-target]').textContent).toBe('Todo el proyecto');
+    $<HTMLButtonElement>('[data-agent-send]').click();
+    expect($('[data-board-scene]').textContent).toBe('ECG');
+    expect($('.work li')?.textContent).toBe('Ha creado una escenacreate_scene');
+    expect($('.run-end').textContent).toMatch(/\d\d:\d\d · 9 cambios/);
+    for (const image of $$('[data-board-stage] img')) expect(image.getAttribute('src')).toMatch(/^\/paso\/(agent\/scratch-es|demo\/ecg-es)\//);
+    [...$('[data-agent-log]').querySelectorAll('button')].find((button) => button.textContent === 'Deshacer ejecución')!.click();
+    expect($$('[data-undo-lines] li').map((line) => line.textContent)).toEqual(['Se borran 8 pasos que creó el agente.', 'Se borra una escena que creó el agente.']);
+  });
+
+  it('starts the request over in the other language, on the same option', async () => {
+    const demo = mountAgentDemo($('[data-agent-demo]'), '/paso/', { reducedMotion: () => true });
+    await demo.ready;
+    await pick('steps');
+    $<HTMLButtonElement>('[data-agent-send]').click();
+    expect(demo.state()).toMatchObject({ run: 'done', lang: 'en' });
+    await demo.setLang('es');
+    expect(demo.state()).toMatchObject({ scenario: 'steps', lang: 'es', run: undefined });
+    expect($('[data-agent-log]').children).toHaveLength(0);
+    expect($('[data-agent-target]').textContent).toBe('01Baterías');
+    expect($$('[data-agent-attachments] .attachment__title').map((chip) => chip.textContent)).toEqual(['Descarga: iones por dentro, electrones por fuera', 'Carga: el cargador los devuelve']);
+    expect(tabs()).toHaveLength(8);
+    expect(tabs()[0].getAttribute('aria-label')).toBe('Paso 1: Dentro de una celda de iones de litio');
+    expect($<HTMLButtonElement>('[data-agent-send]').getAttribute('aria-label')).toBe('Enviar');
+    await demo.setLang('en');
+    expect($('[data-agent-target]').textContent).toBe('01Batteries');
+  });
+
+  it('stops a run on screen when the language changes', async () => {
+    vi.useFakeTimers();
+    const demo = mountAgentDemo($('[data-agent-demo]'), '/paso/', { reducedMotion: () => false });
+    await demo.ready;
+    $<HTMLButtonElement>('[data-agent-send]').click();
+    await vi.advanceTimersByTimeAsync(5_000);
+    expect(demo.state().run).toBe('running');
+    await demo.setLang('es');
+    expect($('[data-board-pill]').hidden).toBe(true);
+    expect($$('input[name="agent-request"]').every((radio) => !(radio as HTMLInputElement).disabled)).toBe(true);
+    await vi.advanceTimersByTimeAsync(40_000);
+    // Nothing from the old run lands afterwards.
+    expect($('[data-agent-log]').children).toHaveLength(0);
+    expect(tabs()).toHaveLength(0);
+  });
+});
+
 describe('the agent demo at the pace of a run', () => {
   it('thinks, calls its tools one by one, lands each change, and can be played again', async () => {
     vi.useFakeTimers();

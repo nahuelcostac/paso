@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "model-vs-agent-es",
+  "name": "Modelo vs agente",
+  "icon": "bot",
+  "createdAt": "2026-12-04T12:00:00.000Z",
+  "updatedAt": "2026-12-04T12:00:00.052Z",
+  "sceneIds": [
+    "79e7327e-a806-4cf4-8c7f-d42a138e938b"
+  ]
+}

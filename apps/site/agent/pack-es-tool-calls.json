@@ -1,0 +1,1011 @@
+{
+  "description": "How the Spanish agent demo turned the handout public/agent/files/packs-de-baterias.pdf into the scene in agent/pack-es: every board tool call, in order, with its arguments, as Paso's MCP server (apps/mcp) received it.",
+  "setup": {
+    "method": "POST",
+    "path": "/api/projects",
+    "body": {
+      "id": "pack-es",
+      "name": "Packs de baterías"
+    },
+    "note": "The project was made through the service API first; the board tools add scenes to an existing project."
+  },
+  "revisions": "Each call that changes a step takes the step's revision. In this record it is always the revision returned by an earlier call (result.revision) on the same step, or read by an earlier read_scene, so a replay must pass the revision its own earlier call returned instead of the recorded one.",
+  "calls": [
+    {
+      "tool": "create_scene",
+      "arguments": {
+        "projectId": "pack-es",
+        "name": "Packs de baterías",
+        "id": "cells"
+      },
+      "result": {
+        "revision": "d21ef0295383a76318f45e665cbf303031943d29ff954ba298e50d2c407644ba"
+      }
+    },
+    {
+      "tool": "create_step",
+      "arguments": {
+        "projectId": "pack-es",
+        "sceneId": "cells",
+        "id": "p1-cell",
+        "title": "Una celda"
+      },
+      "result": {
+        "revision": "3f7525f0b6baf1ea9e186f7e9b2708310bb20e64f290fc18ba7084ef54635bea"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "pack-es",
+        "sceneId": "cells",
+        "stepId": "p1-cell",
+        "elements": [
+          {
+            "type": "text",
+            "id": "title",
+            "x": 0,
+            "y": -90,
+            "text": "Cómo se monta un pack de baterías",
+            "fontSize": 36,
+            "strokeColor": "#1e1e1e"
+          },
+          {
+            "type": "rectangle",
+            "id": "cA",
+            "x": 0,
+            "y": 60,
+            "width": 150,
+            "height": 64,
+            "label": "3,6 V · 3 Ah",
+            "fontSize": 18,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "cACap",
+            "x": 150,
+            "y": 80,
+            "width": 12,
+            "height": 24,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#2f9e44"
+          },
+          {
+            "type": "text",
+            "id": "minus",
+            "x": -26,
+            "y": 74,
+            "text": "−",
+            "fontSize": 28,
+            "strokeColor": "#1e1e1e"
+          },
+          {
+            "type": "text",
+            "id": "plus",
+            "x": 170,
+            "y": 74,
+            "text": "+",
+            "fontSize": 28,
+            "strokeColor": "#1e1e1e"
+          },
+          {
+            "type": "text",
+            "id": "info",
+            "x": 560,
+            "y": 40,
+            "fontSize": 24,
+            "strokeColor": "#1e1e1e",
+            "text": "Una celda de iones de litio:\n3,6 V y 3 Ah.\n\nLa energía que guarda es\nvoltaje × capacidad:\n3,6 V × 3 Ah = 10,8 Wh"
+          }
+        ],
+        "revision": "3f7525f0b6baf1ea9e186f7e9b2708310bb20e64f290fc18ba7084ef54635bea"
+      },
+      "result": {
+        "revision": "38aa392283295791a41172673542dd1102d96a46495248f2d44fc2d78a5d336a"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "pack-es",
+        "sceneId": "cells",
+        "stepId": "p1-cell",
+        "id": "p2-series",
+        "title": "En serie, los voltajes se suman",
+        "revision": "38aa392283295791a41172673542dd1102d96a46495248f2d44fc2d78a5d336a"
+      },
+      "result": {
+        "revision": "5273252234f500f9d03d3f6a42327cdf1a42b26f683e5b297b8cceecf9d5a0f7"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "pack-es",
+        "sceneId": "cells",
+        "stepId": "p2-series",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "cB",
+            "x": 162,
+            "y": 60,
+            "width": 150,
+            "height": 64,
+            "label": "3,6 V · 3 Ah",
+            "fontSize": 18,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "cBCap",
+            "x": 312,
+            "y": 80,
+            "width": 12,
+            "height": 24,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#2f9e44"
+          },
+          {
+            "type": "text",
+            "id": "sumV",
+            "x": 40,
+            "y": 150,
+            "text": "3,6 V + 3,6 V = 7,2 V",
+            "fontSize": 22,
+            "strokeColor": "#1971c2"
+          }
+        ],
+        "revision": "5273252234f500f9d03d3f6a42327cdf1a42b26f683e5b297b8cceecf9d5a0f7"
+      },
+      "result": {
+        "revision": "c14b6d96d4da824c9fea408ccdb827b71061862a77d507d80213782540cc3ee7"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "pack-es",
+        "sceneId": "cells",
+        "stepId": "p2-series",
+        "elements": [
+          {
+            "id": "plus",
+            "x": 332
+          },
+          {
+            "id": "info",
+            "text": "Dos celdas en serie (2S):\nel + de una toca\nel − de la siguiente.\n\n7,2 V y siguen 3 Ah:\n21,6 Wh"
+          }
+        ],
+        "revision": "c14b6d96d4da824c9fea408ccdb827b71061862a77d507d80213782540cc3ee7"
+      },
+      "result": {
+        "revision": "0854297b4eb1ee4196684a511ef8db40889d4579218feda9fcea76ed56d9b841"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "pack-es",
+        "sceneId": "cells",
+        "stepId": "p1-cell",
+        "id": "p3-parallel",
+        "title": "En paralelo, las capacidades se suman",
+        "revision": "38aa392283295791a41172673542dd1102d96a46495248f2d44fc2d78a5d336a"
+      },
+      "result": {
+        "revision": "da6eb483a1b07fc462c2f09d3f348d82840f61d67fd02c408db9f20371adaf8e"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "pack-es",
+        "sceneId": "cells",
+        "stepId": "p3-parallel",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "cC",
+            "x": 0,
+            "y": 190,
+            "width": 150,
+            "height": 64,
+            "label": "3,6 V · 3 Ah",
+            "fontSize": 18,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "cCCap",
+            "x": 150,
+            "y": 210,
+            "width": 12,
+            "height": 24,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#2f9e44"
+          },
+          {
+            "type": "rectangle",
+            "id": "wL",
+            "x": -40,
+            "y": 90,
+            "width": 3,
+            "height": 133,
+            "strokeColor": "#495057",
+            "backgroundColor": "#495057",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "wLa",
+            "x": -40,
+            "y": 90,
+            "width": 40,
+            "height": 3,
+            "strokeColor": "#495057",
+            "backgroundColor": "#495057",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "wLc",
+            "x": -40,
+            "y": 220,
+            "width": 40,
+            "height": 3,
+            "strokeColor": "#495057",
+            "backgroundColor": "#495057",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "wR",
+            "x": 196,
+            "y": 90,
+            "width": 3,
+            "height": 133,
+            "strokeColor": "#495057",
+            "backgroundColor": "#495057",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "wRa",
+            "x": 162,
+            "y": 90,
+            "width": 37,
+            "height": 3,
+            "strokeColor": "#495057",
+            "backgroundColor": "#495057",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "wRc",
+            "x": 162,
+            "y": 220,
+            "width": 37,
+            "height": 3,
+            "strokeColor": "#495057",
+            "backgroundColor": "#495057",
+            "strokeWidth": 1
+          },
+          {
+            "type": "text",
+            "id": "sumQ",
+            "x": 0,
+            "y": 280,
+            "text": "3 Ah + 3 Ah = 6 Ah",
+            "fontSize": 22,
+            "strokeColor": "#1971c2"
+          }
+        ],
+        "revision": "da6eb483a1b07fc462c2f09d3f348d82840f61d67fd02c408db9f20371adaf8e"
+      },
+      "result": {
+        "revision": "4c94af209f7c0ddd842eea58310418431c0eca77d3a60de5c160884c091215f6"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "pack-es",
+        "sceneId": "cells",
+        "stepId": "p3-parallel",
+        "elements": [
+          {
+            "id": "minus",
+            "x": -72,
+            "y": 136
+          },
+          {
+            "id": "plus",
+            "x": 212,
+            "y": 136
+          },
+          {
+            "id": "info",
+            "text": "Dos celdas en paralelo (2P):\ntodos los + juntos,\ntodos los − juntos.\n\nSiguen 3,6 V, pero 6 Ah:\n21,6 Wh"
+          }
+        ],
+        "revision": "4c94af209f7c0ddd842eea58310418431c0eca77d3a60de5c160884c091215f6"
+      },
+      "result": {
+        "revision": "99bed0f823ffd4d25c9149ebb596f9c06c1f7885bdbdba94e2a38d3059e17878"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "pack-es",
+        "sceneId": "cells",
+        "stepId": "p2-series",
+        "id": "p4-both",
+        "title": "Las dos cosas a la vez: 2S2P",
+        "revision": "0854297b4eb1ee4196684a511ef8db40889d4579218feda9fcea76ed56d9b841"
+      },
+      "result": {
+        "revision": "c0cff23f2c99ab19908eb1a1c396bdeb7af99886571a8437822a7cbbea572262"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "pack-es",
+        "sceneId": "cells",
+        "stepId": "p4-both",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "cC",
+            "x": 0,
+            "y": 190,
+            "width": 150,
+            "height": 64,
+            "label": "3,6 V · 3 Ah",
+            "fontSize": 18,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "cCCap",
+            "x": 150,
+            "y": 210,
+            "width": 12,
+            "height": 24,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#2f9e44"
+          },
+          {
+            "type": "rectangle",
+            "id": "cD",
+            "x": 162,
+            "y": 190,
+            "width": 150,
+            "height": 64,
+            "label": "3,6 V · 3 Ah",
+            "fontSize": 18,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "cDCap",
+            "x": 312,
+            "y": 210,
+            "width": 12,
+            "height": 24,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#2f9e44"
+          },
+          {
+            "type": "rectangle",
+            "id": "wL",
+            "x": -40,
+            "y": 90,
+            "width": 3,
+            "height": 133,
+            "strokeColor": "#495057",
+            "backgroundColor": "#495057",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "wLa",
+            "x": -40,
+            "y": 90,
+            "width": 40,
+            "height": 3,
+            "strokeColor": "#495057",
+            "backgroundColor": "#495057",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "wLc",
+            "x": -40,
+            "y": 220,
+            "width": 40,
+            "height": 3,
+            "strokeColor": "#495057",
+            "backgroundColor": "#495057",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "wR",
+            "x": 358,
+            "y": 90,
+            "width": 3,
+            "height": 133,
+            "strokeColor": "#495057",
+            "backgroundColor": "#495057",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "wRa",
+            "x": 324,
+            "y": 90,
+            "width": 37,
+            "height": 3,
+            "strokeColor": "#495057",
+            "backgroundColor": "#495057",
+            "strokeWidth": 1
+          },
+          {
+            "type": "rectangle",
+            "id": "wRc",
+            "x": 324,
+            "y": 220,
+            "width": 37,
+            "height": 3,
+            "strokeColor": "#495057",
+            "backgroundColor": "#495057",
+            "strokeWidth": 1
+          }
+        ],
+        "revision": "c0cff23f2c99ab19908eb1a1c396bdeb7af99886571a8437822a7cbbea572262"
+      },
+      "result": {
+        "revision": "79757d0c206b87d71b507ac35e2384e586e8517833bb3f23d295d29e2ed2008e"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "pack-es",
+        "sceneId": "cells",
+        "stepId": "p4-both",
+        "elements": [
+          {
+            "id": "minus",
+            "x": -72,
+            "y": 136
+          },
+          {
+            "id": "plus",
+            "x": 374,
+            "y": 136
+          },
+          {
+            "id": "sumV",
+            "x": 0,
+            "y": 280,
+            "text": "2 en serie: 7,2 V\n2 en paralelo: 6 Ah"
+          },
+          {
+            "id": "info",
+            "text": "Dos parejas en paralelo,\ncada pareja en serie (2S2P).\n\n7,2 V y 6 Ah:\n43,2 Wh"
+          }
+        ],
+        "revision": "79757d0c206b87d71b507ac35e2384e586e8517833bb3f23d295d29e2ed2008e"
+      },
+      "result": {
+        "revision": "c6c6605b7462feea23cb266dbbf88ad3cb5ed769169ba325328e2c58687f4f63"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "pack-es",
+        "sceneId": "cells",
+        "stepId": "p4-both",
+        "id": "p5-ebike",
+        "title": "Un pack real: una bici eléctrica",
+        "revision": "c6c6605b7462feea23cb266dbbf88ad3cb5ed769169ba325328e2c58687f4f63"
+      },
+      "result": {
+        "revision": "7d8fbaa47395b45217c5d1755e452344e3d26335271df8eafcf4cb1bfee93992"
+      }
+    },
+    {
+      "tool": "delete_elements",
+      "arguments": {
+        "projectId": "pack-es",
+        "sceneId": "cells",
+        "stepId": "p5-ebike",
+        "ids": [
+          "cA",
+          "cACap",
+          "cB",
+          "cBCap",
+          "cC",
+          "cCCap",
+          "cD",
+          "cDCap",
+          "wL",
+          "wLa",
+          "wLc",
+          "wR",
+          "wRa",
+          "wRc",
+          "minus",
+          "plus",
+          "sumV"
+        ],
+        "revision": "7d8fbaa47395b45217c5d1755e452344e3d26335271df8eafcf4cb1bfee93992"
+      },
+      "result": {
+        "revision": "38980fd28e08ba3e83e88cbe6455e9907d8ad7b1a4e0517501de0b162a51e4bc"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "pack-es",
+        "sceneId": "cells",
+        "stepId": "p5-ebike",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "g00",
+            "x": 0,
+            "y": 60,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g01",
+            "x": 46,
+            "y": 60,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g02",
+            "x": 92,
+            "y": 60,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g03",
+            "x": 138,
+            "y": 60,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g04",
+            "x": 184,
+            "y": 60,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g05",
+            "x": 230,
+            "y": 60,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g06",
+            "x": 276,
+            "y": 60,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g07",
+            "x": 322,
+            "y": 60,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g08",
+            "x": 368,
+            "y": 60,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g09",
+            "x": 414,
+            "y": 60,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g10",
+            "x": 0,
+            "y": 100,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g11",
+            "x": 46,
+            "y": 100,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g12",
+            "x": 92,
+            "y": 100,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g13",
+            "x": 138,
+            "y": 100,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g14",
+            "x": 184,
+            "y": 100,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g15",
+            "x": 230,
+            "y": 100,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g16",
+            "x": 276,
+            "y": 100,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g17",
+            "x": 322,
+            "y": 100,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g18",
+            "x": 368,
+            "y": 100,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g19",
+            "x": 414,
+            "y": 100,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g20",
+            "x": 0,
+            "y": 140,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g21",
+            "x": 46,
+            "y": 140,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g22",
+            "x": 92,
+            "y": 140,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g23",
+            "x": 138,
+            "y": 140,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g24",
+            "x": 184,
+            "y": 140,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g25",
+            "x": 230,
+            "y": 140,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g26",
+            "x": 276,
+            "y": 140,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g27",
+            "x": 322,
+            "y": 140,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g28",
+            "x": 368,
+            "y": 140,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g29",
+            "x": 414,
+            "y": 140,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g30",
+            "x": 0,
+            "y": 180,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g31",
+            "x": 46,
+            "y": 180,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g32",
+            "x": 92,
+            "y": 180,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g33",
+            "x": 138,
+            "y": 180,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g34",
+            "x": 184,
+            "y": 180,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g35",
+            "x": 230,
+            "y": 180,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g36",
+            "x": 276,
+            "y": 180,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g37",
+            "x": 322,
+            "y": 180,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g38",
+            "x": 368,
+            "y": 180,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "rectangle",
+            "id": "g39",
+            "x": 414,
+            "y": 180,
+            "width": 40,
+            "height": 28,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "#d3f9d8"
+          },
+          {
+            "type": "text",
+            "id": "across",
+            "x": 0,
+            "y": 228,
+            "text": "10 en serie, en horizontal: 10 × 3,6 V = 36 V",
+            "fontSize": 20,
+            "strokeColor": "#1971c2"
+          },
+          {
+            "type": "text",
+            "id": "down",
+            "x": 0,
+            "y": 260,
+            "text": "4 en paralelo, en vertical: 4 × 3 Ah = 12 Ah",
+            "fontSize": 20,
+            "strokeColor": "#1971c2"
+          }
+        ],
+        "revision": "38980fd28e08ba3e83e88cbe6455e9907d8ad7b1a4e0517501de0b162a51e4bc"
+      },
+      "result": {
+        "revision": "b9709fb07c0eeb5a6ff3b3cebd22bcb5e113498ec49a584d84cf023037e795d7"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "pack-es",
+        "sceneId": "cells",
+        "stepId": "p5-ebike",
+        "elements": [
+          {
+            "id": "info",
+            "text": "Un pack de bici eléctrica:\n10S4P, 40 celdas.\n\n36 V y 12 Ah\n36 V × 12 Ah = 432 Wh"
+          }
+        ],
+        "revision": "b9709fb07c0eeb5a6ff3b3cebd22bcb5e113498ec49a584d84cf023037e795d7"
+      },
+      "result": {
+        "revision": "2567b9129932f80d9a5bc71b3b5e193f8293e97d03e3cda88f69794c7b366be7"
+      }
+    }
+  ]
+}

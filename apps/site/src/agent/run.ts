@@ -1,3 +1,4 @@
+import type { Lang } from '../i18n';
 import type { Scenario } from './content';
 
 type Bounds = [number, number, number, number];
@@ -36,12 +37,37 @@ export const TOOL_WORDS: Record<string, [running: string, done: string]> = {
   delete_elements: ['Changing the step', 'Changed the step'],
 };
 
-export const toolLabel = (tool: string, running: boolean) => (TOOL_WORDS[tool] ?? ['Using a tool', 'Used a tool'])[running ? 0 : 1];
+/** The same words in Spanish, for the page in Spanish (the app itself is in English). */
+export const TOOL_WORDS_ES: Record<string, [running: string, done: string]> = {
+  list_projects: ['Leyendo los proyectos', 'Ha leído los proyectos'],
+  read_project: ['Leyendo el proyecto', 'Ha leído el proyecto'],
+  read_scene: ['Leyendo la escena', 'Ha leído la escena'],
+  read_step: ['Leyendo el paso', 'Ha leído el paso'],
+  get_step_image: ['Mirando el paso', 'Ha mirado el paso'],
+  create_scene: ['Creando una escena', 'Ha creado una escena'],
+  create_step: ['Creando el paso', 'Ha creado el paso'],
+  duplicate_step: ['Duplicando un paso', 'Ha duplicado un paso'],
+  update_step: ['Cambiando los detalles del paso', 'Ha cambiado los detalles del paso'],
+  delete_step: ['Borrando el paso', 'Ha borrado el paso'],
+  add_elements: ['Cambiando el paso', 'Ha cambiado el paso'],
+  update_elements: ['Cambiando el paso', 'Ha cambiado el paso'],
+  delete_elements: ['Cambiando el paso', 'Ha cambiado el paso'],
+};
+
+export const toolLabel = (tool: string, running: boolean, lang: Lang = 'en') => lang === 'es'
+  ? (TOOL_WORDS_ES[tool] ?? ['Usando una herramienta', 'Ha usado una herramienta'])[running ? 0 : 1]
+  : (TOOL_WORDS[tool] ?? ['Using a tool', 'Used a tool'])[running ? 0 : 1];
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** The detail after a tool's label: its name, and what it sent. */
-export function toolDetail(call: TimelineCall) {
+export function toolDetail(call: TimelineCall, lang: Lang = 'en') {
   const n = call.count;
-  const what = n === undefined ? '' : call.tool === 'delete_elements' ? `${n} removed` : call.tool === 'update_elements' ? `${n} ${n === 1 ? 'change' : 'changes'}` : `${n} ${n === 1 ? 'element' : 'elements'}`;
+  const es = lang === 'es';
+  const what = n === undefined ? ''
+    : call.tool === 'delete_elements' ? (es ? plural(n, 'borrado', 'borrados') : `${n} removed`)
+    : call.tool === 'update_elements' ? (es ? plural(n, 'cambio', 'cambios') : plural(n, 'change', 'changes'))
+    : es ? plural(n, 'elemento', 'elementos') : plural(n, 'element', 'elements');
   return what ? `${call.tool} · ${what}` : call.tool;
 }
 
@@ -98,9 +124,15 @@ export function runChanges(timeline: Timeline, played: number) {
 }
 
 /** What “Undo run” will do, in the undo dialog's words. */
-export function undoLines(timeline: Timeline, played: number) {
+export function undoLines(timeline: Timeline, played: number, lang: Lang = 'en') {
   const { scenes, created, modified } = runChanges(timeline, played);
   const lines: string[] = [];
+  if (lang === 'es') {
+    if (modified) lines.push(modified === 1 ? 'Un paso recupera su contenido, título y notas anteriores.' : `${modified} pasos recuperan su contenido, título y notas anteriores.`);
+    if (created) lines.push(created === 1 ? 'Se borra un paso que creó el agente.' : `Se borran ${created} pasos que creó el agente.`);
+    if (scenes) lines.push(scenes === 1 ? 'Se borra una escena que creó el agente.' : `Se borran ${scenes} escenas que creó el agente.`);
+    return lines;
+  }
   if (modified) lines.push(modified === 1 ? 'One step gets back its previous content, title and notes.' : `${modified} steps get back their previous content, title and notes.`);
   if (created) lines.push(created === 1 ? 'A step the agent created is deleted.' : `${created} steps the agent created are deleted.`);
   if (scenes) lines.push(scenes === 1 ? 'A scene the agent created is deleted.' : `${scenes} scenes the agent created are deleted.`);
@@ -108,9 +140,10 @@ export function undoLines(timeline: Timeline, played: number) {
 }
 
 /** The meta line under a finished run: “Stopped · 14:05 · 9 changes”. */
-export function runMeta(changes: number, time: Date, state: 'done' | 'stopped' | 'undone') {
+export function runMeta(changes: number, time: Date, state: 'done' | 'stopped' | 'undone', lang: Lang = 'en') {
   const clock = `${String(time.getHours()).padStart(2, '0')}:${String(time.getMinutes()).padStart(2, '0')}`;
-  return [state === 'stopped' ? 'Stopped' : undefined, clock, changes === 0 ? 'No changes' : state === 'undone' ? 'Undone' : `${changes} ${changes === 1 ? 'change' : 'changes'}`].filter(Boolean).join(' · ');
+  const [stopped, none, undone, one, many] = lang === 'es' ? ['Detenido', 'Sin cambios', 'Deshecho', 'cambio', 'cambios'] : ['Stopped', 'No changes', 'Undone', 'change', 'changes'];
+  return [state === 'stopped' ? stopped : undefined, clock, changes === 0 ? none : state === 'undone' ? undone : plural(changes, one, many)].filter(Boolean).join(' · ');
 }
 
 /** The URL of one drawing of a layer, in a theme. */

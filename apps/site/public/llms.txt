@@ -21,7 +21,7 @@
 - By default the agent gets only Paso's board tools: no shell and no file editing. Its changes appear live on the canvas, and each run can be undone in one action.
 - Images and PDF, Markdown or text documents can be attached to a message, as far as the chosen agent can read them.
 - An MCP server lets an agent the user runs outside the app (Claude Code, Codex, Cursor, Antigravity or any MCP client) work on the boards while Paso is open.
-- The website has a recorded demo of the chat: four requests (a scene from scratch, a change to two attached steps, a scene from a PDF handout, a clean diagram from a photo of a sketch), replayed from real board tool calls. No model runs on the website.
+- The website has a recorded demo of the chat: four requests (a scene from scratch, a change to two attached steps, a scene from a PDF handout, a clean diagram from a photo of a sketch), replayed from real board tool calls. No model runs on the website. The website is in English and in Spanish (a switch at the top); the app itself is in English.
 
 ## Platforms
 

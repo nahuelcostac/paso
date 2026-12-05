@@ -16,12 +16,19 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 const site = fileURLToPath(new URL('../', import.meta.url));
 const root = join(site, '../..');
 
-/** The agent demo's four requests: the record each one replays, the scene it starts from, and the scene it ends with. */
+/**
+ * The agent demo's four requests in each language of the page: the record each one replays, and the scene it ends
+ * with. `id` names the run's drawings (public/agent/<id>/) and timeline (src/agent/timelines/<id>.json).
+ */
 export const agentRuns = [
-  { id: 'scratch', calls: 'demo/ecg-tool-calls.json', result: 'demo/ecg' },
-  { id: 'steps', calls: 'agent/batteries-tool-calls.json', result: 'agent/batteries' },
-  { id: 'file', calls: 'agent/pack-tool-calls.json', result: 'agent/pack' },
-  { id: 'image', calls: 'agent/leads-tool-calls.json', result: 'agent/leads' },
+  { id: 'scratch', scenario: 'scratch', lang: 'en', calls: 'demo/ecg-tool-calls.json', result: 'demo/ecg' },
+  { id: 'steps', scenario: 'steps', lang: 'en', calls: 'agent/batteries-tool-calls.json', result: 'agent/batteries' },
+  { id: 'file', scenario: 'file', lang: 'en', calls: 'agent/pack-tool-calls.json', result: 'agent/pack' },
+  { id: 'image', scenario: 'image', lang: 'en', calls: 'agent/leads-tool-calls.json', result: 'agent/leads' },
+  { id: 'scratch-es', scenario: 'scratch', lang: 'es', calls: 'demo/ecg-es-tool-calls.json', result: 'demo/ecg-es' },
+  { id: 'steps-es', scenario: 'steps', lang: 'es', calls: 'agent/batteries-es-tool-calls.json', result: 'agent/batteries-es' },
+  { id: 'file-es', scenario: 'file', lang: 'es', calls: 'agent/pack-es-tool-calls.json', result: 'agent/pack-es' },
+  { id: 'image-es', scenario: 'image', lang: 'es', calls: 'agent/leads-es-tool-calls.json', result: 'agent/leads-es' },
 ];
 
 export const readRecord = async (path) => JSON.parse(await readFile(join(site, path), 'utf8'));

@@ -1,0 +1,713 @@
+{
+  "id": "image-es",
+  "source": "1b585901914140d76491ca648e3fe353011723197b4f22288cd89f758b01dd9d",
+  "content": [
+    -150,
+    -120,
+    1292.684,
+    631
+  ],
+  "anchor": [
+    -214,
+    -184,
+    1356.684,
+    695
+  ],
+  "start": {
+    "scene": null,
+    "steps": []
+  },
+  "calls": [
+    {
+      "tool": "create_scene",
+      "weight": 72,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": []
+      }
+    },
+    {
+      "tool": "create_step",
+      "stepId": "t1-electrodes",
+      "weight": 92,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Tres electrodos",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [],
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "t1-electrodes",
+      "count": 9,
+      "weight": 1377,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Tres electrodos",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01"
+            ],
+            "text": "Triángulo de Einthoven · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "t2-lead-i",
+      "weight": 220,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Tres electrodos",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01"
+            ],
+            "text": "Triángulo de Einthoven · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Derivación I: del brazo derecho al izquierdo",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01"
+            ],
+            "text": "Triángulo de Einthoven · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "t2-lead-i",
+      "count": 2,
+      "weight": 349,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Tres electrodos",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01"
+            ],
+            "text": "Triángulo de Einthoven · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Derivación I: del brazo derecho al izquierdo",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01",
+              "agent/image-es/02"
+            ],
+            "text": "Triángulo de Einthoven · I · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "t2-lead-i",
+      "count": 1,
+      "weight": 319,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Tres electrodos",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01"
+            ],
+            "text": "Triángulo de Einthoven · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Derivación I: del brazo derecho al izquierdo",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/03"
+            ],
+            "text": "Triángulo de Einthoven · I · Una derivación compara dos electrodos. Derivación I: de BD (−) a BI (+). Una onda que avanza hacia BI se ve como un bulto hacia arriba. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "t3-lead-ii",
+      "weight": 227,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Tres electrodos",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01"
+            ],
+            "text": "Triángulo de Einthoven · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Derivación I: del brazo derecho al izquierdo",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/03"
+            ],
+            "text": "Triángulo de Einthoven · I · Una derivación compara dos electrodos. Derivación I: de BD (−) a BI (+). Una onda que avanza hacia BI se ve como un bulto hacia arriba. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Derivación II: del brazo derecho a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/03"
+            ],
+            "text": "Triángulo de Einthoven · I · Una derivación compara dos electrodos. Derivación I: de BD (−) a BI (+). Una onda que avanza hacia BI se ve como un bulto hacia arriba. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "t3-lead-ii",
+      "count": 2,
+      "weight": 233,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Tres electrodos",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01"
+            ],
+            "text": "Triángulo de Einthoven · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Derivación I: del brazo derecho al izquierdo",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/03"
+            ],
+            "text": "Triángulo de Einthoven · I · Una derivación compara dos electrodos. Derivación I: de BD (−) a BI (+). Una onda que avanza hacia BI se ve como un bulto hacia arriba. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Derivación II: del brazo derecho a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/04"
+            ],
+            "text": "Triángulo de Einthoven · I · Una derivación compara dos electrodos. Derivación I: de BD (−) a BI (+). Una onda que avanza hacia BI se ve como un bulto hacia arriba. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "t3-lead-ii",
+      "count": 2,
+      "weight": 354,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Tres electrodos",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01"
+            ],
+            "text": "Triángulo de Einthoven · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Derivación I: del brazo derecho al izquierdo",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/03"
+            ],
+            "text": "Triángulo de Einthoven · I · Una derivación compara dos electrodos. Derivación I: de BD (−) a BI (+). Una onda que avanza hacia BI se ve como un bulto hacia arriba. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Derivación II: del brazo derecho a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/04",
+              "agent/image-es/05"
+            ],
+            "text": "Triángulo de Einthoven · I · Una derivación compara dos electrodos. Derivación I: de BD (−) a BI (+). Una onda que avanza hacia BI se ve como un bulto hacia arriba. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · PI · pierna izquierda"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "t3-lead-ii",
+      "count": 1,
+      "weight": 306,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Tres electrodos",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01"
+            ],
+            "text": "Triángulo de Einthoven · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Derivación I: del brazo derecho al izquierdo",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/03"
+            ],
+            "text": "Triángulo de Einthoven · I · Una derivación compara dos electrodos. Derivación I: de BD (−) a BI (+). Una onda que avanza hacia BI se ve como un bulto hacia arriba. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Derivación II: del brazo derecho a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/06"
+            ],
+            "text": "Triángulo de Einthoven · I · Derivación II: de BD (−) a PI (+). Sigue el cableado del propio corazón, así que muestra las ondas P, QRS y T más claras. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · PI · pierna izquierda"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "t4-lead-iii",
+      "weight": 232,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Tres electrodos",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01"
+            ],
+            "text": "Triángulo de Einthoven · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Derivación I: del brazo derecho al izquierdo",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/03"
+            ],
+            "text": "Triángulo de Einthoven · I · Una derivación compara dos electrodos. Derivación I: de BD (−) a BI (+). Una onda que avanza hacia BI se ve como un bulto hacia arriba. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Derivación II: del brazo derecho a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/06"
+            ],
+            "text": "Triángulo de Einthoven · I · Derivación II: de BD (−) a PI (+). Sigue el cableado del propio corazón, así que muestra las ondas P, QRS y T más claras. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · PI · pierna izquierda"
+          },
+          {
+            "id": "t4-lead-iii",
+            "title": "Derivación III: del brazo izquierdo a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/06"
+            ],
+            "text": "Triángulo de Einthoven · I · Derivación II: de BD (−) a PI (+). Sigue el cableado del propio corazón, así que muestra las ondas P, QRS y T más claras. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · PI · pierna izquierda"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "t4-lead-iii",
+      "count": 2,
+      "weight": 236,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Tres electrodos",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01"
+            ],
+            "text": "Triángulo de Einthoven · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Derivación I: del brazo derecho al izquierdo",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/03"
+            ],
+            "text": "Triángulo de Einthoven · I · Una derivación compara dos electrodos. Derivación I: de BD (−) a BI (+). Una onda que avanza hacia BI se ve como un bulto hacia arriba. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Derivación II: del brazo derecho a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/06"
+            ],
+            "text": "Triángulo de Einthoven · I · Derivación II: de BD (−) a PI (+). Sigue el cableado del propio corazón, así que muestra las ondas P, QRS y T más claras. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · PI · pierna izquierda"
+          },
+          {
+            "id": "t4-lead-iii",
+            "title": "Derivación III: del brazo izquierdo a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/07"
+            ],
+            "text": "Triángulo de Einthoven · I · Derivación II: de BD (−) a PI (+). Sigue el cableado del propio corazón, así que muestra las ondas P, QRS y T más claras. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · PI · pierna izquierda"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "t4-lead-iii",
+      "count": 2,
+      "weight": 358,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Tres electrodos",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01"
+            ],
+            "text": "Triángulo de Einthoven · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Derivación I: del brazo derecho al izquierdo",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/03"
+            ],
+            "text": "Triángulo de Einthoven · I · Una derivación compara dos electrodos. Derivación I: de BD (−) a BI (+). Una onda que avanza hacia BI se ve como un bulto hacia arriba. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Derivación II: del brazo derecho a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/06"
+            ],
+            "text": "Triángulo de Einthoven · I · Derivación II: de BD (−) a PI (+). Sigue el cableado del propio corazón, así que muestra las ondas P, QRS y T más claras. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · PI · pierna izquierda"
+          },
+          {
+            "id": "t4-lead-iii",
+            "title": "Derivación III: del brazo izquierdo a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/07",
+              "agent/image-es/08"
+            ],
+            "text": "Triángulo de Einthoven · I · Derivación II: de BD (−) a PI (+). Sigue el cableado del propio corazón, así que muestra las ondas P, QRS y T más claras. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · III · PI · pierna izquierda"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "t4-lead-iii",
+      "count": 1,
+      "weight": 282,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Tres electrodos",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01"
+            ],
+            "text": "Triángulo de Einthoven · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Derivación I: del brazo derecho al izquierdo",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/03"
+            ],
+            "text": "Triángulo de Einthoven · I · Una derivación compara dos electrodos. Derivación I: de BD (−) a BI (+). Una onda que avanza hacia BI se ve como un bulto hacia arriba. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Derivación II: del brazo derecho a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/06"
+            ],
+            "text": "Triángulo de Einthoven · I · Derivación II: de BD (−) a PI (+). Sigue el cableado del propio corazón, así que muestra las ondas P, QRS y T más claras. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · PI · pierna izquierda"
+          },
+          {
+            "id": "t4-lead-iii",
+            "title": "Derivación III: del brazo izquierdo a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/09"
+            ],
+            "text": "Triángulo de Einthoven · I · Derivación III: de BI (−) a PI (+). Las tres derivaciones miran el mismo latido desde tres lados. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · III · PI · pierna izquierda"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "t5-law",
+      "weight": 187,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Tres electrodos",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01"
+            ],
+            "text": "Triángulo de Einthoven · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Derivación I: del brazo derecho al izquierdo",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/03"
+            ],
+            "text": "Triángulo de Einthoven · I · Una derivación compara dos electrodos. Derivación I: de BD (−) a BI (+). Una onda que avanza hacia BI se ve como un bulto hacia arriba. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Derivación II: del brazo derecho a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/06"
+            ],
+            "text": "Triángulo de Einthoven · I · Derivación II: de BD (−) a PI (+). Sigue el cableado del propio corazón, así que muestra las ondas P, QRS y T más claras. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · PI · pierna izquierda"
+          },
+          {
+            "id": "t4-lead-iii",
+            "title": "Derivación III: del brazo izquierdo a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/09"
+            ],
+            "text": "Triángulo de Einthoven · I · Derivación III: de BI (−) a PI (+). Las tres derivaciones miran el mismo latido desde tres lados. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · III · PI · pierna izquierda"
+          },
+          {
+            "id": "t5-law",
+            "title": "Ley de Einthoven",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/09"
+            ],
+            "text": "Triángulo de Einthoven · I · Derivación III: de BI (−) a PI (+). Las tres derivaciones miran el mismo latido desde tres lados. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · III · PI · pierna izquierda"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "t5-law",
+      "count": 5,
+      "weight": 427,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Tres electrodos",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01"
+            ],
+            "text": "Triángulo de Einthoven · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Derivación I: del brazo derecho al izquierdo",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/03"
+            ],
+            "text": "Triángulo de Einthoven · I · Una derivación compara dos electrodos. Derivación I: de BD (−) a BI (+). Una onda que avanza hacia BI se ve como un bulto hacia arriba. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Derivación II: del brazo derecho a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/06"
+            ],
+            "text": "Triángulo de Einthoven · I · Derivación II: de BD (−) a PI (+). Sigue el cableado del propio corazón, así que muestra las ondas P, QRS y T más claras. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · PI · pierna izquierda"
+          },
+          {
+            "id": "t4-lead-iii",
+            "title": "Derivación III: del brazo izquierdo a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/09"
+            ],
+            "text": "Triángulo de Einthoven · I · Derivación III: de BI (−) a PI (+). Las tres derivaciones miran el mismo latido desde tres lados. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · III · PI · pierna izquierda"
+          },
+          {
+            "id": "t5-law",
+            "title": "Ley de Einthoven",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/10"
+            ],
+            "text": "Triángulo de Einthoven · I · Al dar la vuelta al triángulo, los voltajes tienen que cuadrar. En cada momento del latido: · brazo derecho · BD · BI · brazo izquierdo · corazón · II · III · PI · pierna izquierda"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "t5-law",
+      "count": 2,
+      "weight": 419,
+      "board": {
+        "scene": "Triángulo de Einthoven",
+        "steps": [
+          {
+            "id": "t1-electrodes",
+            "title": "Tres electrodos",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/01"
+            ],
+            "text": "Triángulo de Einthoven · Tres electrodos en las extremidades, lejos del corazón. Juntos forman un triángulo a su alrededor. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t2-lead-i",
+            "title": "Derivación I: del brazo derecho al izquierdo",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/03"
+            ],
+            "text": "Triángulo de Einthoven · I · Una derivación compara dos electrodos. Derivación I: de BD (−) a BI (+). Una onda que avanza hacia BI se ve como un bulto hacia arriba. · brazo derecho · BD · BI · brazo izquierdo · corazón · PI · pierna izquierda"
+          },
+          {
+            "id": "t3-lead-ii",
+            "title": "Derivación II: del brazo derecho a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/06"
+            ],
+            "text": "Triángulo de Einthoven · I · Derivación II: de BD (−) a PI (+). Sigue el cableado del propio corazón, así que muestra las ondas P, QRS y T más claras. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · PI · pierna izquierda"
+          },
+          {
+            "id": "t4-lead-iii",
+            "title": "Derivación III: del brazo izquierdo a la pierna izquierda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/09"
+            ],
+            "text": "Triángulo de Einthoven · I · Derivación III: de BI (−) a PI (+). Las tres derivaciones miran el mismo latido desde tres lados. · brazo derecho · BD · BI · brazo izquierdo · corazón · II · III · PI · pierna izquierda"
+          },
+          {
+            "id": "t5-law",
+            "title": "Ley de Einthoven",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/image-es/10",
+              "agent/image-es/11"
+            ],
+            "text": "Triángulo de Einthoven · I · Al dar la vuelta al triángulo, los voltajes tienen que cuadrar. En cada momento del latido: · brazo derecho · BD · BI · brazo izquierdo · corazón · Así que con dos derivaciones basta para calcular la tercera. · II · III · PI · pierna izquierda"
+          }
+        ]
+      }
+    }
+  ]
+}

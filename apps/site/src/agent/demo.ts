@@ -1,5 +1,6 @@
 import { anchorRect, cameraZoom, presentationFrame } from '../../../web/src/present/framing';
-import { SCENARIOS, type DemoAttachment, type Scenario, type ScenarioId } from './content';
+import type { Lang } from '../i18n';
+import { scenariosFor, type DemoAttachment, type Scenario, type ScenarioId } from './content';
 import { icon } from './icons';
 import {
   GAP, READ_TOOLS, THINK, TYPE_SPEED, boardAfter, inlineParts, layerUrl, plan, runChanges, runMeta, toolDetail, toolLabel, undoLines,
@@ -11,19 +12,65 @@ type RunState = 'running' | 'done' | 'stopped' | 'undone';
 type Run = { scenario: Scenario; timeline: Timeline; played: number; state: RunState; turn: HTMLElement; cancelled: boolean; timer?: number; endedAt?: Date };
 
 export type AgentDemoOptions = {
+  /** The language to start in. */
+  lang?: Lang;
   /** Reads a run's timeline. The page imports the JSON next to this file; tests can pass their own. */
-  load?: (id: ScenarioId) => Promise<Timeline>;
+  load?: (id: ScenarioId, lang: Lang) => Promise<Timeline>;
   /** Shows each run whole at once, without the pace of a real run. Defaults to the visitor's `prefers-reduced-motion`. */
   reducedMotion?: () => boolean;
 };
 
-const LOADERS: Record<ScenarioId, () => Promise<{ default: unknown }>> = {
-  scratch: () => import('./timelines/scratch.json'),
-  steps: () => import('./timelines/steps.json'),
-  file: () => import('./timelines/file.json'),
-  image: () => import('./timelines/image.json'),
+const LOADERS: Record<Lang, Record<ScenarioId, () => Promise<{ default: unknown }>>> = {
+  en: {
+    scratch: () => import('./timelines/scratch.json'),
+    steps: () => import('./timelines/steps.json'),
+    file: () => import('./timelines/file.json'),
+    image: () => import('./timelines/image.json'),
+  },
+  es: {
+    scratch: () => import('./timelines/scratch-es.json'),
+    steps: () => import('./timelines/steps-es.json'),
+    file: () => import('./timelines/file-es.json'),
+    image: () => import('./timelines/image-es.json'),
+  },
 };
-const loadTimeline = async (id: ScenarioId) => (await LOADERS[id]()).default as Timeline;
+const loadTimeline = async (id: ScenarioId, lang: Lang) => (await LOADERS[lang][id]()).default as Timeline;
+
+/** What the demo says around the chat and the canvas, in each language of the page. */
+type DemoWords = {
+  noScenes: string; emptyProject: string; wholeProject: string; untitled: string;
+  step: (n: number) => string; stepTab: (n: number, title: string) => string; goToStep: (n: number) => string;
+  boardText: (scene: string, n: number, total: number, title: string, text: string) => string;
+  openStep: (scene: string, number: string, title: string) => string;
+  openDocument: (name: string, type: string, size: string) => string; documentLabel: (name: string, type: string, size: string) => string;
+  openImage: (name: string) => string; imageAlt: (alt: string, name: string) => string;
+  attachments: string; attachedSent: string; send: string; stop: string; undoRun: string;
+  working: (seconds: number) => string; thinking: string; writing: string; reading: string; changingStep: string; changingBoard: string;
+};
+const WORDS: Record<Lang, DemoWords> = {
+  en: {
+    noScenes: 'No scenes yet', emptyProject: 'The project has no scenes yet.', wholeProject: 'The whole project', untitled: 'Untitled',
+    step: (n) => `Step ${n}`, stepTab: (n, title) => `Step ${n}: ${title}`, goToStep: (n) => `Go to step ${n}`,
+    boardText: (scene, n, total, title, text) => `${scene}, step ${n} of ${total}: ${title}. The drawing reads: ${text}`,
+    openStep: (scene, number, title) => `Open step ${scene} · ${number} ${title}`,
+    openDocument: (name, type, size) => `Open ${name}, ${type}, ${size}`, documentLabel: (name, type, size) => `${name}, ${type}, ${size} (opens the file)`,
+    openImage: (name) => `Open ${name}`, imageAlt: (alt, name) => `${alt} (${name}, opens the picture)`,
+    attachments: 'Attachments', attachedSent: 'Attached to this message', send: 'Send', stop: 'Stop', undoRun: 'Undo run',
+    working: (seconds) => `Working · ${seconds} s`, thinking: 'Your agent is thinking', writing: 'Your agent is writing', reading: 'Your agent is reading',
+    changingStep: 'Your agent is changing step', changingBoard: 'Your agent is changing the board',
+  },
+  es: {
+    noScenes: 'Aún no hay escenas', emptyProject: 'El proyecto aún no tiene escenas.', wholeProject: 'Todo el proyecto', untitled: 'Sin título',
+    step: (n) => `Paso ${n}`, stepTab: (n, title) => `Paso ${n}: ${title}`, goToStep: (n) => `Ir al paso ${n}`,
+    boardText: (scene, n, total, title, text) => `${scene}, paso ${n} de ${total}: ${title}. El dibujo dice: ${text}`,
+    openStep: (scene, number, title) => `Abrir el paso ${scene} · ${number} ${title}`,
+    openDocument: (name, type, size) => `Abrir ${name}, ${type}, ${size}`, documentLabel: (name, type, size) => `${name}, ${type}, ${size} (abre el archivo)`,
+    openImage: (name) => `Abrir ${name}`, imageAlt: (alt, name) => `${alt} (${name}, abre la imagen)`,
+    attachments: 'Adjuntos', attachedSent: 'Adjuntos a este mensaje', send: 'Enviar', stop: 'Detener', undoRun: 'Deshacer ejecución',
+    working: (seconds) => `Trabajando · ${seconds} s`, thinking: 'Tu agente está pensando', writing: 'Tu agente está escribiendo', reading: 'Tu agente está leyendo',
+    changingStep: 'Tu agente está cambiando el paso', changingBoard: 'Tu agente está cambiando la pizarra',
+  },
+};
 const pad = (value: number) => String(value).padStart(2, '0');
 
 function required<T extends Element>(root: ParentNode, selector: string): T {
@@ -77,7 +124,9 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
   const undoConfirm = required<HTMLButtonElement>(root, '[data-undo-confirm]');
   const undoCancel = required<HTMLButtonElement>(root, '[data-undo-cancel]');
 
-  let scenario = SCENARIOS[0];
+  let lang: Lang = options.lang ?? 'en';
+  let words = WORDS[lang];
+  let scenario = scenariosFor(lang)[0];
   let timeline: Timeline | undefined;
   let board: Board = { scene: null, steps: [] };
   let viewed = 0;
@@ -132,10 +181,10 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
   function showStep() {
     const step = board.steps[viewed];
     empty.hidden = board.steps.length > 0;
-    sceneName.textContent = board.scene ?? 'No scenes yet';
-    stepTitle.textContent = step ? step.title || `Step ${viewed + 1}` : '';
+    sceneName.textContent = board.scene ?? words.noScenes;
+    stepTitle.textContent = step ? step.title || words.step(viewed + 1) : '';
     paper.style.background = step?.paper ?? '';
-    boardText.textContent = step ? `${board.scene}, step ${viewed + 1} of ${board.steps.length}: ${step.title}. The drawing reads: ${step.text}` : 'The project has no scenes yet.';
+    boardText.textContent = step ? words.boardText(board.scene ?? '', viewed + 1, board.steps.length, step.title, step.text) : words.emptyProject;
     // The drawings already on screen stay, so nothing flashes: a step that only gained layers gets just those.
     const layers = step?.layers ?? [];
     const shown = [...stage.querySelectorAll<HTMLImageElement>('img:not(.is-old)')];
@@ -163,8 +212,8 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
     const tabs = board.steps.map((item, index) => {
       const tab = make('button', 'board__step', pad(index + 1));
       tab.type = 'button';
-      tab.title = item.title || `Step ${index + 1}`;
-      tab.setAttribute('aria-label', `Step ${index + 1}: ${item.title || 'Untitled'}`);
+      tab.title = item.title || words.step(index + 1);
+      tab.setAttribute('aria-label', words.stepTab(index + 1, item.title || words.untitled));
       if (index === viewed) tab.setAttribute('aria-current', 'step');
       if (item.id === working) tab.dataset.working = '';
       tab.tabIndex = index === viewed ? 0 : -1;
@@ -217,7 +266,7 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
     if (item.kind === 'step') {
       const chip = make('button', 'attachment__step');
       chip.type = 'button';
-      chip.title = `Open step ${item.scene} · ${pad(item.number)} ${item.title}`;
+      chip.title = words.openStep(item.scene, pad(item.number), item.title);
       chip.setAttribute('aria-label', chip.title);
       chip.append(make('span', 'attachment__scene', item.scene), make('span', 'attachment__sep', '·'), make('span', 'attachment__num', pad(item.number)), make('span', 'attachment__title', item.title));
       chip.querySelector('.attachment__sep')?.setAttribute('aria-hidden', 'true');
@@ -228,23 +277,23 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
       link.href = `${base}${item.href}`;
       link.target = '_blank';
       link.rel = 'noopener';
-      link.title = `Open ${item.name}, ${item.type}, ${item.size}`;
-      link.setAttribute('aria-label', `${item.name}, ${item.type}, ${item.size} (opens the file)`);
+      link.title = words.openDocument(item.name, item.type, item.size);
+      link.setAttribute('aria-label', words.documentLabel(item.name, item.type, item.size));
       const tile = make('span', 'attachment__icon');
       tile.append(icon('fileText'));
-      const words = make('span', 'attachment__text');
-      words.append(make('span', 'attachment__name', item.name), make('span', 'attachment__meta', `${item.type} · ${item.size}`));
-      link.append(tile, words);
+      const text = make('span', 'attachment__text');
+      text.append(make('span', 'attachment__name', item.name), make('span', 'attachment__meta', `${item.type} · ${item.size}`));
+      link.append(tile, text);
       li.append(link);
     } else {
       const link = make('a', 'attachment__image');
       link.href = `${base}${item.src}`;
       link.target = '_blank';
       link.rel = 'noopener';
-      link.title = `Open ${item.name}`;
+      link.title = words.openImage(item.name);
       const image = new Image();
       image.src = `${base}${item.src}`;
-      image.alt = `${item.alt} (${item.name}, opens the picture)`;
+      image.alt = words.imageAlt(item.alt, item.name);
       image.draggable = false;
       link.append(image);
       li.append(link);
@@ -255,7 +304,7 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
 
   function attachmentRow(items: DemoAttachment[], sent: boolean) {
     const row = make('ul', sent ? 'attachments attachments--sent' : 'attachments');
-    row.setAttribute('aria-label', sent ? 'Attached to this message' : 'Attachments');
+    row.setAttribute('aria-label', sent ? words.attachedSent : words.attachments);
     row.append(...items.map((item) => attachmentChip(item, sent)));
     return row;
   }
@@ -263,13 +312,13 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
   function showRequest() {
     requestText.textContent = scenario.request;
     attachRow.replaceChildren(...(scenario.attachments.length ? [attachmentRow(scenario.attachments, false)] : []));
-    target.replaceChildren(...(scenario.target ? [make('span', 'agent__scene-num', pad(scenario.target.number))] : []), make('span', 'agent__title', scenario.target?.name ?? 'The whole project'));
+    target.replaceChildren(...(scenario.target ? [make('span', 'agent__scene-num', pad(scenario.target.number))] : []), make('span', 'agent__title', scenario.target?.name ?? words.wholeProject));
   }
 
   function setRunning(running: boolean) {
     for (const radio of radios) radio.disabled = running;
-    send.setAttribute('aria-label', running ? 'Stop' : 'Send');
-    send.title = running ? 'Stop' : 'Send';
+    send.setAttribute('aria-label', running ? words.stop : words.send);
+    send.title = running ? words.stop : words.send;
     send.replaceChildren(icon(running ? 'square' : 'arrowUp'));
     send.dataset.running = running ? 'true' : 'false';
     pill.hidden = !running;
@@ -278,7 +327,7 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
 
   /** Picks a request: a new conversation, and the board it starts from. */
   async function choose(id: ScenarioId) {
-    const picked = SCENARIOS.find((item) => item.id === id);
+    const picked = scenariosFor(lang).find((item) => item.id === id);
     if (!picked || run?.state === 'running') return;
     scenario = picked;
     const mine = ++choosing;
@@ -286,7 +335,7 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
     log.replaceChildren();
     showRequest();
     send.disabled = true;
-    const loaded = await load(id);
+    const loaded = await load(id, lang);
     if (mine !== choosing) return;
     timeline = loaded;
     working = undefined;
@@ -304,17 +353,17 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
     const row = make('li');
     const draw = () => {
       const iconName = running ? 'loader' : ['create_scene', 'create_step', 'duplicate_step'].includes(call.tool) ? 'filePlus' : READ_TOOLS.has(call.tool) ? 'eye' : 'pencil';
-      const parts: Node[] = [icon(iconName, running ? 'i i--spin' : 'i'), make('span', running ? 'work__now' : '', toolLabel(call.tool, running))];
+      const parts: Node[] = [icon(iconName, running ? 'i i--spin' : 'i'), make('span', running ? 'work__now' : '', toolLabel(call.tool, running, lang))];
       if (stepNumber) {
         const chip = make('button', 'chip chip--agent', String(stepNumber));
         chip.type = 'button';
-        chip.setAttribute('aria-label', `Go to step ${stepNumber}`);
-        chip.title = `Step ${stepNumber}`;
+        chip.setAttribute('aria-label', words.goToStep(stepNumber));
+        chip.title = words.step(stepNumber);
         const stepId = call.stepId;
         chip.addEventListener('click', () => { const at = board.steps.findIndex((step) => step.id === stepId); if (at >= 0) view(at); });
         parts.push(chip);
       }
-      parts.push(make('code', 'work__detail', toolDetail(call)));
+      parts.push(make('code', 'work__detail', toolDetail(call, lang)));
       row.replaceChildren(...parts);
     };
     draw();
@@ -355,11 +404,11 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
     current.turn.querySelector('.i--spin')?.closest('li')?.remove();
     const end = make('div', 'run-end');
     const changes = runChanges(current.timeline, current.played).total;
-    end.append(make('span', 'run-end__meta', runMeta(changes, current.endedAt, state)), make('span', 'spacer'));
+    end.append(make('span', 'run-end__meta', runMeta(changes, current.endedAt, state, lang)), make('span', 'spacer'));
     if (changes > 0) {
       const undo = make('button', 'btn btn--bare');
       undo.type = 'button';
-      undo.append(icon('undo'), document.createTextNode('Undo run'));
+      undo.append(icon('undo'), document.createTextNode(words.undoRun));
       undo.addEventListener('click', () => askUndo(current, undo));
       end.append(undo);
     }
@@ -369,11 +418,11 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
 
   async function play(current: Run, beats: Beat[]) {
     const { turn } = current;
-    const status = make('p', 'working', 'Working · 0 s');
+    const status = make('p', 'working', words.working(0));
     turn.append(status);
     const started = Date.now();
-    current.timer = window.setInterval(() => { status.textContent = `Working · ${Math.floor((Date.now() - started) / 1000)} s`; }, 1000);
-    pillText.textContent = 'Your agent is thinking';
+    current.timer = window.setInterval(() => { status.textContent = words.working(Math.floor((Date.now() - started) / 1000)); }, 1000);
+    pillText.textContent = words.thinking;
     pillChip.hidden = true;
     // The drawings come in the order the run needs them.
     void (async () => {
@@ -391,12 +440,12 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
         caret.setAttribute('aria-hidden', 'true');
         paragraph.append(whole, shown, caret);
         turn.insertBefore(paragraph, status);
-        pillText.textContent = 'Your agent is writing';
+        pillText.textContent = words.writing;
         pillChip.hidden = true;
         // Word by word, at a steady pace.
-        const words = beat.text.split(/(?<=\s)/);
+        const pieces = beat.text.split(/(?<=\s)/);
         let typed = '';
-        for (const word of words) {
+        for (const word of pieces) {
           typed += word;
           inline(shown, typed);
           scrollLog();
@@ -414,7 +463,7 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
       scrollLog();
       const writes = !READ_TOOLS.has(beat.call.tool);
       working = writes ? beat.call.stepId : undefined;
-      pillText.textContent = writes ? (number ? 'Your agent is changing step' : 'Your agent is changing the board') : 'Your agent is reading';
+      pillText.textContent = writes ? (number ? words.changingStep : words.changingBoard) : words.reading;
       pillChip.hidden = !(writes && number);
       pillChip.textContent = number ? String(number) : '';
       const landed = beat.call.board?.steps.find((step) => step.id === beat.call.stepId)?.layers ?? [];
@@ -472,7 +521,7 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
   let undoing: { current: Run; button: HTMLButtonElement } | undefined;
   function askUndo(current: Run, button: HTMLButtonElement) {
     undoing = { current, button };
-    undoList.replaceChildren(...undoLines(current.timeline, current.played).map((line) => make('li', undefined, line)));
+    undoList.replaceChildren(...undoLines(current.timeline, current.played, lang).map((line) => make('li', undefined, line)));
     if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
     undoCancel.focus();
   }
@@ -488,7 +537,7 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
     current.state = 'undone';
     setBoard(current.timeline.start);
     const meta = current.turn.querySelector('.run-end__meta');
-    if (meta) meta.textContent = runMeta(runChanges(current.timeline, current.played).total, current.endedAt ?? new Date(), 'undone');
+    if (meta) meta.textContent = runMeta(runChanges(current.timeline, current.played).total, current.endedAt ?? new Date(), 'undone', lang);
     button.remove();
     send.focus();
   });
@@ -500,5 +549,22 @@ export function mountAgentDemo(root: HTMLElement, base: string, options: AgentDe
 
   const checked = radios.find((radio) => radio.checked)?.value as ScenarioId | undefined;
   root.dataset.ready = 'true';
-  return { ready: choose(checked ?? scenario.id), state: () => ({ scenario: scenario.id, run: run?.state, played: run?.played ?? 0, board, viewed }) };
+  /** The page changed language: a run on screen stops, and the same request starts over in the new language. */
+  function setLang(next: Lang) {
+    if (next === lang) return Promise.resolve();
+    if (run?.state === 'running') { run.cancelled = true; window.clearInterval(run.timer); run.state = 'stopped'; setRunning(false); }
+    if (undoing) { closeUndo(); undoing = undefined; }
+    lang = next;
+    words = WORDS[lang];
+    // The send button keeps its words while it waits; the radios' labels are the page's (index.html, translated with it).
+    send.setAttribute('aria-label', words.send);
+    send.title = words.send;
+    return choose(scenario.id);
+  }
+
+  return {
+    ready: choose(checked ?? scenario.id),
+    setLang,
+    state: () => ({ scenario: scenario.id, lang, run: run?.state, played: run?.played ?? 0, board, viewed }),
+  };
 }

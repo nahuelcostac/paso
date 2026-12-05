@@ -21,11 +21,11 @@ function tree(slug: string) {
 }
 
 describe('the demo scenes', () => {
-  it('are the three scenes, two of them in the player', () => {
-    expect(slugs).toEqual(['batteries', 'ecg', 'model-vs-agent']);
+  it('are the three scenes in English and in Spanish, two of them in the player', () => {
+    expect(slugs).toEqual(['batteries', 'batteries-es', 'ecg', 'ecg-es', 'model-vs-agent', 'model-vs-agent-es']);
     const main = read('src/main.ts');
-    expect(main).toContain("decks/model-vs-agent.json");
-    expect(main).toContain("decks/batteries.json");
+    for (const slug of ['model-vs-agent', 'batteries']) expect(main).toContain(`decks/${slug}.json`);
+    for (const slug of ['model-vs-agent-es', 'batteries-es']) expect(read('src/es.ts')).toContain(`decks/${slug}.json`);
     // The ECG is not in the player: the agent demo draws it from scratch (src/agent/agent.test.ts).
     expect(main).not.toContain('ecg');
     expect(read('index.html')).not.toContain('data-slug="ecg"');
@@ -76,6 +76,24 @@ describe('the demo scenes', () => {
     const words = JSON.stringify(tree('model-vs-agent').scenes[0].steps.map((step) => [step.title, step.speakerNotes, step.elements.map((element) => element.text)]));
     for (const spanish of ['contexto', 'modelo', 'herramienta', 'resultado', 'siguiente', 'ventana', 'agente', 'bucle']) expect(words.toLowerCase()).not.toContain(spanish);
   });
+
+  for (const slug of ['model-vs-agent', 'batteries']) {
+    it(`have ${slug} in Spanish: the same scene and drawing, with only the words changed`, () => {
+      const [english] = tree(slug).scenes;
+      const [spanish] = tree(`${slug}-es`).scenes;
+      expect(spanish.scene.stepIds).toEqual(english.scene.stepIds);
+      spanish.steps.forEach((step, index) => {
+        const other = english.steps[index];
+        expect(step.camera, step.id).toEqual(other.camera);
+        expect(step.title, step.id).not.toBe(other.title);
+        // Every element is still there, and only text moves or changes size: a shape keeps its place.
+        expect(step.elements.map(({ id, type }) => ({ id, type })), step.id).toEqual(other.elements.map(({ id, type }) => ({ id, type })));
+        step.elements.forEach((element, at) => { if (element.type !== 'text') expect([element.x, element.y], `${step.id} ${element.id}`).toEqual([other.elements[at].x, other.elements[at].y]); });
+      });
+      const words = JSON.stringify(spanish.steps.map((step) => [step.title, step.elements.map((element) => element.text)])).toLowerCase();
+      for (const english of [' the ', ' and ', ' of ', 'electrons', 'charger', 'context window', 'the harness']) expect(words).not.toContain(english);
+    });
+  }
 });
 
 describe('the page', () => {
@@ -96,7 +114,7 @@ describe('the page', () => {
     }
     expect(html).toContain('>Source on GitHub<');
     expect(html).toContain('href="https://github.com/nahuelcostac/paso/blob/main/LICENSE"');
-    expect(html).toContain('Designed and built by Nahuel Costa');
+    expect(html).toContain('Designed and built by <a href="https://nahuelcosta.com">Nahuel Costa</a>');
   });
 
   it('has a share image and a summary for language models', () => {

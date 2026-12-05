@@ -1,0 +1,2719 @@
+{
+  "id": "scratch-es",
+  "source": "f7ffff11e678b82abd63ea16adeb690038079eebfab1c6ac3ed916c67580d5c3",
+  "content": [
+    -196,
+    -110,
+    1350,
+    1239.992
+  ],
+  "anchor": [
+    -260,
+    -174,
+    1414,
+    1303.992
+  ],
+  "start": {
+    "scene": null,
+    "steps": []
+  },
+  "calls": [
+    {
+      "tool": "create_scene",
+      "weight": 48,
+      "board": {
+        "scene": "ECG",
+        "steps": []
+      }
+    },
+    {
+      "tool": "create_step",
+      "stepId": "e1-wiring",
+      "weight": 98,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [],
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "e1-wiring",
+      "count": 15,
+      "weight": 2261,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_step",
+      "stepId": "e1-wiring",
+      "weight": 194,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "e2-p",
+      "weight": 183,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_step",
+      "stepId": "e2-p",
+      "weight": 154
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "e2-p",
+      "count": 3,
+      "weight": 427,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "e2-p",
+      "count": 6,
+      "weight": 847,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "e3-pr",
+      "weight": 187,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "e3-pr",
+      "count": 4,
+      "weight": 519,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "e3-pr",
+      "count": 5,
+      "weight": 796,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "e4-qrs",
+      "weight": 189,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "e4-qrs",
+      "count": 4,
+      "weight": 528,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "e4-qrs",
+      "count": 16,
+      "weight": 2069,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "e5-t",
+      "weight": 195,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "e5-t",
+      "count": 3,
+      "weight": 456,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/08"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "delete_elements",
+      "stepId": "e5-t",
+      "count": 5,
+      "weight": 183,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "e5-t",
+      "count": 5,
+      "weight": 802,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09",
+              "agent/scratch-es/10"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "e6-leads",
+      "weight": 194,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09",
+              "agent/scratch-es/10"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          },
+          {
+            "id": "e6-leads",
+            "title": "Vista desde la piel: derivaciones",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09",
+              "agent/scratch-es/10"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "e6-leads",
+      "count": 3,
+      "weight": 559,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09",
+              "agent/scratch-es/10"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          },
+          {
+            "id": "e6-leads",
+            "title": "Vista desde la piel: derivaciones",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/11"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los electrodos en la piel captan alrededor de 1 mV. Cada derivación compara dos puntos. La derivación II va del brazo derecho (−) a la pierna izquierda (+), en la dirección principal del corazón, así que en ella las ondas P, R y T apuntan hacia arriba."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "e6-leads",
+      "count": 8,
+      "weight": 1101,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09",
+              "agent/scratch-es/10"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          },
+          {
+            "id": "e6-leads",
+            "title": "Vista desde la piel: derivaciones",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/11",
+              "agent/scratch-es/12"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Los electrodos en la piel captan alrededor de 1 mV. Cada derivación compara dos puntos. La derivación II va del brazo derecho (−) a la pierna izquierda (+), en la dirección principal del corazón, así que en ella las ondas P, R y T apuntan hacia arriba."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "e7-paper",
+      "weight": 183,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09",
+              "agent/scratch-es/10"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          },
+          {
+            "id": "e6-leads",
+            "title": "Vista desde la piel: derivaciones",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/11",
+              "agent/scratch-es/12"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Los electrodos en la piel captan alrededor de 1 mV. Cada derivación compara dos puntos. La derivación II va del brazo derecho (−) a la pierna izquierda (+), en la dirección principal del corazón, así que en ella las ondas P, R y T apuntan hacia arriba."
+          },
+          {
+            "id": "e7-paper",
+            "title": "Cómo leer el papel",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/11",
+              "agent/scratch-es/12"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Los electrodos en la piel captan alrededor de 1 mV. Cada derivación compara dos puntos. La derivación II va del brazo derecho (−) a la pierna izquierda (+), en la dirección principal del corazón, así que en ella las ondas P, R y T apuntan hacia arriba."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_step",
+      "stepId": "e7-paper",
+      "weight": 191,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09",
+              "agent/scratch-es/10"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          },
+          {
+            "id": "e6-leads",
+            "title": "Vista desde la piel: derivaciones",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/11",
+              "agent/scratch-es/12"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Los electrodos en la piel captan alrededor de 1 mV. Cada derivación compara dos puntos. La derivación II va del brazo derecho (−) a la pierna izquierda (+), en la dirección principal del corazón, así que en ella las ondas P, R y T apuntan hacia arriba."
+          },
+          {
+            "id": "e7-paper",
+            "title": "Cómo leer el papel",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -30,
+              "y": 720,
+              "width": 1420,
+              "height": 420
+            },
+            "layers": [
+              "agent/scratch-es/11",
+              "agent/scratch-es/12"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Los electrodos en la piel captan alrededor de 1 mV. Cada derivación compara dos puntos. La derivación II va del brazo derecho (−) a la pierna izquierda (+), en la dirección principal del corazón, así que en ella las ondas P, R y T apuntan hacia arriba."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "delete_elements",
+      "stepId": "e7-paper",
+      "count": 1,
+      "weight": 153,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09",
+              "agent/scratch-es/10"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          },
+          {
+            "id": "e6-leads",
+            "title": "Vista desde la piel: derivaciones",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/11",
+              "agent/scratch-es/12"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Los electrodos en la piel captan alrededor de 1 mV. Cada derivación compara dos puntos. La derivación II va del brazo derecho (−) a la pierna izquierda (+), en la dirección principal del corazón, así que en ella las ondas P, R y T apuntan hacia arriba."
+          },
+          {
+            "id": "e7-paper",
+            "title": "Cómo leer el papel",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -30,
+              "y": 720,
+              "width": 1420,
+              "height": 420
+            },
+            "layers": [
+              "agent/scratch-es/13"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · +"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "e7-paper",
+      "count": 1,
+      "weight": 293,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09",
+              "agent/scratch-es/10"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          },
+          {
+            "id": "e6-leads",
+            "title": "Vista desde la piel: derivaciones",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/11",
+              "agent/scratch-es/12"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Los electrodos en la piel captan alrededor de 1 mV. Cada derivación compara dos puntos. La derivación II va del brazo derecho (−) a la pierna izquierda (+), en la dirección principal del corazón, así que en ella las ondas P, R y T apuntan hacia arriba."
+          },
+          {
+            "id": "e7-paper",
+            "title": "Cómo leer el papel",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -30,
+              "y": 720,
+              "width": 1420,
+              "height": 420
+            },
+            "layers": [
+              "agent/scratch-es/13",
+              "agent/scratch-es/14"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · +"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "e7-paper",
+      "count": 79,
+      "weight": 11321,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09",
+              "agent/scratch-es/10"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          },
+          {
+            "id": "e6-leads",
+            "title": "Vista desde la piel: derivaciones",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/11",
+              "agent/scratch-es/12"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Los electrodos en la piel captan alrededor de 1 mV. Cada derivación compara dos puntos. La derivación II va del brazo derecho (−) a la pierna izquierda (+), en la dirección principal del corazón, así que en ella las ondas P, R y T apuntan hacia arriba."
+          },
+          {
+            "id": "e7-paper",
+            "title": "Cómo leer el papel",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -30,
+              "y": 720,
+              "width": 1420,
+              "height": 420
+            },
+            "layers": [
+              "agent/scratch-es/13",
+              "agent/scratch-es/14",
+              "agent/scratch-es/15"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · +"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "e7-paper",
+      "count": 34,
+      "weight": 5444,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09",
+              "agent/scratch-es/10"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          },
+          {
+            "id": "e6-leads",
+            "title": "Vista desde la piel: derivaciones",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/11",
+              "agent/scratch-es/12"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Los electrodos en la piel captan alrededor de 1 mV. Cada derivación compara dos puntos. La derivación II va del brazo derecho (−) a la pierna izquierda (+), en la dirección principal del corazón, así que en ella las ondas P, R y T apuntan hacia arriba."
+          },
+          {
+            "id": "e7-paper",
+            "title": "Cómo leer el papel",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -30,
+              "y": 720,
+              "width": 1420,
+              "height": 420
+            },
+            "layers": [
+              "agent/scratch-es/13",
+              "agent/scratch-es/14",
+              "agent/scratch-es/15",
+              "agent/scratch-es/16"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Derivación II a la velocidad estándar de 25 mm por segundo. Un cuadro grande mide 5 mm: · en horizontal, 0,20 s (cada cuadrito de 1 mm que tiene dentro es 0,04 s); en vertical, 0,5 mV."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "e8-rate",
+      "weight": 210,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09",
+              "agent/scratch-es/10"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          },
+          {
+            "id": "e6-leads",
+            "title": "Vista desde la piel: derivaciones",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/11",
+              "agent/scratch-es/12"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Los electrodos en la piel captan alrededor de 1 mV. Cada derivación compara dos puntos. La derivación II va del brazo derecho (−) a la pierna izquierda (+), en la dirección principal del corazón, así que en ella las ondas P, R y T apuntan hacia arriba."
+          },
+          {
+            "id": "e7-paper",
+            "title": "Cómo leer el papel",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -30,
+              "y": 720,
+              "width": 1420,
+              "height": 420
+            },
+            "layers": [
+              "agent/scratch-es/13",
+              "agent/scratch-es/14",
+              "agent/scratch-es/15",
+              "agent/scratch-es/16"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Derivación II a la velocidad estándar de 25 mm por segundo. Un cuadro grande mide 5 mm: · en horizontal, 0,20 s (cada cuadrito de 1 mm que tiene dentro es 0,04 s); en vertical, 0,5 mV."
+          },
+          {
+            "id": "e8-rate",
+            "title": "La frecuencia cardiaca a partir de las ondas R",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -30,
+              "y": 720,
+              "width": 1420,
+              "height": 420
+            },
+            "layers": [
+              "agent/scratch-es/13",
+              "agent/scratch-es/14",
+              "agent/scratch-es/15",
+              "agent/scratch-es/16"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Derivación II a la velocidad estándar de 25 mm por segundo. Un cuadro grande mide 5 mm: · en horizontal, 0,20 s (cada cuadrito de 1 mm que tiene dentro es 0,04 s); en vertical, 0,5 mV."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_step",
+      "stepId": "e8-rate",
+      "weight": 190,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09",
+              "agent/scratch-es/10"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          },
+          {
+            "id": "e6-leads",
+            "title": "Vista desde la piel: derivaciones",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/11",
+              "agent/scratch-es/12"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Los electrodos en la piel captan alrededor de 1 mV. Cada derivación compara dos puntos. La derivación II va del brazo derecho (−) a la pierna izquierda (+), en la dirección principal del corazón, así que en ella las ondas P, R y T apuntan hacia arriba."
+          },
+          {
+            "id": "e7-paper",
+            "title": "Cómo leer el papel",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -30,
+              "y": 720,
+              "width": 1420,
+              "height": 420
+            },
+            "layers": [
+              "agent/scratch-es/13",
+              "agent/scratch-es/14",
+              "agent/scratch-es/15",
+              "agent/scratch-es/16"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Derivación II a la velocidad estándar de 25 mm por segundo. Un cuadro grande mide 5 mm: · en horizontal, 0,20 s (cada cuadrito de 1 mm que tiene dentro es 0,04 s); en vertical, 0,5 mV."
+          },
+          {
+            "id": "e8-rate",
+            "title": "La frecuencia cardiaca a partir de las ondas R",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -30,
+              "y": 720,
+              "width": 1420,
+              "height": 560
+            },
+            "layers": [
+              "agent/scratch-es/13",
+              "agent/scratch-es/14",
+              "agent/scratch-es/15",
+              "agent/scratch-es/16"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Derivación II a la velocidad estándar de 25 mm por segundo. Un cuadro grande mide 5 mm: · en horizontal, 0,20 s (cada cuadrito de 1 mm que tiene dentro es 0,04 s); en vertical, 0,5 mV."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "delete_elements",
+      "stepId": "e8-rate",
+      "count": 1,
+      "weight": 150,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09",
+              "agent/scratch-es/10"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          },
+          {
+            "id": "e6-leads",
+            "title": "Vista desde la piel: derivaciones",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/11",
+              "agent/scratch-es/12"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Los electrodos en la piel captan alrededor de 1 mV. Cada derivación compara dos puntos. La derivación II va del brazo derecho (−) a la pierna izquierda (+), en la dirección principal del corazón, así que en ella las ondas P, R y T apuntan hacia arriba."
+          },
+          {
+            "id": "e7-paper",
+            "title": "Cómo leer el papel",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -30,
+              "y": 720,
+              "width": 1420,
+              "height": 420
+            },
+            "layers": [
+              "agent/scratch-es/13",
+              "agent/scratch-es/14",
+              "agent/scratch-es/15",
+              "agent/scratch-es/16"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Derivación II a la velocidad estándar de 25 mm por segundo. Un cuadro grande mide 5 mm: · en horizontal, 0,20 s (cada cuadrito de 1 mm que tiene dentro es 0,04 s); en vertical, 0,5 mV."
+          },
+          {
+            "id": "e8-rate",
+            "title": "La frecuencia cardiaca a partir de las ondas R",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -30,
+              "y": 720,
+              "width": 1420,
+              "height": 560
+            },
+            "layers": [
+              "agent/scratch-es/17"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Derivación II a la velocidad estándar de 25 mm por segundo. Un cuadro grande mide 5 mm: · en horizontal, 0,20 s (cada cuadrito de 1 mm que tiene dentro es 0,04 s); en vertical, 0,5 mV."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "e8-rate",
+      "count": 2,
+      "weight": 296,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09",
+              "agent/scratch-es/10"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          },
+          {
+            "id": "e6-leads",
+            "title": "Vista desde la piel: derivaciones",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/11",
+              "agent/scratch-es/12"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Los electrodos en la piel captan alrededor de 1 mV. Cada derivación compara dos puntos. La derivación II va del brazo derecho (−) a la pierna izquierda (+), en la dirección principal del corazón, así que en ella las ondas P, R y T apuntan hacia arriba."
+          },
+          {
+            "id": "e7-paper",
+            "title": "Cómo leer el papel",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -30,
+              "y": 720,
+              "width": 1420,
+              "height": 420
+            },
+            "layers": [
+              "agent/scratch-es/13",
+              "agent/scratch-es/14",
+              "agent/scratch-es/15",
+              "agent/scratch-es/16"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Derivación II a la velocidad estándar de 25 mm por segundo. Un cuadro grande mide 5 mm: · en horizontal, 0,20 s (cada cuadrito de 1 mm que tiene dentro es 0,04 s); en vertical, 0,5 mV."
+          },
+          {
+            "id": "e8-rate",
+            "title": "La frecuencia cardiaca a partir de las ondas R",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -30,
+              "y": 720,
+              "width": 1420,
+              "height": 560
+            },
+            "layers": [
+              "agent/scratch-es/18"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · De una onda R a la siguiente: el intervalo RR. · Aquí son 4 cuadros grandes: 4 × 0,20 s = 0,8 s."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "e8-rate",
+      "count": 6,
+      "weight": 965,
+      "board": {
+        "scene": "ECG",
+        "steps": [
+          {
+            "id": "e1-wiring",
+            "title": "El cableado del propio corazón",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/01"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · Cada latido empieza como una señal eléctrica. Nace en el nódulo sinusal, el marcapasos del propio corazón, y siempre sigue el mismo camino."
+          },
+          {
+            "id": "e2-p",
+            "title": "Onda P: las aurículas",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/02",
+              "agent/scratch-es/03"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · fibras de Purkinje en las paredes de los ventrículos · El nódulo sinusal dispara y la señal recorre las dos aurículas, que se contraen. En el ECG dibuja un pequeño bulto: la onda P."
+          },
+          {
+            "id": "e3-pr",
+            "title": "PR: una pausa en el nódulo AV",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/04",
+              "agent/scratch-es/05"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · PR · fibras de Purkinje en las paredes de los ventrículos · El nódulo AV retiene la señal un momento, para que las aurículas se vacíen en los ventrículos. Del inicio de P al inicio del QRS: el intervalo PR, normalmente de 0,12 a 0,20 s."
+          },
+          {
+            "id": "e4-qrs",
+            "title": "QRS: disparan los ventrículos",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/06",
+              "agent/scratch-es/07"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · La señal baja a toda velocidad por el haz de His y las fibras de Purkinje, y los dos ventrículos se contraen. Mucho músculo, gran pico: el complejo QRS, normalmente de menos de 0,12 s."
+          },
+          {
+            "id": "e5-t",
+            "title": "Onda T: los ventrículos se recuperan",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/09",
+              "agent/scratch-es/10"
+            ],
+            "text": "Cómo lee un ECG el corazón · nódulo sinusal (marcapasos) · R · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · Los ventrículos se recargan para el siguiente latido: la onda T. Las aurículas también se recuperan, pero su pequeña señal queda escondida dentro del QRS."
+          },
+          {
+            "id": "e6-leads",
+            "title": "Vista desde la piel: derivaciones",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -160,
+              "y": -130,
+              "width": 1560,
+              "height": 920
+            },
+            "layers": [
+              "agent/scratch-es/11",
+              "agent/scratch-es/12"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Los electrodos en la piel captan alrededor de 1 mV. Cada derivación compara dos puntos. La derivación II va del brazo derecho (−) a la pierna izquierda (+), en la dirección principal del corazón, así que en ella las ondas P, R y T apuntan hacia arriba."
+          },
+          {
+            "id": "e7-paper",
+            "title": "Cómo leer el papel",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -30,
+              "y": 720,
+              "width": 1420,
+              "height": 420
+            },
+            "layers": [
+              "agent/scratch-es/13",
+              "agent/scratch-es/14",
+              "agent/scratch-es/15",
+              "agent/scratch-es/16"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · Derivación II a la velocidad estándar de 25 mm por segundo. Un cuadro grande mide 5 mm: · en horizontal, 0,20 s (cada cuadrito de 1 mm que tiene dentro es 0,04 s); en vertical, 0,5 mV."
+          },
+          {
+            "id": "e8-rate",
+            "title": "La frecuencia cardiaca a partir de las ondas R",
+            "paper": "#ffffff",
+            "camera": {
+              "x": -30,
+              "y": 720,
+              "width": 1420,
+              "height": 560
+            },
+            "layers": [
+              "agent/scratch-es/18",
+              "agent/scratch-es/19"
+            ],
+            "text": "Cómo lee un ECG el corazón · brazo derecho · brazo izquierdo · − · nódulo sinusal (marcapasos) · R · derivación II · Aurícula derecha · Aurícula izquierda · nódulo AV · T · haz de His · P · Ventrículo derecho · Ventrículo izquierdo · Q · S · PR · QRS · fibras de Purkinje en las paredes de los ventrículos · pierna izquierda · + · De una onda R a la siguiente: el intervalo RR. · Aquí son 4 cuadros grandes: 4 × 0,20 s = 0,8 s. · RR · Regla rápida: 300 ÷ cuadros grandes entre ondas R = 300 ÷ 4 = 75"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "name": "Modelo vs agente",
+  "source": "3b15ddafb2d8e0f0b5de78c2607f0da0d4bd805004f1d1566ad42ac68e4bfacb",
+  "content": [
+    -25,
+    199.86111111111111,
+    1525,
+    1170
+  ],
+  "anchor": [
+    -89,
+    135.86111111111111,
+    1589,
+    1234
+  ],
+  "steps": [
+    {
+      "id": "dca76355-1988-4fc9-9f56-53336791710c",
+      "title": "El modelo y su ventana de contexto",
+      "paper": "#ffffff",
+      "camera": null,
+      "keepsPrevious": false,
+      "text": "Modelo · Ventana de contexto"
+    },
+    {
+      "id": "5fee879b-406a-45f6-a39f-d493875d7170",
+      "title": "1. El modelo: entra texto, sale texto",
+      "paper": "#ffffff",
+      "camera": null,
+      "keepsPrevious": false,
+      "text": "Un modelo es una función: contexto → siguiente token · Modelo · Ventana de contexto"
+    },
+    {
+      "id": "becf144c-0088-40e2-8338-16f46489eb30",
+      "title": "1. El modelo: entra texto, sale texto",
+      "paper": "#ffffff",
+      "camera": null,
+      "keepsPrevious": false,
+      "text": "Un modelo es una función: contexto → siguiente token · Modelo · lee todo el contexto · Ventana de contexto"
+    },
+    {
+      "id": "edd5c44e-b1f5-4fd4-beb7-f75c34b751c6",
+      "title": "1. El modelo: entra texto, sale texto",
+      "paper": "#ffffff",
+      "camera": null,
+      "keepsPrevious": false,
+      "text": "Un modelo es una función: contexto → siguiente token · Modelo · predice el siguiente token · lee todo el contexto · Ventana de contexto · generado por el modelo"
+    },
+    {
+      "id": "eb67754c-023a-4b48-b138-7b32922d2695",
+      "title": "1. El modelo: entra texto, sale texto",
+      "paper": "#ffffff",
+      "camera": {
+        "x": 604.71,
+        "y": 319.6803125,
+        "width": 478.91,
+        "height": 179.2996875
+      },
+      "keepsPrevious": false,
+      "text": "Un modelo es una función: contexto → siguiente token No recuerda entre llamadas, no actúa, no usa herramientas por sí mismo Solo genera texto · Modelo · predice el siguiente token · lee todo el contexto · Ventana de contexto · generado por el modelo"
+    },
+    {
+      "id": "paso-limite",
+      "title": "2. Un modelo solo no puede actuar",
+      "paper": "#ffffff",
+      "camera": {
+        "x": 604.71,
+        "y": 319.6803125,
+        "width": 478.91,
+        "height": 179.2996875
+      },
+      "keepsPrevious": true,
+      "text": "Un modelo solo no puede actuar · El modelo puede escribir: leer_archivo(\"notas.txt\") ...pero es solo texto. Nadie lo ejecuta, no hay resultado. · Modelo · escribe una llamada a herramienta · lee todo el contexto · Ventana de contexto · generado por el modelo"
+    },
+    {
+      "id": "h1-marco",
+      "title": "El harness: el entorno que envuelve al modelo",
+      "paper": "#ffffff",
+      "camera": {
+        "x": -40,
+        "y": 180,
+        "width": 1270,
+        "height": 690
+      },
+      "keepsPrevious": false,
+      "text": "El harness: el entorno que envuelve al modelo · HARNESS · </> · Modelo · escribe una llamada a herramienta · lee todo el contexto · Ventana de contexto · generado por el modelo"
+    },
+    {
+      "id": "h2-detecta",
+      "title": "El harness detecta la llamada",
+      "paper": "#ffffff",
+      "camera": {
+        "x": -40,
+        "y": 180,
+        "width": 1270,
+        "height": 690
+      },
+      "keepsPrevious": false,
+      "text": "El harness: el entorno que envuelve al modelo · HARNESS · </> · Modelo · escribe una llamada a herramienta · lee todo el contexto · Ventana de contexto · generado por el modelo · detecta la llamada: leer_archivo(\"notas.txt\")"
+    },
+    {
+      "id": "h3-ejecuta",
+      "title": "El harness ejecuta la herramienta",
+      "paper": "#ffffff",
+      "camera": {
+        "x": -40,
+        "y": 180,
+        "width": 1580,
+        "height": 690
+      },
+      "keepsPrevious": false,
+      "text": "El harness: el entorno que envuelve al modelo · HARNESS · </> · Modelo · escribe una llamada a herramienta · lee todo el contexto · Ventana de contexto · generado por el modelo · Herramientas · detecta la llamada: leer_archivo(\"notas.txt\") · >_ · la ejecuta de verdad · archivos · terminal · web"
+    },
+    {
+      "id": "h4-resultado",
+      "title": "El resultado vuelve al contexto",
+      "paper": "#ffffff",
+      "camera": {
+        "x": -40,
+        "y": 180,
+        "width": 1580,
+        "height": 690
+      },
+      "keepsPrevious": false,
+      "text": "El harness: el entorno que envuelve al modelo · HARNESS · </> · Modelo · escribe una llamada a herramienta · lee todo el contexto · Ventana de contexto · generado por el modelo · el resultado vuelve al contexto · resultado de herramienta · Herramientas · detecta la llamada: leer_archivo(\"notas.txt\") · >_ · la ejecuta de verdad · archivos · terminal · web"
+    },
+    {
+      "id": "h5-resumen",
+      "title": "Qué hace el harness",
+      "paper": "#ffffff",
+      "camera": {
+        "x": 620,
+        "y": 305,
+        "width": 520,
+        "height": 200
+      },
+      "keepsPrevious": false,
+      "text": "El harness: el entorno que envuelve al modelo · HARNESS · </> · El harness: • gestiona el contexto • detecta las llamadas a herramientas • las ejecuta de verdad • mete el resultado en el contexto · Modelo · escribe una llamada a herramienta · lee todo el contexto · Ventana de contexto · generado por el modelo · el resultado vuelve al contexto · resultado de herramienta · Herramientas · detecta la llamada: leer_archivo(\"notas.txt\") · >_ · la ejecuta de verdad · archivos · terminal · web"
+    },
+    {
+      "id": "a1-bucle",
+      "title": "El ciclo se repite",
+      "paper": "#ffffff",
+      "camera": {
+        "x": -40,
+        "y": 180,
+        "width": 1580,
+        "height": 690
+      },
+      "keepsPrevious": false,
+      "text": "Y el ciclo se repite · HARNESS · </> · 1. el modelo lee el contexto 2. pide herramientas... 3. el harness las ejecuta 4. el resultado vuelve al contexto ...y vuelta a empezar · Modelo · escribe una llamada a herramienta · vuelve a leer el contexto (ahora con el resultado) · Ventana de contexto · generado por el modelo · el resultado vuelve al contexto · resultado de herramienta · Herramientas · detecta la llamada: leer_archivo(\"notas.txt\") · >_ · la ejecuta de verdad · archivos · terminal · web"
+    },
+    {
+      "id": "a2-fin",
+      "title": "Hasta terminar la tarea",
+      "paper": "#ffffff",
+      "camera": {
+        "x": -40,
+        "y": 180,
+        "width": 1580,
+        "height": 690
+      },
+      "keepsPrevious": false,
+      "text": "...hasta terminar la tarea · HARNESS · </> · Cuando el modelo responde sin pedir más herramientas, el harness para el bucle: la tarea está hecha · Modelo · escribe una llamada a herramienta · vuelve a leer el contexto (ahora con el resultado) · Ventana de contexto · generado por el modelo · el resultado vuelve al contexto · resultado de herramienta · Herramientas · detecta la llamada: leer_archivo(\"notas.txt\") · >_ · la ejecuta de verdad · archivos · terminal · web"
+    },
+    {
+      "id": "a3-agente",
+      "title": "Agente = modelo + harness + herramientas",
+      "paper": "#ffffff",
+      "camera": {
+        "x": -40,
+        "y": 180,
+        "width": 1580,
+        "height": 690
+      },
+      "keepsPrevious": false,
+      "text": "Agente = modelo + harness + herramientas · AGENTE · HARNESS · </> · Todo junto, trabajando en bucle hacia un objetivo, es un agente · Modelo · escribe una llamada a herramienta · vuelve a leer el contexto (ahora con el resultado) · Ventana de contexto · generado por el modelo · el resultado vuelve al contexto · resultado de herramienta · Herramientas · detecta la llamada: leer_archivo(\"notas.txt\") · >_ · la ejecuta de verdad · archivos · terminal · web"
+    },
+    {
+      "id": "a4-resumen",
+      "title": "Resumen",
+      "paper": "#ffffff",
+      "camera": {
+        "x": -50,
+        "y": 870,
+        "width": 1470,
+        "height": 320
+      },
+      "keepsPrevious": false,
+      "text": "Agente = modelo + harness + herramientas · AGENTE · HARNESS · </> · Todo junto, trabajando en bucle hacia un objetivo, es un agente · Modelo · escribe una llamada a herramienta · vuelve a leer el contexto (ahora con el resultado) · Ventana de contexto · generado por el modelo · el resultado vuelve al contexto · resultado de herramienta · Herramientas · detecta la llamada: leer_archivo(\"notas.txt\") · >_ · la ejecuta de verdad · archivos · terminal · web · MODELO · HARNESS · </> · AGENTE · LLM · predice el siguiente token · contexto + herramientas + bucle · modelo + harness + herramientas trabajo en bucle para conseguir un objetivo · Claude Opus 5.5 Claude Sonnet 5.5 Claude Haiku 5.5 GPT 6 Astra Gemini Argon 4 ... · Claude Code (Anthropic) · Ejemplo: Lee los últimos correos y crea en notion un to-do list con las cosas que haya que hacer · Codex (OpenAI) · Antigravity (Google)"
+    }
+  ]
+}

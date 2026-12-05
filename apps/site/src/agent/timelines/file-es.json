@@ -1,0 +1,682 @@
+{
+  "id": "file-es",
+  "source": "a8aa126d4a089686902a061766b70b88b58822a3dc03b958809a030b5f34b1ab",
+  "content": [
+    -72,
+    -90,
+    896,
+    335
+  ],
+  "anchor": [
+    -136,
+    -154,
+    960,
+    399
+  ],
+  "start": {
+    "scene": null,
+    "steps": []
+  },
+  "calls": [
+    {
+      "tool": "create_scene",
+      "weight": 63,
+      "board": {
+        "scene": "Packs de baterías",
+        "steps": []
+      }
+    },
+    {
+      "tool": "create_step",
+      "stepId": "p1-cell",
+      "weight": 76,
+      "board": {
+        "scene": "Packs de baterías",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "Una celda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [],
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "p1-cell",
+      "count": 6,
+      "weight": 949,
+      "board": {
+        "scene": "Packs de baterías",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "Una celda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "p2-series",
+      "weight": 197,
+      "board": {
+        "scene": "Packs de baterías",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "Una celda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "En serie, los voltajes se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "p2-series",
+      "count": 3,
+      "weight": 548,
+      "board": {
+        "scene": "Packs de baterías",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "Una celda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "En serie, los voltajes se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01",
+              "agent/file-es/02"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 3,6 V + 3,6 V = 7,2 V"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "p2-series",
+      "count": 2,
+      "weight": 298,
+      "board": {
+        "scene": "Packs de baterías",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "Una celda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "En serie, los voltajes se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/03"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en serie (2S): el + de una toca el − de la siguiente. 7,2 V y siguen 3 Ah: 21,6 Wh · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 3,6 V + 3,6 V = 7,2 V"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "p3-parallel",
+      "weight": 205,
+      "board": {
+        "scene": "Packs de baterías",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "Una celda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "En serie, los voltajes se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/03"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en serie (2S): el + de una toca el − de la siguiente. 7,2 V y siguen 3 Ah: 21,6 Wh · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 3,6 V + 3,6 V = 7,2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "En paralelo, las capacidades se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "p3-parallel",
+      "count": 9,
+      "weight": 1370,
+      "board": {
+        "scene": "Packs de baterías",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "Una celda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "En serie, los voltajes se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/03"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en serie (2S): el + de una toca el − de la siguiente. 7,2 V y siguen 3 Ah: 21,6 Wh · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 3,6 V + 3,6 V = 7,2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "En paralelo, las capacidades se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01",
+              "agent/file-es/04"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "p3-parallel",
+      "count": 3,
+      "weight": 347,
+      "board": {
+        "scene": "Packs de baterías",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "Una celda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "En serie, los voltajes se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/03"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en serie (2S): el + de una toca el − de la siguiente. 7,2 V y siguen 3 Ah: 21,6 Wh · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 3,6 V + 3,6 V = 7,2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "En paralelo, las capacidades se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/05"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en paralelo (2P): todos los + juntos, todos los − juntos. Siguen 3,6 V, pero 6 Ah: 21,6 Wh · 3,6 V · 3 Ah · − · + · 3,6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "p4-both",
+      "weight": 194,
+      "board": {
+        "scene": "Packs de baterías",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "Una celda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "En serie, los voltajes se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/03"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en serie (2S): el + de una toca el − de la siguiente. 7,2 V y siguen 3 Ah: 21,6 Wh · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 3,6 V + 3,6 V = 7,2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "En paralelo, las capacidades se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/05"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en paralelo (2P): todos los + juntos, todos los − juntos. Siguen 3,6 V, pero 6 Ah: 21,6 Wh · 3,6 V · 3 Ah · − · + · 3,6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          },
+          {
+            "id": "p4-both",
+            "title": "Las dos cosas a la vez: 2S2P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/03"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en serie (2S): el + de una toca el − de la siguiente. 7,2 V y siguen 3 Ah: 21,6 Wh · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 3,6 V + 3,6 V = 7,2 V"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "p4-both",
+      "count": 10,
+      "weight": 1543,
+      "board": {
+        "scene": "Packs de baterías",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "Una celda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "En serie, los voltajes se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/03"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en serie (2S): el + de una toca el − de la siguiente. 7,2 V y siguen 3 Ah: 21,6 Wh · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 3,6 V + 3,6 V = 7,2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "En paralelo, las capacidades se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/05"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en paralelo (2P): todos los + juntos, todos los − juntos. Siguen 3,6 V, pero 6 Ah: 21,6 Wh · 3,6 V · 3 Ah · − · + · 3,6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          },
+          {
+            "id": "p4-both",
+            "title": "Las dos cosas a la vez: 2S2P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/03",
+              "agent/file-es/06"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en serie (2S): el + de una toca el − de la siguiente. 7,2 V y siguen 3 Ah: 21,6 Wh · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 3,6 V + 3,6 V = 7,2 V · 3,6 V · 3 Ah · 3,6 V · 3 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "p4-both",
+      "count": 4,
+      "weight": 392,
+      "board": {
+        "scene": "Packs de baterías",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "Una celda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "En serie, los voltajes se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/03"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en serie (2S): el + de una toca el − de la siguiente. 7,2 V y siguen 3 Ah: 21,6 Wh · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 3,6 V + 3,6 V = 7,2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "En paralelo, las capacidades se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/05"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en paralelo (2P): todos los + juntos, todos los − juntos. Siguen 3,6 V, pero 6 Ah: 21,6 Wh · 3,6 V · 3 Ah · − · + · 3,6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          },
+          {
+            "id": "p4-both",
+            "title": "Las dos cosas a la vez: 2S2P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/07"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos parejas en paralelo, cada pareja en serie (2S2P). 7,2 V y 6 Ah: 43,2 Wh · 3,6 V · 3 Ah · 3,6 V · 3 Ah · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 2 en serie: 7,2 V 2 en paralelo: 6 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "p5-ebike",
+      "weight": 197,
+      "board": {
+        "scene": "Packs de baterías",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "Una celda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "En serie, los voltajes se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/03"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en serie (2S): el + de una toca el − de la siguiente. 7,2 V y siguen 3 Ah: 21,6 Wh · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 3,6 V + 3,6 V = 7,2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "En paralelo, las capacidades se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/05"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en paralelo (2P): todos los + juntos, todos los − juntos. Siguen 3,6 V, pero 6 Ah: 21,6 Wh · 3,6 V · 3 Ah · − · + · 3,6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          },
+          {
+            "id": "p4-both",
+            "title": "Las dos cosas a la vez: 2S2P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/07"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos parejas en paralelo, cada pareja en serie (2S2P). 7,2 V y 6 Ah: 43,2 Wh · 3,6 V · 3 Ah · 3,6 V · 3 Ah · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 2 en serie: 7,2 V 2 en paralelo: 6 Ah"
+          },
+          {
+            "id": "p5-ebike",
+            "title": "Un pack real: una bici eléctrica",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/07"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos parejas en paralelo, cada pareja en serie (2S2P). 7,2 V y 6 Ah: 43,2 Wh · 3,6 V · 3 Ah · 3,6 V · 3 Ah · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 2 en serie: 7,2 V 2 en paralelo: 6 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "delete_elements",
+      "stepId": "p5-ebike",
+      "count": 17,
+      "weight": 255,
+      "board": {
+        "scene": "Packs de baterías",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "Una celda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "En serie, los voltajes se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/03"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en serie (2S): el + de una toca el − de la siguiente. 7,2 V y siguen 3 Ah: 21,6 Wh · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 3,6 V + 3,6 V = 7,2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "En paralelo, las capacidades se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/05"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en paralelo (2P): todos los + juntos, todos los − juntos. Siguen 3,6 V, pero 6 Ah: 21,6 Wh · 3,6 V · 3 Ah · − · + · 3,6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          },
+          {
+            "id": "p4-both",
+            "title": "Las dos cosas a la vez: 2S2P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/07"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos parejas en paralelo, cada pareja en serie (2S2P). 7,2 V y 6 Ah: 43,2 Wh · 3,6 V · 3 Ah · 3,6 V · 3 Ah · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 2 en serie: 7,2 V 2 en paralelo: 6 Ah"
+          },
+          {
+            "id": "p5-ebike",
+            "title": "Un pack real: una bici eléctrica",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/08"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos parejas en paralelo, cada pareja en serie (2S2P). 7,2 V y 6 Ah: 43,2 Wh"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "p5-ebike",
+      "count": 42,
+      "weight": 5317,
+      "board": {
+        "scene": "Packs de baterías",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "Una celda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "En serie, los voltajes se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/03"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en serie (2S): el + de una toca el − de la siguiente. 7,2 V y siguen 3 Ah: 21,6 Wh · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 3,6 V + 3,6 V = 7,2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "En paralelo, las capacidades se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/05"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en paralelo (2P): todos los + juntos, todos los − juntos. Siguen 3,6 V, pero 6 Ah: 21,6 Wh · 3,6 V · 3 Ah · − · + · 3,6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          },
+          {
+            "id": "p4-both",
+            "title": "Las dos cosas a la vez: 2S2P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/07"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos parejas en paralelo, cada pareja en serie (2S2P). 7,2 V y 6 Ah: 43,2 Wh · 3,6 V · 3 Ah · 3,6 V · 3 Ah · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 2 en serie: 7,2 V 2 en paralelo: 6 Ah"
+          },
+          {
+            "id": "p5-ebike",
+            "title": "Un pack real: una bici eléctrica",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/08",
+              "agent/file-es/09"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos parejas en paralelo, cada pareja en serie (2S2P). 7,2 V y 6 Ah: 43,2 Wh · 10 en serie, en horizontal: 10 × 3,6 V = 36 V · 4 en paralelo, en vertical: 4 × 3 Ah = 12 Ah"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "p5-ebike",
+      "count": 1,
+      "weight": 260,
+      "board": {
+        "scene": "Packs de baterías",
+        "steps": [
+          {
+            "id": "p1-cell",
+            "title": "Una celda",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/01"
+            ],
+            "text": "Cómo se monta un pack de baterías · Una celda de iones de litio: 3,6 V y 3 Ah. La energía que guarda es voltaje × capacidad: 3,6 V × 3 Ah = 10,8 Wh · − · + · 3,6 V · 3 Ah"
+          },
+          {
+            "id": "p2-series",
+            "title": "En serie, los voltajes se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/03"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en serie (2S): el + de una toca el − de la siguiente. 7,2 V y siguen 3 Ah: 21,6 Wh · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 3,6 V + 3,6 V = 7,2 V"
+          },
+          {
+            "id": "p3-parallel",
+            "title": "En paralelo, las capacidades se suman",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/05"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos celdas en paralelo (2P): todos los + juntos, todos los − juntos. Siguen 3,6 V, pero 6 Ah: 21,6 Wh · 3,6 V · 3 Ah · − · + · 3,6 V · 3 Ah · 3 Ah + 3 Ah = 6 Ah"
+          },
+          {
+            "id": "p4-both",
+            "title": "Las dos cosas a la vez: 2S2P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/07"
+            ],
+            "text": "Cómo se monta un pack de baterías · Dos parejas en paralelo, cada pareja en serie (2S2P). 7,2 V y 6 Ah: 43,2 Wh · 3,6 V · 3 Ah · 3,6 V · 3 Ah · − · + · 3,6 V · 3 Ah · 3,6 V · 3 Ah · 2 en serie: 7,2 V 2 en paralelo: 6 Ah"
+          },
+          {
+            "id": "p5-ebike",
+            "title": "Un pack real: una bici eléctrica",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/file-es/10"
+            ],
+            "text": "Cómo se monta un pack de baterías · Un pack de bici eléctrica: 10S4P, 40 celdas. 36 V y 12 Ah 36 V × 12 Ah = 432 Wh · 10 en serie, en horizontal: 10 × 3,6 V = 36 V · 4 en paralelo, en vertical: 4 × 3 Ah = 12 Ah"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -3,6 +3,8 @@
  * calls. The calls themselves, and what each one did to the board, come from the recorded runs
  * (src/agent/timelines/, made by scripts/render-agent-demo.mjs). `{ calls: n }` plays the next n calls of the record.
  */
+import type { Lang } from '../i18n';
+
 export type ScenarioId = 'scratch' | 'steps' | 'file' | 'image';
 
 export type DemoAttachment =
@@ -97,3 +99,81 @@ export const SCENARIOS: Scenario[] = [
     ],
   },
 ];
+
+/** The same four requests on the page in Spanish, played from the Spanish recordings (agent/*-es, demo/ecg-es). */
+export const SCENARIOS_ES: Scenario[] = [
+  {
+    id: 'scratch',
+    label: 'Desde cero',
+    request: 'Explica paso a paso cómo lee un ECG el corazón.',
+    attachments: [],
+    target: null,
+    script: [
+      { say: 'Haré una escena nueva en ocho pasos: primero el cableado del propio corazón, luego una onda del trazado en cada paso y, al final, cómo se lee el papel.' },
+      { calls: 4 },
+      { say: 'El paso 1 tiene el cableado: el nódulo sinusal, el nódulo AV y las ramas del haz. Cada paso empieza como copia del anterior, así que el corazón no se mueve y solo aparece la parte nueva.' },
+      { calls: 4 },
+      { say: 'Ya está la onda P. Ahora la pausa PR, el QRS y la onda T, una por paso.' },
+      { calls: 10 },
+      { say: 'El trazado está completo. Por último, dónde van los electrodos y cómo se lee el papel.' },
+      { calls: 3 },
+      { calls: 11 },
+      { say: 'Hecho: **8 pasos** en la nueva escena «ECG». El paso 7 se acerca a la tira de papel y el paso 8 calcula la frecuencia cardiaca a partir de las ondas R: 300 ÷ 4 cuadros grandes = 75 latidos por minuto.' },
+    ],
+  },
+  {
+    id: 'steps',
+    label: 'Cambiar dos pasos',
+    request: 'Muestra también la corriente en estos dos pasos. Mis alumnos la confunden con los electrones.',
+    attachments: [
+      { kind: 'step', stepId: 'b3-discharge', scene: 'Baterías', number: 3, title: 'Descarga: iones por dentro, electrones por fuera' },
+      { kind: 'step', stepId: 'b5-charge', scene: 'Baterías', number: 5, title: 'Carga: el cargador los devuelve' },
+    ],
+    target: { number: 1, name: 'Baterías' },
+    script: [
+      { calls: 3 },
+      { say: 'En los dos pasos, las flechas azules son los electrones. Añadiré la corriente en su propio color, en sentido contrario, con una frase que explique por qué. Los otros seis pasos se quedan como están.' },
+      { calls: 2 },
+      { say: 'El paso 3 está listo. Ahora el paso 5, donde el cargador invierte las dos.' },
+      { calls: 2 },
+      { say: 'Hecho. En el paso 3 la corriente (I) sale ahora por +, pasa por el móvil y entra por −; en el paso 5 el cargador la mete por +. Cada uno tiene una nota de por qué va en contra de los electrones.' },
+    ],
+  },
+  {
+    id: 'file',
+    label: 'Desde unos apuntes',
+    request: 'Haz una escena con estos apuntes para mi clase.',
+    attachments: [{ kind: 'document', name: 'packs-de-baterias.pdf', type: 'PDF', size: '50 KB', href: 'agent/files/packs-de-baterias.pdf' }],
+    target: null,
+    script: [
+      { say: 'Los apuntes tienen cinco partes: una celda, en serie, en paralelo, las dos cosas a la vez y un pack de bici eléctrica. Haré un paso para cada una, con el mismo dibujo de celda de principio a fin, para que la clase vea crecer el pack.' },
+      { calls: 3 },
+      { say: 'Ahora serie y paralelo, cada uno con su suma debajo de las celdas.' },
+      { calls: 6 },
+      { say: 'Ahora 2S2P, construido sobre el paso en serie para que su primera fila no se mueva.' },
+      { calls: 3 },
+      { say: 'Por último, la bici eléctrica: 40 celdas en una cuadrícula de 10 por 4.' },
+      { calls: 4 },
+      { say: 'Hecho: **5 pasos**, uno por cada parte de los apuntes, con las cuentas exactas (10,8 Wh para una celda, 432 Wh para la bici). He dejado fuera la pregunta «Te toca» para que la escena no dé la respuesta. Si quieres, la añado como último paso.' },
+    ],
+  },
+  {
+    id: 'image',
+    label: 'Desde un boceto',
+    request: 'Convierte mi boceto en un diagrama limpio, una derivación por paso.',
+    attachments: [{ kind: 'image', name: 'boceto-einthoven.jpg', src: 'agent/files/boceto-einthoven.jpg', alt: 'Un boceto a bolígrafo en papel cuadriculado del triángulo de Einthoven: los electrodos BD, BI y PI, las derivaciones I, II y III entre ellos, y II = I + III.' }],
+    target: null,
+    script: [
+      { say: 'Tu boceto es el triángulo de Einthoven: electrodos en el brazo derecho, el brazo izquierdo y la pierna izquierda, las tres derivaciones entre ellos y II = I + III. Mantendré tu disposición: empiezo solo con los electrodos y añado una derivación en cada paso.' },
+      { calls: 3 },
+      { say: 'Cada derivación nueva se dibuja en negrita mientras la anterior se atenúa, para que la clase siga la más reciente.' },
+      { calls: 11 },
+      { say: 'Por último, las tres derivaciones juntas, con la ley de Einthoven.' },
+      { calls: 3 },
+      { say: 'Hecho: **5 pasos**, de los tres electrodos a la ley de Einthoven, escrita como fórmula. Los colores no cambian en toda la escena: la derivación I en azul, la II en naranja y la III en verde.' },
+    ],
+  },
+];
+
+/** The four requests in a language of the page. */
+export const scenariosFor = (lang: Lang) => lang === 'es' ? SCENARIOS_ES : SCENARIOS;

@@ -1,8 +1,44 @@
 import { keyAction, moveIndex, preparationOrder, type PresentAction } from '../../web/src/present/navigation';
 import type { Viewport } from '../../web/src/present/framing';
 import { cameraMotion, drawingUrl, placeStep, PLAYER_VIEW, type DemoDeck } from './deck';
+import type { Lang } from './i18n';
 
-export type Demo = { slug: string; deck: DemoDeck; note: string };
+/** A diagram on the page: its tab (`slug`), the folder its drawings are in (public/demo/<folder>/), its steps and a note on where it comes from. */
+export type Demo = { slug: string; folder: string; deck: DemoDeck; note: string };
+
+/** What the player says, in each language of the page. */
+export type PlayerWords = {
+  step: (number: number) => string;
+  where: (number: number, total: number) => string;
+  describe: (scene: string, number: number, total: number, title: string, text: string) => string;
+  loading: string;
+  failed: string;
+  fullScreen: string;
+  exitFullScreen: string;
+  exitFullScreenTitle: string;
+};
+export const PLAYER_WORDS: Record<Lang, PlayerWords> = {
+  en: {
+    step: (number) => `Step ${number}`,
+    where: (number, total) => `Step ${number} of ${total}`,
+    describe: (scene, number, total, title, text) => `${scene}, step ${number} of ${total}: ${title}. The drawing reads: ${text}`,
+    loading: 'Loading the drawing…',
+    failed: "Couldn't draw this step.",
+    fullScreen: 'Full screen',
+    exitFullScreen: 'Exit full screen',
+    exitFullScreenTitle: 'Exit full screen (Esc)',
+  },
+  es: {
+    step: (number) => `Paso ${number}`,
+    where: (number, total) => `Paso ${number} de ${total}`,
+    describe: (scene, number, total, title, text) => `${scene}, paso ${number} de ${total}: ${title}. El dibujo dice: ${text}`,
+    loading: 'Cargando el dibujo…',
+    failed: 'No se ha podido dibujar este paso.',
+    fullScreen: 'Pantalla completa',
+    exitFullScreen: 'Salir de pantalla completa',
+    exitFullScreenTitle: 'Salir de pantalla completa (Esc)',
+  },
+};
 type Theme = 'light' | 'dark';
 type Page = { key: string; element: HTMLDivElement; ready: Promise<boolean> };
 
@@ -21,7 +57,9 @@ function required<T extends Element>(root: ParentNode, selector: string): T {
  * frames them with Present's framing and moves between them as Present does: the next steps are decoded before they
  * are needed, the new step fades in over the one it replaces, and a step's camera glides into place.
  */
-export function mountPlayer(root: HTMLElement, demos: Demo[], base: string) {
+export function mountPlayer(root: HTMLElement, list: Demo[], base: string, language: PlayerWords = PLAYER_WORDS.en) {
+  let demos = list;
+  let words = language;
   const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   const panel = required<HTMLElement>(root, '[role="tabpanel"]');
   const screen = required<HTMLElement>(root, '[data-screen]');
@@ -49,7 +87,7 @@ export function mountPlayer(root: HTMLElement, demos: Demo[], base: string) {
   let generation = 0;
   const pages = new Map<string, Page>();
 
-  const keyOf = (position: number) => `${demo.slug}/${demo.deck.steps[position].id}/${theme}`;
+  const keyOf = (position: number) => `${demo.folder}/${demo.deck.steps[position].id}/${theme}`;
 
   /** A step's page, made once and kept while it is near the one on screen. Its drawing is decoded before it is shown. */
   function page(position: number): Page {
@@ -67,7 +105,7 @@ export function mountPlayer(root: HTMLElement, demos: Demo[], base: string) {
     image.alt = '';
     image.decoding = 'async';
     image.draggable = false;
-    image.src = drawingUrl(base, demo.slug, step.id, theme);
+    image.src = drawingUrl(base, demo.folder, step.id, theme);
     place(image);
     element.append(background, image);
     stage.append(element);
@@ -112,15 +150,15 @@ export function mountPlayer(root: HTMLElement, demos: Demo[], base: string) {
   function describe() {
     const { deck } = demo;
     const step = deck.steps[index];
-    title.textContent = step.title || `Step ${index + 1}`;
-    where.setAttribute('aria-label', `Step ${index + 1} of ${deck.steps.length}`);
+    title.textContent = step.title || words.step(index + 1);
+    where.setAttribute('aria-label', words.where(index + 1, deck.steps.length));
     count.textContent = `${pad(index + 1)} / ${pad(deck.steps.length)}`;
     ticks.replaceChildren(...(deck.steps.length <= MAX_TICKS ? deck.steps.map((_, position) => {
       const tick = document.createElement('i');
       if (position === index) tick.className = 'on';
       return tick;
     }) : []));
-    text.textContent = `${deck.name}, step ${index + 1} of ${deck.steps.length}: ${step.title}. The drawing reads: ${step.text}`;
+    text.textContent = words.describe(deck.name, index + 1, deck.steps.length, step.title, step.text);
     screen.setAttribute('aria-label', deck.name);
     buttons.first.disabled = buttons.previous.disabled = index === 0;
     buttons.next.disabled = buttons.last.disabled = index === deck.steps.length - 1;
@@ -136,7 +174,7 @@ export function mountPlayer(root: HTMLElement, demos: Demo[], base: string) {
     const ok = await wanted.ready;
     if (mine !== generation) return;
     loading.hidden = true;
-    if (!ok) { loading.textContent = "Couldn't draw this step."; loading.hidden = false; }
+    if (!ok) { loading.textContent = words.failed; loading.hidden = false; }
     // Current on top, then the one it fades over; the neighbours wait underneath, already decoded.
     const motion = cameraMotion(demo.deck, shown, index);
     for (const candidate of pages.values()) {
@@ -176,7 +214,7 @@ export function mountPlayer(root: HTMLElement, demos: Demo[], base: string) {
     current = undefined;
     for (const { element } of pages.values()) element.remove();
     pages.clear();
-    loading.textContent = 'Loading the drawing…';
+    loading.textContent = words.loading;
     loading.hidden = false;
     if (started) void show(); else describe();
   }
@@ -216,16 +254,13 @@ export function mountPlayer(root: HTMLElement, demos: Demo[], base: string) {
       if (document.fullscreenElement) void document.exitFullscreen();
       else void screen.requestFullscreen().then(() => screen.focus()).catch(() => {});
     });
-    document.addEventListener('fullscreenchange', () => {
-      const full = document.fullscreenElement === screen;
-      fullscreen.setAttribute('aria-label', full ? 'Exit full screen' : 'Full screen');
-      fullscreen.title = full ? 'Exit full screen (Esc)' : 'Full screen';
-      resize();
-    });
+    document.addEventListener('fullscreenchange', () => { labelFullscreen(); resize(); });
   }
   new ResizeObserver(() => resize()).observe(screen);
+  let laser: { showCursor: () => void } | undefined;
   dark.addEventListener('change', () => {
     theme = dark.matches ? 'dark' : 'light';
+    laser?.showCursor();
     if (!started) return;
     for (const { element } of pages.values()) element.remove();
     pages.clear();
@@ -233,10 +268,38 @@ export function mountPlayer(root: HTMLElement, demos: Demo[], base: string) {
     void show();
   });
 
+  function labelFullscreen() {
+    const full = document.fullscreenElement === screen;
+    fullscreen.setAttribute('aria-label', full ? words.exitFullScreen : words.fullScreen);
+    fullscreen.title = full ? words.exitFullScreenTitle : words.fullScreen;
+  }
+
   choose(demo.slug);
-  // The drawings load once the player comes near the screen, so they never hold up the rest of the page.
+  // The drawings load once the player comes near the screen, so they never hold up the rest of the page. So does
+  // the laser: hold the pointer on the drawing, as in Present.
   new IntersectionObserver((entries) => {
     inView = entries.some((entry) => entry.isIntersecting);
-    if (inView && !started) { started = true; void show(); }
+    if (inView && !started) {
+      started = true;
+      void show();
+      void import('./laser').then(({ mountLaser }) => { laser = mountLaser(screen, () => theme); });
+    }
   }, { rootMargin: '300px 0px' }).observe(screen);
+
+  return {
+    /** The same diagrams in another language: the tab and the step on screen stay. */
+    setDemos(next: Demo[], nextWords: PlayerWords) {
+      demos = next;
+      words = nextWords;
+      demo = demos.find((item) => item.slug === demo.slug) ?? demos[0];
+      index = Math.min(index, demo.deck.steps.length - 1);
+      note.textContent = demo.note;
+      labelFullscreen();
+      shown = undefined;
+      current = undefined;
+      for (const { element } of pages.values()) element.remove();
+      pages.clear();
+      if (started) void show(); else describe();
+    },
+  };
 }
