@@ -108,9 +108,10 @@ describe('the page', () => {
     expect(html).not.toMatch(/\sstyle="/);
   });
 
-  it('links the downloads to the latest release, the source and the licence', () => {
-    for (const platform of ['mac', 'windows']) {
-      expect(html).toMatch(new RegExp(`href="https://github.com/nahuelcostac/paso/releases/latest" data-platform="${platform}"`));
+  it('links each download to its installer and keeps the source and licence links', () => {
+    const installers = { mac: 'Paso-0.1.0-arm64.dmg', windows: 'Paso-Setup-0.1.0-x64.exe' };
+    for (const [platform, installer] of Object.entries(installers)) {
+      expect(html).toContain(`href="https://github.com/nahuelcostac/paso/releases/download/v0.1.0/${installer}" data-platform="${platform}"`);
     }
     expect(html).toContain('>Source on GitHub<');
     expect(html).toContain('href="https://github.com/nahuelcostac/paso/blob/main/LICENSE"');
