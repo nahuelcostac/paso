@@ -2,7 +2,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { spawn, type ChildProcess } from 'node:child_process';
 import { once } from 'node:events';
 import { existsSync } from 'node:fs';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { createServer } from 'node:net';
 import { homedir, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { randomBytes } from 'node:crypto';
@@ -29,9 +30,11 @@ async function startService() {
   let logs = '';
   const child = spawn(process.execPath, [join(root, 'apps/server/dist/cli.js')], { cwd: tmpdir(), stdio: ['ignore', 'pipe', 'pipe'], env: {
     ...process.env, PASO_PORT: '0', PASO_DATA_DIR: join(testRoot, 'projects'), PASO_RUNS_DIR: join(testRoot, 'runs'), PASO_SESSION_TOKEN: token,
+    PASO_DISCOVERY_FILE: '', PASO_CLIENTS_PATH: join(testRoot, 'clients.json'),
     PASO_WORKSPACES_PATH: join(testRoot, 'workspaces.json'), PASO_HARNESS_REGISTRY_PATH: join(testRoot, 'harnesses.json'),
     PASO_AGENT_WORKDIR: join(testRoot, 'agent-workspace'), PASO_AGENT_SESSIONS_PATH: join(testRoot, 'agent-sessions.json'),
   } });
+  service = child;
   child.stderr!.on('data', (bytes) => { logs += bytes.toString(); });
   url = await new Promise<string>((done, reject) => {
     const timer = setTimeout(() => reject(new Error(`Compiled service startup timed out. ${logs}`)), 10_000);
@@ -41,13 +44,13 @@ async function startService() {
       if (match) { clearTimeout(timer); done(match[1]); }
     });
   });
-  service = child;
 }
-async function stopService() {
-  if (!service || service.exitCode !== null) return;
-  const closed = once(service, 'exit');
-  service.kill('SIGTERM');
-  await closed;
+async function stopService(signal: 'SIGTERM' | 'SIGKILL' = 'SIGTERM') {
+  if (service?.pid && service.exitCode === null && service.signalCode === null) {
+    const exited = once(service, 'exit');
+    service.kill(signal);
+    await exited;
+  }
   service = undefined;
 }
 async function app<T = { error?: { code: string } }>(path: string, method = 'GET', body?: unknown, revision?: string): Promise<T> {
@@ -171,26 +174,52 @@ describe('the board MCP server started by an outside harness', () => {
     } finally { await agent.close(); }
   }, 20_000);
 
-  it('answers every tool at once with a clear error while Paso is closed, and follows Paso to its next port', async () => {
+  it('rejects tools promptly after an abrupt shutdown and follows Paso to its next port', async () => {
     const { token: clientToken } = await credential('agy');
     const agent = await connect(clientToken);
+    let staleConnections = 0;
+    const oldPort = createServer((socket) => { staleConnections += 1; socket.destroy(); });
     try {
-      await stopService();
-      expect(existsSync(discovery)).toBe(false);
+      expect((await value<{ projects: unknown[] }>(agent.client, 'list_projects')).projects).toHaveLength(1);
+      const before = url;
+      const published = await readFile(discovery, 'utf8');
+      await stopService('SIGKILL');
+      expect(await readFile(discovery, 'utf8')).toBe(published);
+
+      // Reuse the old port to check that MCP ignores the stale address and give Paso a different port on restart.
+      oldPort.listen(Number(new URL(before).port), '127.0.0.1');
+      await once(oldPort, 'listening');
       for (const [name, args] of [['list_projects', {}], ['get_open_board', {}], ['create_scene', { projectName: 'Física', name: 'x' }], ['create_loose_diagram', { name: 'x' }]] as const) {
         const started = Date.now();
         const result = await call(agent.client, name, args);
         expect(result.isError).toBe(true);
-        expect(text(result)).toContain('Open Paso to use its board tools.');
+        expect(text(result)).toContain('PASO_NOT_RUNNING. Open Paso to use its board tools.');
         expect(Date.now() - started).toBeLessThan(2000);
       }
-      // Paso opens again, on another port: the same server, unchanged, reaches it.
-      const before = url;
       await startService();
       expect(url).not.toBe(before);
+      expect(JSON.parse(await readFile(discovery, 'utf8'))).toMatchObject({ url });
       expect((await value<{ projects: unknown[] }>(agent.client, 'list_projects')).projects).toHaveLength(1);
-    } finally { await agent.close(); }
+      expect(staleConnections).toBe(0);
+    } finally {
+      await new Promise<void>((done) => { oldPort.close(() => done()); });
+      await agent.close();
+    }
   }, 30_000);
+
+  // Node terminates child processes abruptly on Windows even when asked to send SIGTERM.
+  it.skipIf(process.platform === 'win32')('removes the discovery file on a clean CLI shutdown', async () => {
+    const { token: clientToken } = await credential('Clean shutdown');
+    const agent = await connect(clientToken);
+    try {
+      expect(existsSync(discovery)).toBe(true);
+      await stopService();
+      expect(existsSync(discovery)).toBe(false);
+      const result = await call(agent.client, 'list_projects');
+      expect(result.isError).toBe(true);
+      expect(text(result)).toContain('PASO_NOT_RUNNING. Open Paso to use its board tools.');
+    } finally { await agent.close(); }
+  }, 20_000);
 
   it('refuses a malformed credential before starting, and agrees with the service on the default file', () => {
     expect(() => configuration({ PASO_CLIENT_TOKEN: 'paso-client.short' })).toThrow('not a Paso agent credential');
