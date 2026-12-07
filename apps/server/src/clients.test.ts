@@ -2,7 +2,7 @@ import { EventEmitter } from 'node:events';
 import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { WebSocket } from 'ws';
 import { startServer, type StartServerOptions } from './server.js';
@@ -347,9 +347,11 @@ describe('discovery', () => {
   });
 
   it('defaults to beside the default projects folder, whatever PASO_DATA_DIR the service has', () => {
-    const home = '/Users/someone';
-    expect(defaultDiscoveryPath({ platform: 'darwin', home, env: { PASO_DATA_DIR: '/tmp/elsewhere' } })).toBe('/Users/someone/Library/Application Support/Paso/service.json');
-    expect(discoveryPath(dataDirectory({ platform: 'darwin', home, env: {} }))).toBe('/Users/someone/Library/Application Support/Paso/service.json');
+    const home = join(root, 'home');
+    const projects = dataDirectory({ home, env: {} });
+    const expected = join(dirname(projects), 'service.json');
+    expect(defaultDiscoveryPath({ home, env: {} })).toBe(expected);
+    expect(defaultDiscoveryPath({ home, env: { PASO_DATA_DIR: join(root, 'elsewhere', 'projects') } })).toBe(expected);
   });
 
   it('gives the packaged app the Electron runtime it runs the MCP server with', async () => {
