@@ -6,7 +6,7 @@ import batteries from './decks/batteries.json';
 
 /** The diagrams on the page, in the order of their tabs in index.html. The Spanish ones are in es.ts. */
 export const DEMOS: Demo[] = [
-  { slug: 'model-vs-agent', folder: 'model-vs-agent', deck: modelVsAgent as DemoDeck, note: 'From the author’s own board, translated from Spanish.' },
+  { slug: 'model-vs-agent', folder: 'model-vs-agent', deck: modelVsAgent as DemoDeck, note: '' },
   { slug: 'batteries', folder: 'batteries', deck: batteries as DemoDeck, note: 'Drawn for this page by a script. The agent demo below changes two of its steps.' },
 ];
 

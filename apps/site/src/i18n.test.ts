@@ -42,7 +42,7 @@ describe('the page in Spanish', () => {
     expect(document.documentElement.lang).toBe('es');
     expect(document.title).toBe('Paso: explícalo paso a paso');
     expect($('meta[name="description"]').getAttribute('content')).toMatch(/^Paso es una pizarra gratuita/);
-    expect($('#agent-title').textContent).toBe('Pide un cambio a un agente');
+    expect($('#agent-title').textContent).toBe('Crea o edita con agentes');
     expect($('[data-agent-send]').getAttribute('aria-label')).toBe('Enviar');
     expect($('[data-action="first"]').title).toBe('Primer paso (Inicio)');
     expect($('.foot').textContent).toContain('Por Nahuel Costa');
@@ -53,6 +53,12 @@ describe('the page in Spanish', () => {
     expect(document.body.innerHTML).toBe(english);
     expect(document.documentElement.lang).toBe('en');
     expect(document.title).toBe('Paso: explain it step by step');
+  });
+
+  it.each(['en', 'es'] as const)('omits the computer-service card in %s', (lang) => {
+    translatePage(lang, SPANISH);
+    expect(document.querySelector('[data-i18n="facts.talks"]')).toBeNull();
+    expect($('.facts__list').textContent).not.toMatch(/Talks only to your computer|Solo habla con tu ordenador/);
   });
 });
 
