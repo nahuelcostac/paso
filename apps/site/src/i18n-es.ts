@@ -85,5 +85,5 @@ export const SPANISH: PageWords = {
   page: PAGE_ES,
   attrs: ATTRS_ES,
   title: 'Paso: explícalo paso a paso',
-  description: 'Paso es una pizarra gratuita para explicar un concepto paso a paso y presentarlo en clase. Funciona en tu ordenador, sin cuenta, y tu propio agente de IA puede dibujar en la misma pizarra.',
+  description: 'Paso es una pizarra gratuita para explicar conceptos paso a paso. Dibuja diagramas colaborativamente con tus propios agentes de IA, añade explicaciones paso a paso y preséntalos como diapositivas. Funciona en tu ordenador, sin cuenta.',
 };
