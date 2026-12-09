@@ -31,25 +31,28 @@ describe('the agent demo, shown whole (reduced motion)', () => {
   it('answers a request with the whole run at once, and undoes it', async () => {
     const demo = mountAgentDemo($('[data-agent-demo]'), '/paso/', { reducedMotion: () => true });
     await demo.ready;
-    expect($('[data-board-empty]').hidden).toBe(false);
+    // It starts on the heart, one step the agent builds on.
+    expect($('[data-board-empty]').hidden).toBe(true);
+    expect(tabs().map((tab) => tab.textContent)).toEqual(['01']);
     $<HTMLButtonElement>('[data-agent-send]').click();
     const log = $('[data-agent-log]');
-    expect(log.querySelector('.msg-user')?.textContent).toBe('Explain how an ECG reads the heart, step by step.');
-    const scratch = SCENARIOS[0];
-    for (const entry of scratch.script) if ('say' in entry) expect(log.textContent).toContain(entry.say.replace(/\*\*/g, ''));
-    expect(log.querySelectorAll('.work li')).toHaveLength(timeline('scratch').calls.length);
-    expect(log.querySelector('.work code')?.textContent).toBe('create_scene');
-    expect(tabs().map((tab) => tab.textContent)).toEqual(['01', '02', '03', '04', '05', '06', '07', '08']);
-    expect($('[data-board-scene]').textContent).toBe('ECG');
-    expect($('.run-end').textContent).toMatch(/\d\d:\d\d · 9 changes/);
-    expect(demo.state()).toMatchObject({ run: 'done', played: 32 });
+    expect(log.querySelector('.msg-user')?.textContent).toBe('Add one step per wave (P, PR, QRS and T), each with a card that explains it.');
+    const add = SCENARIOS[0];
+    for (const entry of add.script) if ('say' in entry) expect(log.textContent).toContain(entry.say.replace(/\*\*/g, ''));
+    expect(log.querySelectorAll('.work li')).toHaveLength(timeline('add').calls.length);
+    expect(log.querySelector('.work code')?.textContent).toBe('read_scene');
+    expect(tabs().map((tab) => tab.textContent)).toEqual(['01', '02', '03', '04', '05']);
+    expect($('[data-board-scene]').textContent).toBe('How the heart beats');
+    expect($('.run-end').textContent).toMatch(/\d\d:\d\d · 4 changes/);
+    expect(demo.state()).toMatchObject({ run: 'done', played: 13 });
 
     [...log.querySelectorAll('button')].find((button) => button.textContent === 'Undo run')!.click();
     expect($('[data-agent-undo]').hasAttribute('open')).toBe(true);
-    expect($$('[data-undo-lines] li').map((line) => line.textContent)).toEqual(['8 steps the agent created are deleted.', 'A scene the agent created is deleted.']);
+    expect($$('[data-undo-lines] li').map((line) => line.textContent)).toEqual(['4 steps the agent created are deleted.']);
     $<HTMLButtonElement>('[data-undo-confirm]').click();
-    expect(tabs()).toHaveLength(0);
-    expect($('[data-board-empty]').hidden).toBe(false);
+    // Back to the heart it started from.
+    expect(tabs().map((tab) => tab.textContent)).toEqual(['01']);
+    expect($('[data-board-title]').textContent).toBe('The heart');
     expect($('.run-end').textContent).toMatch(/· Undone$/);
     expect(document.activeElement).toBe($('[data-agent-send]'));
   });
@@ -110,15 +113,15 @@ describe('the agent demo in Spanish', () => {
   it('plays the Spanish run, in Spanish words, from the Spanish drawings', async () => {
     const demo = mountAgentDemo($('[data-agent-demo]'), '/paso/', { lang: 'es', reducedMotion: () => true });
     await demo.ready;
-    expect($('[data-agent-request]').textContent).toBe('Explica paso a paso cómo lee un ECG el corazón.');
-    expect($('[data-agent-target]').textContent).toBe('Todo el proyecto');
+    expect($('[data-agent-request]').textContent).toBe('Añade un paso por onda (P, PR, QRS y T) con una tarjeta que la explique.');
+    expect($('[data-agent-target]').textContent).toBe('01Cómo late el corazón');
     $<HTMLButtonElement>('[data-agent-send]').click();
-    expect($('[data-board-scene]').textContent).toBe('ECG');
-    expect($('.work li')?.textContent).toBe('Ha creado una escenacreate_scene');
-    expect($('.run-end').textContent).toMatch(/\d\d:\d\d · 9 cambios/);
-    for (const image of $$('[data-board-stage] img')) expect(image.getAttribute('src')).toMatch(/^\/paso\/(agent\/scratch-es|demo\/ecg-es)\//);
+    expect($('[data-board-scene]').textContent).toBe('Cómo late el corazón');
+    expect($('.work li')?.textContent).toBe('Ha leído la escenaread_scene');
+    expect($('.run-end').textContent).toMatch(/\d\d:\d\d · 4 cambios/);
+    for (const image of $$('[data-board-stage] img')) expect(image.getAttribute('src')).toMatch(/^\/paso\/agent\/add-es\//);
     [...$('[data-agent-log]').querySelectorAll('button')].find((button) => button.textContent === 'Deshacer ejecución')!.click();
-    expect($$('[data-undo-lines] li').map((line) => line.textContent)).toEqual(['Se borran 8 pasos que creó el agente.', 'Se borra una escena que creó el agente.']);
+    expect($$('[data-undo-lines] li').map((line) => line.textContent)).toEqual(['Se borran 4 pasos que creó el agente.']);
   });
 
   it('starts the request over in the other language, on the same option', async () => {
@@ -150,9 +153,9 @@ describe('the agent demo in Spanish', () => {
     expect($('[data-board-pill]').hidden).toBe(true);
     expect($$('input[name="agent-request"]').every((radio) => !(radio as HTMLInputElement).disabled)).toBe(true);
     await vi.advanceTimersByTimeAsync(40_000);
-    // Nothing from the old run lands afterwards.
+    // Nothing from the old run lands afterwards: the board stays on the heart it starts from.
     expect($('[data-agent-log]').children).toHaveLength(0);
-    expect(tabs()).toHaveLength(0);
+    expect(tabs()).toHaveLength(1);
   });
 });
 
@@ -170,14 +173,14 @@ describe('the agent demo at the pace of a run', () => {
     expect($('.working').textContent).toBe('Working · 0 s');
     await vi.advanceTimersByTimeAsync(1_000);
     // The first call runs: its row spins, and nothing has changed yet.
-    expect($('.work .work__now')?.textContent).toBe('Reading the scene');
+    expect($('.work .work__now')?.textContent).toBe('Reading the step');
     expect($('[data-board-pill-text]').textContent).toBe('Your agent is reading');
     expect(demo.state().played).toBe(0);
     await vi.advanceTimersByTimeAsync(4_000);
     expect(demo.state().played).toBeGreaterThan(0);
     const steps = SCENARIOS.find((scenario) => scenario.id === 'steps')!;
     await vi.advanceTimersByTimeAsync(runLength(plan(steps, timeline('steps'))));
-    expect(demo.state()).toMatchObject({ run: 'done', played: 7 });
+    expect(demo.state()).toMatchObject({ run: 'done', played: 6 });
     expect(send.getAttribute('aria-label')).toBe('Send');
     expect($('[data-board-pill]').hidden).toBe(true);
     expect($('.run-end').textContent).toMatch(/2 changes/);
@@ -204,7 +207,7 @@ describe('the agent demo at the pace of a run', () => {
     const demo = mountAgentDemo($('[data-agent-demo]'), '/paso/', { reducedMotion: () => true });
     await demo.ready;
     $<HTMLButtonElement>('[data-agent-send]').click();
-    expect(tabs()).toHaveLength(8);
+    expect(tabs()).toHaveLength(5);
     await pick('file');
     expect($('[data-agent-log]').children).toHaveLength(0);
     expect(tabs()).toHaveLength(0);

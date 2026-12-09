@@ -45,7 +45,7 @@ describe('the page in Spanish', () => {
     expect($('#agent-title').textContent).toBe('Pide un cambio a un agente');
     expect($('[data-agent-send]').getAttribute('aria-label')).toBe('Enviar');
     expect($('[data-action="first"]').title).toBe('Primer paso (Inicio)');
-    expect($('.foot').textContent).toContain('Diseñado y desarrollado por Nahuel Costa');
+    expect($('.foot').textContent).toContain('Por Nahuel Costa');
     expect($('.foot a[href="https://nahuelcosta.com"]').textContent).toBe('Nahuel Costa');
     // Links and markup inside the words survive.
     expect($('[data-i18n="facts.open"] a').getAttribute('href')).toBe('https://github.com/nahuelcostac/paso');
@@ -53,11 +53,6 @@ describe('the page in Spanish', () => {
     expect(document.body.innerHTML).toBe(english);
     expect(document.documentElement.lang).toBe('en');
     expect(document.title).toBe('Paso: explain it step by step');
-  });
-
-  it('says plainly that the app is in English', () => {
-    expect(PAGE_ES['facts.language']).toContain('La app está en inglés');
-    expect(html).toContain('<dt>Language</dt><dd>The app is in English.');
   });
 });
 

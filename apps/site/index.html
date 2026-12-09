@@ -9,12 +9,12 @@
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111113" />
     <title>Paso: explain it step by step</title>
-    <meta name="description" content="Paso is a free whiteboard for explaining a concept one step at a time and presenting it in class. It runs on your computer, with no account, and your own AI agent can draw on the same board." />
+    <meta name="description" content="Paso is a free whiteboard for explaining ideas step by step. Draw diagrams together with your own AI agents, add step-by-step explanations and present them as slides. Runs on your computer, with no account." />
     <link rel="canonical" href="https://nahuelcostac.github.io/paso/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Paso" />
     <meta property="og:title" content="Paso: explain it step by step" />
-    <meta property="og:description" content="A free whiteboard for explaining a concept one step at a time and presenting it in class. Local-first, no account, MIT licensed." />
+    <meta property="og:description" content="A free whiteboard for explaining ideas step by step, with your own AI agents. Local-first, no account, MIT licensed." />
     <meta property="og:url" content="https://nahuelcostac.github.io/paso/" />
     <meta property="og:image" content="https://nahuelcostac.github.io/paso/og.png" />
     <meta property="og:image:width" content="1200" />
@@ -33,7 +33,7 @@
         <nav class="top__nav" aria-label="Site" data-i18n-attrs="aria-label">
           <a href="#demo">Demo</a>
           <a href="#agent" data-i18n="nav.agent">Agent</a>
-          <a href="#facts" data-i18n="nav.facts">Facts</a>
+          <a href="#facts" data-i18n="nav.facts">Info</a>
           <a href="https://github.com/nahuelcostac/paso">GitHub</a>
         </nav>
         <div class="lang" role="group" aria-label="Language" data-lang-switch data-i18n-attrs="aria-label">
@@ -46,8 +46,8 @@
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
         <h1 id="hero-title">Paso</h1>
-        <p class="hero__lede" data-i18n="hero.lede">A whiteboard for explaining a concept one step at a time, and presenting it in class.</p>
-        <p class="hero__more" data-i18n="hero.more">Draw a diagram, build it up step by step, then walk your class through it with the arrow keys. It runs on your own computer, with no account, and the AI agent you already use can draw on the same board.</p>
+        <p class="hero__lede" data-i18n="hero.lede">A whiteboard for explaining ideas step by step.</p>
+        <p class="hero__more" data-i18n="hero.more">Draw diagrams together with agents, add step-by-step explanations and present them as slides. Runs on your computer. No account.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="https://github.com/nahuelcostac/paso/releases/download/v0.1.0/Paso-0.1.0-arm64.dmg" data-platform="mac" data-i18n="hero.mac">Download for Mac</a>
           <a class="btn btn--primary" href="https://github.com/nahuelcostac/paso/releases/download/v0.1.0/Paso-Setup-0.1.0-x64.exe" data-platform="windows" data-i18n="hero.windows">Download for Windows</a>
@@ -106,7 +106,7 @@
         <div class="section-head">
           <p class="eyebrow" data-i18n="agent.eyebrow">Agent</p>
           <h2 id="agent-title" data-i18n="agent.title">Ask an agent for a change</h2>
-          <p data-i18n="agent.intro">Pick a request and send it. The agent says what it will do, works through Paso’s board tools, and each change lands on the canvas as it makes it. Undo takes the whole run back.</p>
+          <p data-i18n="agent.intro">Start a diagram from scratch, or ask your agent for a change to one. The agent says what it will do, works through Paso’s board tools, and each change lands on the canvas as it makes it. If you don’t like it, you can easily undo the changes.</p>
         </div>
         <div class="studio" data-agent-demo>
           <section class="agent" aria-label="Agent chat" data-i18n-attrs="aria-label">
@@ -117,14 +117,14 @@
             <div class="agent__log" role="log" aria-label="Conversation with the agent" data-agent-log data-i18n-attrs="aria-label"></div>
             <fieldset class="requests">
               <legend class="requests__legend" data-i18n="agent.pick">Pick a request</legend>
-              <label class="request"><input type="radio" name="agent-request" value="scratch" checked /><span data-i18n="agent.req.scratch">From scratch</span></label>
+              <label class="request"><input type="radio" name="agent-request" value="add" checked /><span data-i18n="agent.req.add">Add steps</span></label>
               <label class="request"><input type="radio" name="agent-request" value="steps" /><span data-i18n="agent.req.steps">Change two steps</span></label>
               <label class="request"><input type="radio" name="agent-request" value="file" /><span data-i18n="agent.req.file">From a handout</span></label>
               <label class="request"><input type="radio" name="agent-request" value="image" /><span data-i18n="agent.req.image">From a sketch</span></label>
             </fieldset>
             <div class="composer">
               <div data-agent-attachments></div>
-              <p class="composer__input" data-agent-request data-i18n="agent.request">Explain how an ECG reads the heart, step by step.</p>
+              <p class="composer__input" data-agent-request data-i18n="agent.request">Add one step per wave (P, PR, QRS and T), each with a card that explains it.</p>
               <div class="composer__foot">
                 <span class="composer__agent" data-i18n="agent.yours">Your own agent</span>
                 <span class="spacer"></span>
@@ -164,7 +164,6 @@
             </div>
           </dialog>
         </div>
-        <p class="agent-demo__note" data-i18n="agent.note">A recorded demo: no model runs on this page, and nothing you pick is sent anywhere. Each run was recorded once through Paso’s real board tools, and the scenes it makes are in the repository. In the app, your own agent (Claude Code, Codex or Antigravity) does the work, on your computer.</p>
       </section>
 
       <section class="class wrap" aria-labelledby="class-title">
@@ -172,40 +171,38 @@
           <p class="eyebrow" data-i18n="class.eyebrow">In class</p>
           <h2 id="class-title" data-i18n="class.title">How a lesson is made</h2>
         </div>
-        <ol class="how">
-          <li data-i18n="class.1"><h3>Draw the first step</h3><p>A scene is a whiteboard. Draw the starting point with Excalidraw's shapes, arrows, text, images and LaTeX formulas.</p></li>
-          <li data-i18n="class.2"><h3>Build it up</h3><p>Each step is a full copy of the drawing. Duplicate it and add the next part, so nothing jumps on screen between steps.</p></li>
-          <li data-i18n="class.3"><h3>Present it</h3><p>Walk through the steps with the arrow keys. A step can zoom to the part that matters, and holding the pointer draws with a laser.</p></li>
-          <li data-i18n="class.4"><h3>Hand it out</h3><p>Export the scene to PowerPoint or PDF, one slide per step, to share it with your students afterwards.</p></li>
+        <ol class="road">
+          <li class="road__stop"><span class="road__icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><h3 data-i18n="class.1">Draw the first step</h3><span class="road__link" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 3 C 55 3, 45 97, 97 97"/></svg></span></li>
+          <li class="road__stop"><span class="road__icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></span><h3 data-i18n="class.2">Build it up</h3><span class="road__link" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 3 C 55 3, 45 97, 97 97"/></svg></span></li>
+          <li class="road__stop"><span class="road__icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m10 7 5 3-5 3Z"/></svg></span><h3 data-i18n="class.3">Present it</h3><span class="road__link" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 3 C 55 3, 45 97, 97 97"/></svg></span></li>
+          <li class="road__stop"><span class="road__icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span><h3 data-i18n="class.4">Hand it out</h3></li>
         </ol>
       </section>
 
       <section class="facts wrap" id="facts" aria-labelledby="facts-title">
         <div class="section-head">
-          <p class="eyebrow" data-i18n="facts.eyebrow">Facts</p>
+          <p class="eyebrow" data-i18n="facts.eyebrow">Info</p>
           <h2 id="facts-title" data-i18n="facts.title">What Paso is, plainly</h2>
         </div>
         <dl class="facts__list">
           <div data-i18n="facts.local"><dt>Local-first</dt><dd>Your projects are folders on your computer, with one readable JSON file per step. It works offline.</dd></div>
           <div data-i18n="facts.account"><dt>No account, no analytics</dt><dd>There is nothing to sign up for. Paso sends no telemetry or crash reports and does not check for updates.</dd></div>
-          <div data-i18n="facts.talks"><dt>Talks only to your computer</dt><dd>The app talks only to its own service, which listens on 127.0.0.1. Fonts and everything else ship with it.</dd></div>
-          <div data-i18n="facts.agents"><dt>Your own agents</dt><dd>The chat runs Claude Code, Codex or Antigravity (<code>agy</code>), installed and signed in by you. Paso stores no API keys, and by default the agent gets only the board tools: no shell, no file editing. That program sends your messages to its provider, under its terms.</dd></div>
+          <div data-i18n="facts.talks"><dt>Talks only to your computer</dt><dd>The app talks only to its own service. Fonts and everything else ship with it.</dd></div>
+          <div data-i18n="facts.agents"><dt>Your own agents</dt><dd>The chat runs Claude Code, Codex or Antigravity (<code>agy</code>), installed and signed in by you. Paso stores no API keys, and by default the agent gets only the board tools: no shell, no file editing.</dd></div>
           <div data-i18n="facts.undo"><dt>Changes you can undo</dt><dd>An agent's changes appear live on the canvas, and each run can be undone in one action.</dd></div>
           <div data-i18n="facts.mcp"><dt>MCP for agents outside the app</dt><dd>Connect an agent you run yourself (Claude Code, Codex, Cursor, Antigravity or any MCP client) to work on your boards while Paso is open.</dd></div>
-          <div data-i18n="facts.attach"><dt>Documents and images in the chat</dt><dd>Attach images and PDF, Markdown or text documents to a message, as far as the agent you picked can read them.</dd></div>
+          <div data-i18n="facts.attach"><dt>Documents and images in the chat</dt><dd>Attach images and PDF, Markdown or text documents to a message.</dd></div>
           <div data-i18n="facts.export"><dt>PowerPoint and PDF</dt><dd>Export a scene to <code>.pptx</code> or PDF, one slide per step, framed as in Present.</dd></div>
-          <div data-i18n="facts.latex"><dt>LaTeX formulas</dt><dd>Write a formula in LaTeX and it is drawn on the board, rendered on your computer.</dd></div>
+          <div data-i18n="facts.latex"><dt>LaTeX formulas</dt><dd>Support for adding LaTeX formulas.</dd></div>
           <div data-i18n="facts.open"><dt>Open source</dt><dd>MIT licence. The whole app is on <a href="https://github.com/nahuelcostac/paso">GitHub</a>.</dd></div>
           <div data-i18n="facts.platforms"><dt>Platforms</dt><dd>Installers are available for Mac with Apple Silicon and Windows 10 and 11 (x64). From the source, you can also <a href="https://github.com/nahuelcostac/paso/blob/main/docs/desktop.md">build the desktop app</a> or run Paso as a web app (Node 22.14, pnpm 10.28) in Chrome 123, Safari 17.5 or Firefox 120 and later.</dd></div>
-          <div data-i18n="facts.language"><dt>Language</dt><dd>The app is in English. Your scenes and their text can be in any language.</dd></div>
-          <div data-i18n="facts.chat"><dt>Requirements for the chat</dt><dd>Optional. The in-app agent needs Claude Code, Codex or Antigravity installed and signed in. Without one, everything else works.</dd></div>
         </dl>
       </section>
     </main>
 
     <footer class="foot">
       <div class="wrap foot__inner">
-        <p data-i18n="foot.by">Designed and built by <a href="https://nahuelcosta.com">Nahuel Costa</a></p>
+        <p data-i18n="foot.by">By <a href="https://nahuelcosta.com">Nahuel Costa</a></p>
         <p data-i18n="foot.links"><a href="https://github.com/nahuelcostac/paso/blob/main/LICENSE">MIT licence</a> · <a href="https://github.com/nahuelcostac/paso">github.com/nahuelcostac/paso</a> · <a href="llms.txt">llms.txt</a></p>
       </div>
     </footer>

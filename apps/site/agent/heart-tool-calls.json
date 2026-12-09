@@ -1,0 +1,397 @@
+{
+  "description": "How the agent demo added one step per wave to the heart in agent/heart-start, giving agent/heart: every board tool call, in order, with its arguments, as Paso's MCP server (apps/mcp) received it. The service started with a copy of agent/heart-start. One get_step_image call is left out: no browser was set up for image previews, so it failed, and it only reads.",
+  "start": "agent/heart-start",
+  "revisions": "Each call that changes a step takes the step’s revision. In this record it is always the revision returned by an earlier call (result.revision) on the same step, reads included, so a replay must pass the revision its own earlier call returned instead of the recorded one.",
+  "calls": [
+    {
+      "tool": "read_scene",
+      "arguments": {
+        "projectId": "heart",
+        "sceneId": "heartbeat"
+      },
+      "result": {
+        "revision": "6cbe1514d419c0097ce1125b78b056f8d793669a8b15ad6af573b76ad45c5b7c"
+      }
+    },
+    {
+      "tool": "read_step",
+      "arguments": {
+        "projectId": "heart",
+        "sceneId": "heartbeat",
+        "stepId": "h1-heart"
+      },
+      "result": {
+        "revision": "f505db0f8f6a8c0a30f2d5176b6b0ad8a1afc6e2e1162ab558716c78848d3d4f"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "heart",
+        "sceneId": "heartbeat",
+        "stepId": "h1-heart",
+        "revision": "f505db0f8f6a8c0a30f2d5176b6b0ad8a1afc6e2e1162ab558716c78848d3d4f",
+        "id": "h2-p",
+        "title": "P wave"
+      },
+      "result": {
+        "revision": "45dca1d2e2e1a87f11ba532b663d1230acae2a00125594e17e6aa26866674d3b"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "heart",
+        "sceneId": "heartbeat",
+        "stepId": "h1-heart",
+        "revision": "f505db0f8f6a8c0a30f2d5176b6b0ad8a1afc6e2e1162ab558716c78848d3d4f",
+        "id": "h3-pr",
+        "title": "PR segment"
+      },
+      "result": {
+        "revision": "f3dab6c650bdc95a764ed9ed78222cf808e48088b154472793316730e96765ea"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "heart",
+        "sceneId": "heartbeat",
+        "stepId": "h1-heart",
+        "revision": "f505db0f8f6a8c0a30f2d5176b6b0ad8a1afc6e2e1162ab558716c78848d3d4f",
+        "id": "h4-qrs",
+        "title": "QRS complex"
+      },
+      "result": {
+        "revision": "b41942efa9f03af135c8eb025a35723b52d857889b214e32e9c88b4c6c931f12"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "heart",
+        "sceneId": "heartbeat",
+        "stepId": "h1-heart",
+        "revision": "f505db0f8f6a8c0a30f2d5176b6b0ad8a1afc6e2e1162ab558716c78848d3d4f",
+        "id": "h5-t",
+        "title": "T wave"
+      },
+      "result": {
+        "revision": "bf40244c225cb2fc9c48eb1c60e2be7ee777fec26d32dbecc15638bb8a950772"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "heart",
+        "sceneId": "heartbeat",
+        "stepId": "h2-p",
+        "revision": "45dca1d2e2e1a87f11ba532b663d1230acae2a00125594e17e6aa26866674d3b",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "hl-p",
+            "x": 760,
+            "y": 340,
+            "width": 120,
+            "height": 75,
+            "strokeColor": "#f08c00",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "text",
+            "id": "lbl-p",
+            "x": 808,
+            "y": 298,
+            "text": "P",
+            "fontSize": 32,
+            "strokeColor": "#f08c00"
+          },
+          {
+            "type": "ellipse",
+            "id": "hl-atria",
+            "x": 15,
+            "y": 135,
+            "width": 460,
+            "height": 290,
+            "strokeColor": "#f08c00",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "rectangle",
+            "id": "card-p",
+            "x": 700,
+            "y": 580,
+            "width": 720,
+            "height": 200,
+            "strokeColor": "#f08c00",
+            "backgroundColor": "#fff3bf",
+            "fontSize": 24,
+            "label": "P wave: the atria depolarize\n\nThe SA node fires, and the electrical impulse spreads\nacross both atria, which contract and push blood\ninto the ventricles.\nSmall, rounded bump (about 0.08 to 0.10 s)."
+          },
+          {
+            "type": "arrow",
+            "id": "ar-p",
+            "fromId": "card-p",
+            "toId": "hl-p",
+            "strokeColor": "#f08c00"
+          }
+        ]
+      },
+      "result": {
+        "revision": "98d4c2a34f7ed777d059c66e81994e38f5785e2326bf138392c4fc74f54ca87c"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "heart",
+        "sceneId": "heartbeat",
+        "stepId": "h3-pr",
+        "revision": "f3dab6c650bdc95a764ed9ed78222cf808e48088b154472793316730e96765ea",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "hl-pr",
+            "x": 862,
+            "y": 372,
+            "width": 96,
+            "height": 56,
+            "strokeColor": "#7048e8",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "text",
+            "id": "lbl-pr",
+            "x": 888,
+            "y": 330,
+            "text": "PR",
+            "fontSize": 32,
+            "strokeColor": "#7048e8"
+          },
+          {
+            "type": "ellipse",
+            "id": "hl-avn",
+            "x": 195,
+            "y": 326,
+            "width": 80,
+            "height": 80,
+            "strokeColor": "#7048e8",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "rectangle",
+            "id": "card-pr",
+            "x": 700,
+            "y": 580,
+            "width": 720,
+            "height": 200,
+            "strokeColor": "#7048e8",
+            "backgroundColor": "#e5dbff",
+            "fontSize": 24,
+            "label": "PR segment: the AV node holds the signal\n\nThe impulse is briefly delayed at the AV node,\ngiving the ventricles time to fill with blood.\nThe line stays flat because almost no voltage reaches the skin.\n(The full PR interval is normally 0.12 to 0.20 s.)"
+          },
+          {
+            "type": "arrow",
+            "id": "ar-pr",
+            "fromId": "card-pr",
+            "toId": "hl-pr",
+            "strokeColor": "#7048e8"
+          }
+        ]
+      },
+      "result": {
+        "revision": "7be36adcfdf25d674b5738e615b8c307d660fd6ad22cc6837859a017270b1dab"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "heart",
+        "sceneId": "heartbeat",
+        "stepId": "h4-qrs",
+        "revision": "b41942efa9f03af135c8eb025a35723b52d857889b214e32e9c88b4c6c931f12",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "hl-qrs",
+            "x": 938,
+            "y": 180,
+            "width": 102,
+            "height": 285,
+            "strokeColor": "#e03131",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "text",
+            "id": "lbl-qrs",
+            "x": 1050,
+            "y": 195,
+            "text": "QRS",
+            "fontSize": 32,
+            "strokeColor": "#e03131"
+          },
+          {
+            "type": "ellipse",
+            "id": "hl-vent",
+            "x": 30,
+            "y": 360,
+            "width": 460,
+            "height": 330,
+            "strokeColor": "#e03131",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "rectangle",
+            "id": "card-qrs",
+            "x": 700,
+            "y": 580,
+            "width": 720,
+            "height": 230,
+            "strokeColor": "#e03131",
+            "backgroundColor": "#ffe3e3",
+            "fontSize": 24,
+            "label": "QRS complex: the ventricles depolarize\n\nThe impulse races down the bundle of His and the\nPurkinje fibres. The ventricles contract and pump\nblood to the lungs and the body.\nTall and sharp because the ventricles have the most\nmuscle (about 0.06 to 0.10 s). Atrial repolarization is hidden inside it."
+          },
+          {
+            "type": "arrow",
+            "id": "ar-qrs",
+            "fromId": "card-qrs",
+            "toId": "hl-qrs",
+            "strokeColor": "#e03131"
+          }
+        ]
+      },
+      "result": {
+        "revision": "6f1ed00cde42208feddbcd3c6303bb449f3ea081765691eb42cb04dd6f5604f7"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "heart",
+        "sceneId": "heartbeat",
+        "stepId": "h5-t",
+        "revision": "bf40244c225cb2fc9c48eb1c60e2be7ee777fec26d32dbecc15638bb8a950772",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "hl-t",
+            "x": 1100,
+            "y": 315,
+            "width": 170,
+            "height": 100,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "text",
+            "id": "lbl-t",
+            "x": 1176,
+            "y": 273,
+            "text": "T",
+            "fontSize": 32,
+            "strokeColor": "#1971c2"
+          },
+          {
+            "type": "ellipse",
+            "id": "hl-vent",
+            "x": 30,
+            "y": 360,
+            "width": 460,
+            "height": 330,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "rectangle",
+            "id": "card-t",
+            "x": 700,
+            "y": 580,
+            "width": 720,
+            "height": 200,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "#d0ebff",
+            "fontSize": 24,
+            "label": "T wave: the ventricles repolarize\n\nThe ventricle cells reset their electrical charge\nand the muscle relaxes, so the ventricles can refill\nbefore the next beat.\nBroad, rounded wave that comes after the flat ST segment."
+          },
+          {
+            "type": "arrow",
+            "id": "ar-t",
+            "fromId": "card-t",
+            "toId": "hl-t",
+            "strokeColor": "#1971c2"
+          }
+        ]
+      },
+      "result": {
+        "revision": "16df67656a92bfc0c4dd54763e240afe44ac3029e953a3b276c8f761c06697df"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "heart",
+        "sceneId": "heartbeat",
+        "stepId": "h4-qrs",
+        "revision": "6f1ed00cde42208feddbcd3c6303bb449f3ea081765691eb42cb04dd6f5604f7",
+        "elements": [
+          {
+            "id": "card-qrs",
+            "width": 720,
+            "label": "QRS complex: the ventricles depolarize\n\nThe impulse races down the bundle of His and the\nPurkinje fibres. The ventricles contract and pump\nblood to the lungs and the body.\nTall and sharp because the ventricles have the most\nmuscle (about 0.06 to 0.10 s).\nAtrial repolarization is hidden inside it."
+          }
+        ]
+      },
+      "result": {
+        "revision": "8f178ece09b3e5049baca0a270321474a186577f28782a58f5f43c833dc63bfe"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "heart",
+        "sceneId": "heartbeat",
+        "stepId": "h3-pr",
+        "revision": "7be36adcfdf25d674b5738e615b8c307d660fd6ad22cc6837859a017270b1dab",
+        "elements": [
+          {
+            "id": "card-pr",
+            "width": 720,
+            "label": "PR segment: the AV node holds the signal\n\nThe impulse is briefly delayed at the AV node,\ngiving the ventricles time to fill with blood.\nThe line stays flat: almost no voltage reaches the skin.\n(The full PR interval is normally 0.12 to 0.20 s.)"
+          }
+        ]
+      },
+      "result": {
+        "revision": "135a6e63a22624c71da3a3fc4b9a11c1de79c0472983b0fef7d5265c4be71f74"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "heart",
+        "sceneId": "heartbeat",
+        "stepId": "h5-t",
+        "revision": "16df67656a92bfc0c4dd54763e240afe44ac3029e953a3b276c8f761c06697df",
+        "elements": [
+          {
+            "id": "card-t",
+            "width": 720,
+            "label": "T wave: the ventricles repolarize\n\nThe ventricle cells reset their electrical charge\nand the muscle relaxes, so the ventricles can refill\nbefore the next beat.\nBroad, rounded wave after the flat ST segment."
+          }
+        ]
+      },
+      "result": {
+        "revision": "32448fc3bd40be77d2812ba2c107e59506615fc808bd8f5a5c63844bc32806dd"
+      }
+    }
+  ]
+}

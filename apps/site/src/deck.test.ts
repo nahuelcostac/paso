@@ -33,7 +33,7 @@ describe('the demo player', () => {
     expect(PLAYER_VIEW).toEqual(SLIDE_VIEW);
   });
 
-  for (const slug of ['model-vs-agent', 'batteries', 'ecg']) {
+  for (const slug of ['model-vs-agent', 'batteries']) {
     it(`shows each step of ${slug} exactly as Present and the export show it`, () => {
       const demo = deck(slug);
       const steps = sceneSteps(slug);

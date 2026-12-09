@@ -16,7 +16,7 @@ const fromScratch: Timeline = {
     { tool: 'duplicate_step', stepId: 'b', weight: 150, board: board('a', 'b') },
   ],
 };
-const scenario = (script: Scenario['script']): Scenario => ({ id: 'scratch', label: '', request: '', attachments: [], target: null, script });
+const scenario = (script: Scenario['script']): Scenario => ({ id: 'add', label: '', request: '', attachments: [], target: null, script });
 
 describe('a recorded run', () => {
   it('plays the script, its words and calls in order', () => {
@@ -96,7 +96,7 @@ describe('the chat', () => {
   });
 
   it('reads drawings from the site, in the theme on screen', () => {
-    expect(layerUrl('/paso/', 'agent/scratch/03', 'dark')).toBe('/paso/agent/scratch/03.dark.svg');
+    expect(layerUrl('/paso/', 'agent/add/03', 'dark')).toBe('/paso/agent/add/03.dark.svg');
     expect(layerUrl('/paso/', 'demo/batteries/b1-cell', 'light')).toBe('/paso/demo/batteries/b1-cell.light.svg');
   });
 });

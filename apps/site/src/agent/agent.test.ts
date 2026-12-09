@@ -24,13 +24,11 @@ const comparable = (step: Step) => JSON.stringify({
 
 describe('the agent demo', () => {
   it('has the four requests of the task in each language, each with a recorded run', () => {
-    const ids = ['scratch', 'steps', 'file', 'image'];
+    const ids = ['add', 'steps', 'file', 'image'];
     expect(SCENARIOS.map((scenario) => scenario.id)).toEqual(ids);
     expect(SCENARIOS_ES.map((scenario) => scenario.id)).toEqual(ids);
     for (const lang of ['en', 'es'] as const) expect(agentRuns.filter((run) => run.lang === lang).map((run) => run.scenario)).toEqual(ids);
     expect(read('index.html').match(/name="agent-request" value="(\w+)"/g)?.map((input) => input.split('"')[3])).toEqual(ids);
-    expect(read('index.html')).toContain('A recorded demo: no model runs on this page');
-    expect(PAGE_ES['agent.note']).toContain('Una demo grabada: en esta página no se ejecuta ningún modelo');
     // The options on the page are the requests' names, in both languages.
     expect(SCENARIOS.map((scenario) => scenario.label)).toEqual(ids.map((id) => read('index.html').match(new RegExp(`value="${id}"[^>]*/><span[^>]*>([^<]+)<`))?.[1]));
     expect(SCENARIOS_ES.map((scenario) => scenario.label)).toEqual(ids.map((id) => PAGE_ES[`agent.req.${id}`]));

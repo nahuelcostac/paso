@@ -21,14 +21,11 @@ function tree(slug: string) {
 }
 
 describe('the demo scenes', () => {
-  it('are the three scenes in English and in Spanish, two of them in the player', () => {
-    expect(slugs).toEqual(['batteries', 'batteries-es', 'ecg', 'ecg-es', 'model-vs-agent', 'model-vs-agent-es']);
+  it('are the two scenes of the player, in English and in Spanish', () => {
+    expect(slugs).toEqual(['batteries', 'batteries-es', 'model-vs-agent', 'model-vs-agent-es']);
     const main = read('src/main.ts');
     for (const slug of ['model-vs-agent', 'batteries']) expect(main).toContain(`decks/${slug}.json`);
     for (const slug of ['model-vs-agent-es', 'batteries-es']) expect(read('src/es.ts')).toContain(`decks/${slug}.json`);
-    // The ECG is not in the player: the agent demo draws it from scratch (src/agent/agent.test.ts).
-    expect(main).not.toContain('ecg');
-    expect(read('index.html')).not.toContain('data-slug="ecg"');
   });
 
   for (const slug of slugs) {
@@ -115,7 +112,7 @@ describe('the page', () => {
     }
     expect(html).toContain('>Source on GitHub<');
     expect(html).toContain('href="https://github.com/nahuelcostac/paso/blob/main/LICENSE"');
-    expect(html).toContain('Designed and built by <a href="https://nahuelcosta.com">Nahuel Costa</a>');
+    expect(html).toContain('By <a href="https://nahuelcosta.com">Nahuel Costa</a>');
   });
 
   it('has a share image and a summary for language models', () => {

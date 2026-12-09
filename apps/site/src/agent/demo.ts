@@ -22,13 +22,13 @@ export type AgentDemoOptions = {
 
 const LOADERS: Record<Lang, Record<ScenarioId, () => Promise<{ default: unknown }>>> = {
   en: {
-    scratch: () => import('./timelines/scratch.json'),
+    add: () => import('./timelines/add.json'),
     steps: () => import('./timelines/steps.json'),
     file: () => import('./timelines/file.json'),
     image: () => import('./timelines/image.json'),
   },
   es: {
-    scratch: () => import('./timelines/scratch-es.json'),
+    add: () => import('./timelines/add-es.json'),
     steps: () => import('./timelines/steps-es.json'),
     file: () => import('./timelines/file-es.json'),
     image: () => import('./timelines/image-es.json'),

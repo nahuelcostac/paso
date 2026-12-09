@@ -1,0 +1,665 @@
+{
+  "id": "add-es",
+  "source": "f6bdea59a11e7643e5b53f687acd85e1f94c4d3191306ac9362cf974350de2e7",
+  "content": [
+    -300,
+    -60,
+    1604,
+    844
+  ],
+  "anchor": [
+    -364,
+    -124,
+    1668,
+    908
+  ],
+  "start": {
+    "scene": "Cómo late el corazón",
+    "steps": [
+      {
+        "id": "h1-heart",
+        "title": "El corazón",
+        "paper": "#ffffff",
+        "camera": null,
+        "layers": [
+          "agent/add-es/01"
+        ],
+        "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "tool": "read_scene",
+      "weight": 46
+    },
+    {
+      "tool": "read_step",
+      "stepId": "h1-heart",
+      "weight": 66
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "h2-p",
+      "weight": 173,
+      "board": {
+        "scene": "Cómo late el corazón",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "El corazón",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h2-p",
+            "title": "Onda P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "h3-pr",
+      "weight": 179,
+      "board": {
+        "scene": "Cómo late el corazón",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "El corazón",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h2-p",
+            "title": "Onda P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h3-pr",
+            "title": "Segmento PR",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "h4-qrs",
+      "weight": 181,
+      "board": {
+        "scene": "Cómo late el corazón",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "El corazón",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h2-p",
+            "title": "Onda P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h3-pr",
+            "title": "Segmento PR",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "Complejo QRS",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "h5-t",
+      "weight": 173,
+      "board": {
+        "scene": "Cómo late el corazón",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "El corazón",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h2-p",
+            "title": "Onda P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h3-pr",
+            "title": "Segmento PR",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "Complejo QRS",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h5-t",
+            "title": "Onda T",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "h2-p",
+      "count": 5,
+      "weight": 994,
+      "board": {
+        "scene": "Cómo late el corazón",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "El corazón",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h2-p",
+            "title": "Onda P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01",
+              "agent/add-es/02"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · P · nódulo AV · ventrículos · Onda P: las aurículas se despolarizan El nódulo sinusal dispara y el impulso eléctrico recorre las dos aurículas, que se contraen y empujan la sangre a los ventrículos. Pequeña y redondeada (unos 0,08 a 0,10 s)."
+          },
+          {
+            "id": "h3-pr",
+            "title": "Segmento PR",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "Complejo QRS",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h5-t",
+            "title": "Onda T",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "h3-pr",
+      "count": 5,
+      "weight": 1038,
+      "board": {
+        "scene": "Cómo late el corazón",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "El corazón",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h2-p",
+            "title": "Onda P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01",
+              "agent/add-es/02"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · P · nódulo AV · ventrículos · Onda P: las aurículas se despolarizan El nódulo sinusal dispara y el impulso eléctrico recorre las dos aurículas, que se contraen y empujan la sangre a los ventrículos. Pequeña y redondeada (unos 0,08 a 0,10 s)."
+          },
+          {
+            "id": "h3-pr",
+            "title": "Segmento PR",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01",
+              "agent/add-es/03"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · PR · ventrículos · Segmento PR: el nódulo AV retiene la señal El impulso se retrasa un momento en el nódulo AV y así los ventrículos tienen tiempo de llenarse. La línea queda plana porque casi no llega voltaje a la piel. (El intervalo PR completo dura de 0,12 a 0,20 s.)"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "Complejo QRS",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h5-t",
+            "title": "Onda T",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "h4-qrs",
+      "count": 5,
+      "weight": 1121,
+      "board": {
+        "scene": "Cómo late el corazón",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "El corazón",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h2-p",
+            "title": "Onda P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01",
+              "agent/add-es/02"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · P · nódulo AV · ventrículos · Onda P: las aurículas se despolarizan El nódulo sinusal dispara y el impulso eléctrico recorre las dos aurículas, que se contraen y empujan la sangre a los ventrículos. Pequeña y redondeada (unos 0,08 a 0,10 s)."
+          },
+          {
+            "id": "h3-pr",
+            "title": "Segmento PR",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01",
+              "agent/add-es/03"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · PR · ventrículos · Segmento PR: el nódulo AV retiene la señal El impulso se retrasa un momento en el nódulo AV y así los ventrículos tienen tiempo de llenarse. La línea queda plana porque casi no llega voltaje a la piel. (El intervalo PR completo dura de 0,12 a 0,20 s.)"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "Complejo QRS",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01",
+              "agent/add-es/04"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · QRS · aurículas · nódulo AV · ventrículos · Complejo QRS: los ventrículos se despolarizan El impulso baja a toda prisa por el haz de His y las fibras de Purkinje. Los ventrículos se contraen y bombean la sangre a los pulmones y al cuerpo. Alto y picudo porque los ventrículos tienen más músculo (unos 0,06 a 0,10 s). La repolarización auricular queda oculta en él."
+          },
+          {
+            "id": "h5-t",
+            "title": "Onda T",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "h5-t",
+      "count": 5,
+      "weight": 1028,
+      "board": {
+        "scene": "Cómo late el corazón",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "El corazón",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h2-p",
+            "title": "Onda P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01",
+              "agent/add-es/02"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · P · nódulo AV · ventrículos · Onda P: las aurículas se despolarizan El nódulo sinusal dispara y el impulso eléctrico recorre las dos aurículas, que se contraen y empujan la sangre a los ventrículos. Pequeña y redondeada (unos 0,08 a 0,10 s)."
+          },
+          {
+            "id": "h3-pr",
+            "title": "Segmento PR",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01",
+              "agent/add-es/03"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · PR · ventrículos · Segmento PR: el nódulo AV retiene la señal El impulso se retrasa un momento en el nódulo AV y así los ventrículos tienen tiempo de llenarse. La línea queda plana porque casi no llega voltaje a la piel. (El intervalo PR completo dura de 0,12 a 0,20 s.)"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "Complejo QRS",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01",
+              "agent/add-es/04"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · QRS · aurículas · nódulo AV · ventrículos · Complejo QRS: los ventrículos se despolarizan El impulso baja a toda prisa por el haz de His y las fibras de Purkinje. Los ventrículos se contraen y bombean la sangre a los pulmones y al cuerpo. Alto y picudo porque los ventrículos tienen más músculo (unos 0,06 a 0,10 s). La repolarización auricular queda oculta en él."
+          },
+          {
+            "id": "h5-t",
+            "title": "Onda T",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01",
+              "agent/add-es/05"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · T · nódulo AV · ventrículos · Onda T: los ventrículos se repolarizan Las células de los ventrículos recuperan su carga eléctrica y el músculo se relaja, para que vuelvan a llenarse antes del siguiente latido. Onda ancha y redondeada que llega después del segmento ST plano."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "h4-qrs",
+      "count": 1,
+      "weight": 524,
+      "board": {
+        "scene": "Cómo late el corazón",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "El corazón",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h2-p",
+            "title": "Onda P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01",
+              "agent/add-es/02"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · P · nódulo AV · ventrículos · Onda P: las aurículas se despolarizan El nódulo sinusal dispara y el impulso eléctrico recorre las dos aurículas, que se contraen y empujan la sangre a los ventrículos. Pequeña y redondeada (unos 0,08 a 0,10 s)."
+          },
+          {
+            "id": "h3-pr",
+            "title": "Segmento PR",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01",
+              "agent/add-es/03"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · PR · ventrículos · Segmento PR: el nódulo AV retiene la señal El impulso se retrasa un momento en el nódulo AV y así los ventrículos tienen tiempo de llenarse. La línea queda plana porque casi no llega voltaje a la piel. (El intervalo PR completo dura de 0,12 a 0,20 s.)"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "Complejo QRS",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/06"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · QRS · aurículas · nódulo AV · ventrículos · Complejo QRS: los ventrículos se despolarizan El impulso baja a toda prisa por el haz de His y las fibras de Purkinje. Los ventrículos se contraen y bombean la sangre a los pulmones y al cuerpo. Alto y picudo porque los ventrículos tienen más músculo (unos 0,06 a 0,10 s). La repolarización auricular queda oculta en él."
+          },
+          {
+            "id": "h5-t",
+            "title": "Onda T",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01",
+              "agent/add-es/05"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · T · nódulo AV · ventrículos · Onda T: los ventrículos se repolarizan Las células de los ventrículos recuperan su carga eléctrica y el músculo se relaja, para que vuelvan a llenarse antes del siguiente latido. Onda ancha y redondeada que llega después del segmento ST plano."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "h3-pr",
+      "count": 1,
+      "weight": 445,
+      "board": {
+        "scene": "Cómo late el corazón",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "El corazón",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h2-p",
+            "title": "Onda P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01",
+              "agent/add-es/02"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · P · nódulo AV · ventrículos · Onda P: las aurículas se despolarizan El nódulo sinusal dispara y el impulso eléctrico recorre las dos aurículas, que se contraen y empujan la sangre a los ventrículos. Pequeña y redondeada (unos 0,08 a 0,10 s)."
+          },
+          {
+            "id": "h3-pr",
+            "title": "Segmento PR",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/07"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · PR · ventrículos · Segmento PR: el nódulo AV retiene la señal El impulso se retrasa un momento en el nódulo AV y así los ventrículos tienen tiempo de llenarse. La línea queda plana: casi no llega voltaje a la piel. (El intervalo PR completo dura de 0,12 a 0,20 s.)"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "Complejo QRS",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/06"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · QRS · aurículas · nódulo AV · ventrículos · Complejo QRS: los ventrículos se despolarizan El impulso baja a toda prisa por el haz de His y las fibras de Purkinje. Los ventrículos se contraen y bombean la sangre a los pulmones y al cuerpo. Alto y picudo porque los ventrículos tienen más músculo (unos 0,06 a 0,10 s). La repolarización auricular queda oculta en él."
+          },
+          {
+            "id": "h5-t",
+            "title": "Onda T",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01",
+              "agent/add-es/05"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · T · nódulo AV · ventrículos · Onda T: los ventrículos se repolarizan Las células de los ventrículos recuperan su carga eléctrica y el músculo se relaja, para que vuelvan a llenarse antes del siguiente latido. Onda ancha y redondeada que llega después del segmento ST plano."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "h5-t",
+      "count": 1,
+      "weight": 428,
+      "board": {
+        "scene": "Cómo late el corazón",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "El corazón",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · ventrículos"
+          },
+          {
+            "id": "h2-p",
+            "title": "Onda P",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/01",
+              "agent/add-es/02"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · P · nódulo AV · ventrículos · Onda P: las aurículas se despolarizan El nódulo sinusal dispara y el impulso eléctrico recorre las dos aurículas, que se contraen y empujan la sangre a los ventrículos. Pequeña y redondeada (unos 0,08 a 0,10 s)."
+          },
+          {
+            "id": "h3-pr",
+            "title": "Segmento PR",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/07"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · nódulo AV · PR · ventrículos · Segmento PR: el nódulo AV retiene la señal El impulso se retrasa un momento en el nódulo AV y así los ventrículos tienen tiempo de llenarse. La línea queda plana: casi no llega voltaje a la piel. (El intervalo PR completo dura de 0,12 a 0,20 s.)"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "Complejo QRS",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/06"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · QRS · aurículas · nódulo AV · ventrículos · Complejo QRS: los ventrículos se despolarizan El impulso baja a toda prisa por el haz de His y las fibras de Purkinje. Los ventrículos se contraen y bombean la sangre a los pulmones y al cuerpo. Alto y picudo porque los ventrículos tienen más músculo (unos 0,06 a 0,10 s). La repolarización auricular queda oculta en él."
+          },
+          {
+            "id": "h5-t",
+            "title": "Onda T",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add-es/08"
+            ],
+            "text": "¿Cómo late el corazón? · nódulo sinusal · ECG · aurículas · T · nódulo AV · ventrículos · Onda T: los ventrículos se repolarizan Las células de los ventrículos recuperan su carga eléctrica y el músculo se relaja, para que vuelvan a llenarse antes del siguiente latido. Onda ancha y redondeada, tras el segmento ST plano."
+          }
+        ]
+      }
+    }
+  ]
+}

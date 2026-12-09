@@ -66,7 +66,7 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 5px; border-radius: va
 /* Hero */
 .hero { padding-top: 72px; padding-bottom: 56px; }
 .hero h1 { font-size: 56px; line-height: 1.05; font-weight: var(--weight-bold); letter-spacing: -0.035em; }
-.hero__lede { max-width: 30ch; margin-top: var(--space-4); font-size: 28px; line-height: 1.25; font-weight: var(--weight-semibold); letter-spacing: var(--tracking-title); }
+.hero__lede { max-width: 48ch; margin-top: var(--space-4); font-size: 28px; line-height: 1.25; font-weight: var(--weight-semibold); letter-spacing: var(--tracking-title); }
 .hero__more { max-width: 62ch; margin-top: var(--space-4); color: var(--ink-2); font-size: 17px; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
 .hero__note { max-width: 70ch; margin-top: var(--space-3); color: var(--ink-3); font-size: var(--text-14); }
@@ -143,12 +143,28 @@ h3 { font-size: 17px; line-height: 1.35; font-weight: var(--weight-semibold); le
 @media (max-width: 479px) { .indicator__ticks { display: none; } }
 
 /* How a lesson is made */
-.how { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); padding: 0; list-style: none; counter-reset: how; }
-.how li { counter-increment: how; padding: var(--space-4); border-radius: var(--radius-card); background: var(--work-surface); box-shadow: 0 0 0 1px var(--work-line); }
-.how li::before { content: counter(how, decimal-leading-zero); display: inline-flex; align-items: center; height: 20px; padding: 0 6px; margin-bottom: var(--space-3); border-radius: var(--radius-sm); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-2); font-size: var(--text-12); font-weight: var(--weight-semibold); }
-.how p { margin-top: var(--space-2); color: var(--ink-2); font-size: 15px; }
-@media (max-width: 899px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 599px) { .how { grid-template-columns: minmax(0, 1fr); } }
+/* How a lesson is made: four stops on a winding road, the even ones lower, joined by dashed curves. */
+.road { --gap: 40px; --drop: 76px; --dot: 64px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); margin-top: var(--space-5); padding: 0; list-style: none; counter-reset: road; }
+.road__stop { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); text-align: center; counter-increment: road; }
+.road__stop:nth-child(even) { margin-top: var(--drop); }
+.road__icon { position: relative; z-index: 1; display: grid; place-items: center; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--work-surface); box-shadow: 0 0 0 1px var(--work-line); color: var(--ink); }
+.road__icon .i { width: 28px; height: 28px; }
+.road__icon::after { content: counter(road); position: absolute; top: -4px; right: -6px; display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--accent); color: var(--on-accent); font-size: var(--text-12); font-weight: var(--weight-semibold); }
+.road h3 { max-width: 16ch; font-size: 17px; line-height: 1.35; }
+.road__link { position: absolute; top: calc(var(--dot) / 2); left: calc(50% + var(--dot) / 2 + 10px); width: calc(100% + var(--gap) - var(--dot) - 20px); height: var(--drop); color: var(--ink-3); pointer-events: none; }
+.road__stop:nth-child(even) .road__link { top: calc(var(--dot) / 2 - var(--drop)); transform: scaleY(-1); }
+.road__link svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 5 6; stroke-linecap: round; }
+.road__link path { vector-effect: non-scaling-stroke; }
+.road__link::after { content: ''; position: absolute; right: 1px; bottom: calc(3% - 5px); width: 9px; height: 9px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+@media (max-width: 699px) {
+  /* One stop per row, alternating left and right, the road winding down between them. */
+  .road { --rise: 36px; --shift: 72px; grid-template-columns: minmax(0, 1fr); row-gap: var(--rise); }
+  .road__stop { flex-direction: row; text-align: left; gap: var(--space-4); }
+  .road__stop:nth-child(even) { margin-top: 0; margin-left: var(--shift); }
+  .road h3 { max-width: none; }
+  .road__link, .road__stop:nth-child(even) .road__link { top: var(--dot); left: calc(var(--dot) / 2); width: var(--rise); height: var(--shift); transform-origin: 0 0; transform: rotate(90deg) scaleY(-1); }
+  .road__stop:nth-child(even) .road__link { transform: rotate(90deg); }
+}
 
 /* Facts: a plain list of terms and one or two sentences each. */
 .facts__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-6); }
@@ -156,6 +172,21 @@ h3 { font-size: 17px; line-height: 1.35; font-weight: var(--weight-semibold); le
 .facts__list dt { font-weight: var(--weight-semibold); }
 .facts__list dd { margin-top: var(--space-1); color: var(--ink-2); font-size: 15px; }
 @media (max-width: 699px) { .facts__list { grid-template-columns: minmax(0, 1fr); } }
+/* Each fact has an icon: a tile, and the symbol drawn as a mask so it takes the theme's ink. */
+.facts__list > div { position: relative; padding-left: 52px; }
+.facts__list > div::before { content: ''; position: absolute; left: 0; top: var(--space-4); width: 36px; height: 36px; border-radius: var(--radius-md); background: var(--accent-soft); }
+.facts__list > div::after { content: ''; position: absolute; left: 8px; top: calc(var(--space-4) + 8px); width: 20px; height: 20px; background: var(--ink); -webkit-mask: var(--fact-icon) center / contain no-repeat; mask: var(--fact-icon) center / contain no-repeat; }
+.facts__list > [data-i18n="facts.local"] { --fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='12' rx='2'/%3E%3Cpath d='M2 20h20'/%3E%3C/svg%3E"); }
+.facts__list > [data-i18n="facts.account"] { --fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E"); }
+.facts__list > [data-i18n="facts.talks"] { --fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E"); }
+.facts__list > [data-i18n="facts.agents"] { --fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='8' width='16' height='12' rx='2'/%3E%3Cpath d='M12 8V4M9 4h6M9 13v2M15 13v2'/%3E%3C/svg%3E"); }
+.facts__list > [data-i18n="facts.undo"] { --fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14 4 9l5-5'/%3E%3Cpath d='M4 9h10.5a5.5 5.5 0 0 1 0 11H11'/%3E%3C/svg%3E"); }
+.facts__list > [data-i18n="facts.mcp"] { --fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 2v6M15 2v6'/%3E%3Cpath d='M6 8h12v4a6 6 0 0 1-12 0Z'/%3E%3Cpath d='M12 18v4'/%3E%3C/svg%3E"); }
+.facts__list > [data-i18n="facts.attach"] { --fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 11-8.6 8.6a5 5 0 0 1-7-7l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l8-8'/%3E%3C/svg%3E"); }
+.facts__list > [data-i18n="facts.export"] { --fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z'/%3E%3Cpath d='M14 2v6h6M12 12v6M9 15l3 3 3-3'/%3E%3C/svg%3E"); }
+.facts__list > [data-i18n="facts.latex"] { --fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 7V4H6l6 8-6 8h12v-3'/%3E%3C/svg%3E"); }
+.facts__list > [data-i18n="facts.open"] { --fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 18 6-6-6-6M8 6l-6 6 6 6'/%3E%3C/svg%3E"); }
+.facts__list > [data-i18n="facts.platforms"] { --fact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='3' width='20' height='14' rx='2'/%3E%3Cpath d='M8 21h8M12 17v4'/%3E%3C/svg%3E"); }
 
 .foot { border-top: var(--border); color: var(--ink-3); font-size: var(--text-14); }
 .foot__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-5); padding-top: var(--space-5); padding-bottom: var(--space-6); }
@@ -172,7 +203,6 @@ h3 { font-size: 17px; line-height: 1.35; font-weight: var(--weight-semibold); le
   .studio > .agent { height: 520px; border-right: 0; border-top: var(--border); }
   .studio > .board .board__screen { flex: none; aspect-ratio: 4 / 3; }
 }
-.agent-demo__note { max-width: 72ch; margin-top: var(--space-3); color: var(--ink-3); font-size: var(--text-12); }
 .spacer { flex: 1; }
 
 /* Chat */

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "heart-es",
+  "name": "Corazón",
+  "createdAt": "2026-12-09T12:00:00.000Z",
+  "updatedAt": "2026-12-09T12:00:00.000Z",
+  "sceneIds": [
+    "heartbeat"
+  ]
+}

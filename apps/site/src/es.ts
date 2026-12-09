@@ -8,5 +8,5 @@ export { SPANISH } from './i18n-es';
 
 export const DEMOS_ES: Demo[] = [
   { slug: 'model-vs-agent', folder: 'model-vs-agent-es', deck: modelVsAgentEs as DemoDeck, note: 'De la pizarra del propio autor, en su versión original.' },
-  { slug: 'batteries', folder: 'batteries-es', deck: batteriesEs as DemoDeck, note: 'Dibujada por un agente de IA con las herramientas de pizarra de Paso.' },
+  { slug: 'batteries', folder: 'batteries-es', deck: batteriesEs as DemoDeck, note: 'Dibujada para esta página con un script. La demo del agente, más abajo, cambia dos de sus pasos.' },
 ];
