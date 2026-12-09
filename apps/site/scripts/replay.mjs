@@ -21,11 +21,11 @@ const root = join(site, '../..');
  * with. `id` names the run's drawings (public/agent/<id>/) and timeline (src/agent/timelines/<id>.json).
  */
 export const agentRuns = [
-  { id: 'scratch', scenario: 'scratch', lang: 'en', calls: 'demo/ecg-tool-calls.json', result: 'demo/ecg' },
+  { id: 'add', scenario: 'add', lang: 'en', calls: 'agent/heart-tool-calls.json', result: 'agent/heart' },
   { id: 'steps', scenario: 'steps', lang: 'en', calls: 'agent/batteries-tool-calls.json', result: 'agent/batteries' },
   { id: 'file', scenario: 'file', lang: 'en', calls: 'agent/pack-tool-calls.json', result: 'agent/pack' },
   { id: 'image', scenario: 'image', lang: 'en', calls: 'agent/leads-tool-calls.json', result: 'agent/leads' },
-  { id: 'scratch-es', scenario: 'scratch', lang: 'es', calls: 'demo/ecg-es-tool-calls.json', result: 'demo/ecg-es' },
+  { id: 'add-es', scenario: 'add', lang: 'es', calls: 'agent/heart-es-tool-calls.json', result: 'agent/heart-es' },
   { id: 'steps-es', scenario: 'steps', lang: 'es', calls: 'agent/batteries-es-tool-calls.json', result: 'agent/batteries-es' },
   { id: 'file-es', scenario: 'file', lang: 'es', calls: 'agent/pack-es-tool-calls.json', result: 'agent/pack-es' },
   { id: 'image-es', scenario: 'image', lang: 'es', calls: 'agent/leads-es-tool-calls.json', result: 'agent/leads-es' },

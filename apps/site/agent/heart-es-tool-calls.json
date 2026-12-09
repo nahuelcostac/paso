@@ -1,0 +1,397 @@
+{
+  "description": "The Spanish page's run (agent/heart-start-es to agent/heart-es): the calls of agent/heart-tool-calls.json on the same steps, element IDs and positions, with the words in Spanish, played through Paso's MCP server (apps/mcp). The revisions are the ones this run returned.",
+  "start": "agent/heart-start-es",
+  "revisions": "Each call that changes a step takes the step’s revision. In this record it is always the revision returned by an earlier call (result.revision) on the same step, reads included, so a replay must pass the revision its own earlier call returned instead of the recorded one.",
+  "calls": [
+    {
+      "tool": "read_scene",
+      "arguments": {
+        "projectId": "heart-es",
+        "sceneId": "heartbeat"
+      },
+      "result": {
+        "revision": "00b7c3bcde5a778ef5a8b2915cf265a627cb1ca18dae8a80351eeff6b8271738"
+      }
+    },
+    {
+      "tool": "read_step",
+      "arguments": {
+        "projectId": "heart-es",
+        "sceneId": "heartbeat",
+        "stepId": "h1-heart"
+      },
+      "result": {
+        "revision": "f260d86b6fd7324b0fd28ba1ca4fb42ab980a104c6927442456b9eb8c7ed47ff"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "heart-es",
+        "sceneId": "heartbeat",
+        "stepId": "h1-heart",
+        "revision": "f260d86b6fd7324b0fd28ba1ca4fb42ab980a104c6927442456b9eb8c7ed47ff",
+        "id": "h2-p",
+        "title": "Onda P"
+      },
+      "result": {
+        "revision": "e2af91b651d21f76008c27cf483cbd33b925c18ae3ebf9cb3385b0c8c825393a"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "heart-es",
+        "sceneId": "heartbeat",
+        "stepId": "h1-heart",
+        "revision": "f260d86b6fd7324b0fd28ba1ca4fb42ab980a104c6927442456b9eb8c7ed47ff",
+        "id": "h3-pr",
+        "title": "Segmento PR"
+      },
+      "result": {
+        "revision": "833ec0500a7cab58d4ef3b528bdd3d49241c447eb1db2e6770d4321791a81b78"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "heart-es",
+        "sceneId": "heartbeat",
+        "stepId": "h1-heart",
+        "revision": "f260d86b6fd7324b0fd28ba1ca4fb42ab980a104c6927442456b9eb8c7ed47ff",
+        "id": "h4-qrs",
+        "title": "Complejo QRS"
+      },
+      "result": {
+        "revision": "5fe205ddb3424ab8b08bea6135e10f460a80fbcc744ca33da1541109ce105a0e"
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "arguments": {
+        "projectId": "heart-es",
+        "sceneId": "heartbeat",
+        "stepId": "h1-heart",
+        "revision": "f260d86b6fd7324b0fd28ba1ca4fb42ab980a104c6927442456b9eb8c7ed47ff",
+        "id": "h5-t",
+        "title": "Onda T"
+      },
+      "result": {
+        "revision": "4f5706d560f02ac350cbfda20c936079dd0c116cf4b5d29441f74788905580ba"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "heart-es",
+        "sceneId": "heartbeat",
+        "stepId": "h2-p",
+        "revision": "e2af91b651d21f76008c27cf483cbd33b925c18ae3ebf9cb3385b0c8c825393a",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "hl-p",
+            "x": 760,
+            "y": 340,
+            "width": 120,
+            "height": 75,
+            "strokeColor": "#f08c00",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "text",
+            "id": "lbl-p",
+            "x": 808,
+            "y": 298,
+            "text": "P",
+            "fontSize": 32,
+            "strokeColor": "#f08c00"
+          },
+          {
+            "type": "ellipse",
+            "id": "hl-atria",
+            "x": 15,
+            "y": 135,
+            "width": 460,
+            "height": 290,
+            "strokeColor": "#f08c00",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "rectangle",
+            "id": "card-p",
+            "x": 700,
+            "y": 580,
+            "width": 720,
+            "height": 200,
+            "strokeColor": "#f08c00",
+            "backgroundColor": "#fff3bf",
+            "fontSize": 24,
+            "label": "Onda P: las aurículas se despolarizan\n\nEl nódulo sinusal dispara y el impulso eléctrico\nrecorre las dos aurículas, que se contraen\ny empujan la sangre a los ventrículos.\nPequeña y redondeada (unos 0,08 a 0,10 s)."
+          },
+          {
+            "type": "arrow",
+            "id": "ar-p",
+            "fromId": "card-p",
+            "toId": "hl-p",
+            "strokeColor": "#f08c00"
+          }
+        ]
+      },
+      "result": {
+        "revision": "32702941136b2536cb0be9f1526da9e9a4a6664d43a7300195954e401a2e6ac8"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "heart-es",
+        "sceneId": "heartbeat",
+        "stepId": "h3-pr",
+        "revision": "833ec0500a7cab58d4ef3b528bdd3d49241c447eb1db2e6770d4321791a81b78",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "hl-pr",
+            "x": 862,
+            "y": 372,
+            "width": 96,
+            "height": 56,
+            "strokeColor": "#7048e8",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "text",
+            "id": "lbl-pr",
+            "x": 888,
+            "y": 330,
+            "text": "PR",
+            "fontSize": 32,
+            "strokeColor": "#7048e8"
+          },
+          {
+            "type": "ellipse",
+            "id": "hl-avn",
+            "x": 195,
+            "y": 326,
+            "width": 80,
+            "height": 80,
+            "strokeColor": "#7048e8",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "rectangle",
+            "id": "card-pr",
+            "x": 700,
+            "y": 580,
+            "width": 720,
+            "height": 200,
+            "strokeColor": "#7048e8",
+            "backgroundColor": "#e5dbff",
+            "fontSize": 24,
+            "label": "Segmento PR: el nódulo AV retiene la señal\n\nEl impulso se retrasa un momento en el nódulo AV\ny así los ventrículos tienen tiempo de llenarse.\nLa línea queda plana porque casi no llega voltaje a la piel.\n(El intervalo PR completo dura de 0,12 a 0,20 s.)"
+          },
+          {
+            "type": "arrow",
+            "id": "ar-pr",
+            "fromId": "card-pr",
+            "toId": "hl-pr",
+            "strokeColor": "#7048e8"
+          }
+        ]
+      },
+      "result": {
+        "revision": "54c3b518b627b29455ca5f1aa98824cad20e2cf9402af44770bd3b3b70536b0c"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "heart-es",
+        "sceneId": "heartbeat",
+        "stepId": "h4-qrs",
+        "revision": "5fe205ddb3424ab8b08bea6135e10f460a80fbcc744ca33da1541109ce105a0e",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "hl-qrs",
+            "x": 938,
+            "y": 180,
+            "width": 102,
+            "height": 285,
+            "strokeColor": "#e03131",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "text",
+            "id": "lbl-qrs",
+            "x": 1050,
+            "y": 195,
+            "text": "QRS",
+            "fontSize": 32,
+            "strokeColor": "#e03131"
+          },
+          {
+            "type": "ellipse",
+            "id": "hl-vent",
+            "x": 30,
+            "y": 360,
+            "width": 460,
+            "height": 330,
+            "strokeColor": "#e03131",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "rectangle",
+            "id": "card-qrs",
+            "x": 700,
+            "y": 580,
+            "width": 720,
+            "height": 230,
+            "strokeColor": "#e03131",
+            "backgroundColor": "#ffe3e3",
+            "fontSize": 24,
+            "label": "Complejo QRS: los ventrículos se despolarizan\n\nEl impulso baja a toda prisa por el haz de His\ny las fibras de Purkinje. Los ventrículos se contraen\ny bombean la sangre a los pulmones y al cuerpo.\nAlto y picudo porque los ventrículos tienen más\nmúsculo (unos 0,06 a 0,10 s). La repolarización auricular queda oculta en él."
+          },
+          {
+            "type": "arrow",
+            "id": "ar-qrs",
+            "fromId": "card-qrs",
+            "toId": "hl-qrs",
+            "strokeColor": "#e03131"
+          }
+        ]
+      },
+      "result": {
+        "revision": "d8837dd9a903f62a1e77fc6ab3ecd1239e05b2e7ba7c85ad14ddbdba4a96c7b5"
+      }
+    },
+    {
+      "tool": "add_elements",
+      "arguments": {
+        "projectId": "heart-es",
+        "sceneId": "heartbeat",
+        "stepId": "h5-t",
+        "revision": "4f5706d560f02ac350cbfda20c936079dd0c116cf4b5d29441f74788905580ba",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "hl-t",
+            "x": 1100,
+            "y": 315,
+            "width": 170,
+            "height": 100,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "text",
+            "id": "lbl-t",
+            "x": 1176,
+            "y": 273,
+            "text": "T",
+            "fontSize": 32,
+            "strokeColor": "#1971c2"
+          },
+          {
+            "type": "ellipse",
+            "id": "hl-vent",
+            "x": 30,
+            "y": 360,
+            "width": 460,
+            "height": 330,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "transparent",
+            "strokeWidth": 3
+          },
+          {
+            "type": "rectangle",
+            "id": "card-t",
+            "x": 700,
+            "y": 580,
+            "width": 720,
+            "height": 200,
+            "strokeColor": "#1971c2",
+            "backgroundColor": "#d0ebff",
+            "fontSize": 24,
+            "label": "Onda T: los ventrículos se repolarizan\n\nLas células de los ventrículos recuperan su carga\neléctrica y el músculo se relaja, para que vuelvan\na llenarse antes del siguiente latido.\nOnda ancha y redondeada que llega después del segmento ST plano."
+          },
+          {
+            "type": "arrow",
+            "id": "ar-t",
+            "fromId": "card-t",
+            "toId": "hl-t",
+            "strokeColor": "#1971c2"
+          }
+        ]
+      },
+      "result": {
+        "revision": "840c1ff8f1af6698515a5d8699d0f3ebe10b79c215cc7eff2e79eacbbc0535d8"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "heart-es",
+        "sceneId": "heartbeat",
+        "stepId": "h4-qrs",
+        "revision": "d8837dd9a903f62a1e77fc6ab3ecd1239e05b2e7ba7c85ad14ddbdba4a96c7b5",
+        "elements": [
+          {
+            "id": "card-qrs",
+            "width": 720,
+            "label": "Complejo QRS: los ventrículos se despolarizan\n\nEl impulso baja a toda prisa por el haz de His\ny las fibras de Purkinje. Los ventrículos se contraen\ny bombean la sangre a los pulmones y al cuerpo.\nAlto y picudo porque los ventrículos tienen más\nmúsculo (unos 0,06 a 0,10 s).\nLa repolarización auricular queda oculta en él."
+          }
+        ]
+      },
+      "result": {
+        "revision": "731f7d7dacebe4c82f75ec2d228ebbe7015869771112bc6d651f5d0559644951"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "heart-es",
+        "sceneId": "heartbeat",
+        "stepId": "h3-pr",
+        "revision": "54c3b518b627b29455ca5f1aa98824cad20e2cf9402af44770bd3b3b70536b0c",
+        "elements": [
+          {
+            "id": "card-pr",
+            "width": 720,
+            "label": "Segmento PR: el nódulo AV retiene la señal\n\nEl impulso se retrasa un momento en el nódulo AV\ny así los ventrículos tienen tiempo de llenarse.\nLa línea queda plana: casi no llega voltaje a la piel.\n(El intervalo PR completo dura de 0,12 a 0,20 s.)"
+          }
+        ]
+      },
+      "result": {
+        "revision": "c4204bd4ba03890d217e4bbc661b73bd54129e5aab6fd360c606c50e04876461"
+      }
+    },
+    {
+      "tool": "update_elements",
+      "arguments": {
+        "projectId": "heart-es",
+        "sceneId": "heartbeat",
+        "stepId": "h5-t",
+        "revision": "840c1ff8f1af6698515a5d8699d0f3ebe10b79c215cc7eff2e79eacbbc0535d8",
+        "elements": [
+          {
+            "id": "card-t",
+            "width": 720,
+            "label": "Onda T: los ventrículos se repolarizan\n\nLas células de los ventrículos recuperan su carga\neléctrica y el músculo se relaja, para que vuelvan\na llenarse antes del siguiente latido.\nOnda ancha y redondeada, tras el segmento ST plano."
+          }
+        ]
+      },
+      "result": {
+        "revision": "3129e9027baffa98e3ca04ba8e9b1dbb3c23038382ddc59c75ce6b98ed81dcaa"
+      }
+    }
+  ]
+}

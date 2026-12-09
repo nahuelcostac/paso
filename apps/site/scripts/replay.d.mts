@@ -9,7 +9,7 @@ export type RunRecord = {
   revisions: string;
   calls: RecordedCall[];
 };
-export type AgentRun = { id: string; scenario: 'scratch' | 'steps' | 'file' | 'image'; lang: 'en' | 'es'; calls: string; result: string };
+export type AgentRun = { id: string; scenario: 'add' | 'steps' | 'file' | 'image'; lang: 'en' | 'es'; calls: string; result: string };
 export const agentRuns: AgentRun[];
 export function readRecord(path: string): Promise<RunRecord>;
 export function readProject(folder: string): Promise<{ project: Project; scenes: Array<{ scene: Scene; steps: Step[] }> }>;

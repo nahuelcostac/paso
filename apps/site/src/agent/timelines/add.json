@@ -1,0 +1,665 @@
+{
+  "id": "add",
+  "source": "49143826c3e6766bfcdf231a90faa00f4d9260eae983ecb83a49ada57584611e",
+  "content": [
+    -300,
+    -60,
+    1546,
+    844
+  ],
+  "anchor": [
+    -364,
+    -124,
+    1610,
+    908
+  ],
+  "start": {
+    "scene": "How the heart beats",
+    "steps": [
+      {
+        "id": "h1-heart",
+        "title": "The heart",
+        "paper": "#ffffff",
+        "camera": null,
+        "layers": [
+          "agent/add/01"
+        ],
+        "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "tool": "read_scene",
+      "weight": 43
+    },
+    {
+      "tool": "read_step",
+      "stepId": "h1-heart",
+      "weight": 63
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "h2-p",
+      "weight": 170,
+      "board": {
+        "scene": "How the heart beats",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "The heart",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h2-p",
+            "title": "P wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "h3-pr",
+      "weight": 175,
+      "board": {
+        "scene": "How the heart beats",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "The heart",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h2-p",
+            "title": "P wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h3-pr",
+            "title": "PR segment",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "h4-qrs",
+      "weight": 177,
+      "board": {
+        "scene": "How the heart beats",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "The heart",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h2-p",
+            "title": "P wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h3-pr",
+            "title": "PR segment",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "QRS complex",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "duplicate_step",
+      "stepId": "h5-t",
+      "weight": 170,
+      "board": {
+        "scene": "How the heart beats",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "The heart",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h2-p",
+            "title": "P wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h3-pr",
+            "title": "PR segment",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "QRS complex",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h5-t",
+            "title": "T wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "h2-p",
+      "count": 5,
+      "weight": 976,
+      "board": {
+        "scene": "How the heart beats",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "The heart",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h2-p",
+            "title": "P wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01",
+              "agent/add/02"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · P · AV node · ventricles · P wave: the atria depolarize The SA node fires, and the electrical impulse spreads across both atria, which contract and push blood into the ventricles. Small, rounded bump (about 0.08 to 0.10 s)."
+          },
+          {
+            "id": "h3-pr",
+            "title": "PR segment",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "QRS complex",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h5-t",
+            "title": "T wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "h3-pr",
+      "count": 5,
+      "weight": 1033,
+      "board": {
+        "scene": "How the heart beats",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "The heart",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h2-p",
+            "title": "P wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01",
+              "agent/add/02"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · P · AV node · ventricles · P wave: the atria depolarize The SA node fires, and the electrical impulse spreads across both atria, which contract and push blood into the ventricles. Small, rounded bump (about 0.08 to 0.10 s)."
+          },
+          {
+            "id": "h3-pr",
+            "title": "PR segment",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01",
+              "agent/add/03"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · PR · ventricles · PR segment: the AV node holds the signal The impulse is briefly delayed at the AV node, giving the ventricles time to fill with blood. The line stays flat because almost no voltage reaches the skin. (The full PR interval is normally 0.12 to 0.20 s.)"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "QRS complex",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h5-t",
+            "title": "T wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "h4-qrs",
+      "count": 5,
+      "weight": 1094,
+      "board": {
+        "scene": "How the heart beats",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "The heart",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h2-p",
+            "title": "P wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01",
+              "agent/add/02"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · P · AV node · ventricles · P wave: the atria depolarize The SA node fires, and the electrical impulse spreads across both atria, which contract and push blood into the ventricles. Small, rounded bump (about 0.08 to 0.10 s)."
+          },
+          {
+            "id": "h3-pr",
+            "title": "PR segment",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01",
+              "agent/add/03"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · PR · ventricles · PR segment: the AV node holds the signal The impulse is briefly delayed at the AV node, giving the ventricles time to fill with blood. The line stays flat because almost no voltage reaches the skin. (The full PR interval is normally 0.12 to 0.20 s.)"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "QRS complex",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01",
+              "agent/add/04"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · QRS · atria · AV node · ventricles · QRS complex: the ventricles depolarize The impulse races down the bundle of His and the Purkinje fibres. The ventricles contract and pump blood to the lungs and the body. Tall and sharp because the ventricles have the most muscle (about 0.06 to 0.10 s). Atrial repolarization is hidden inside it."
+          },
+          {
+            "id": "h5-t",
+            "title": "T wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "add_elements",
+      "stepId": "h5-t",
+      "count": 5,
+      "weight": 998,
+      "board": {
+        "scene": "How the heart beats",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "The heart",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h2-p",
+            "title": "P wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01",
+              "agent/add/02"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · P · AV node · ventricles · P wave: the atria depolarize The SA node fires, and the electrical impulse spreads across both atria, which contract and push blood into the ventricles. Small, rounded bump (about 0.08 to 0.10 s)."
+          },
+          {
+            "id": "h3-pr",
+            "title": "PR segment",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01",
+              "agent/add/03"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · PR · ventricles · PR segment: the AV node holds the signal The impulse is briefly delayed at the AV node, giving the ventricles time to fill with blood. The line stays flat because almost no voltage reaches the skin. (The full PR interval is normally 0.12 to 0.20 s.)"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "QRS complex",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01",
+              "agent/add/04"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · QRS · atria · AV node · ventricles · QRS complex: the ventricles depolarize The impulse races down the bundle of His and the Purkinje fibres. The ventricles contract and pump blood to the lungs and the body. Tall and sharp because the ventricles have the most muscle (about 0.06 to 0.10 s). Atrial repolarization is hidden inside it."
+          },
+          {
+            "id": "h5-t",
+            "title": "T wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01",
+              "agent/add/05"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · T · AV node · ventricles · T wave: the ventricles repolarize The ventricle cells reset their electrical charge and the muscle relaxes, so the ventricles can refill before the next beat. Broad, rounded wave that comes after the flat ST segment."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "h4-qrs",
+      "count": 1,
+      "weight": 497,
+      "board": {
+        "scene": "How the heart beats",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "The heart",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h2-p",
+            "title": "P wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01",
+              "agent/add/02"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · P · AV node · ventricles · P wave: the atria depolarize The SA node fires, and the electrical impulse spreads across both atria, which contract and push blood into the ventricles. Small, rounded bump (about 0.08 to 0.10 s)."
+          },
+          {
+            "id": "h3-pr",
+            "title": "PR segment",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01",
+              "agent/add/03"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · PR · ventricles · PR segment: the AV node holds the signal The impulse is briefly delayed at the AV node, giving the ventricles time to fill with blood. The line stays flat because almost no voltage reaches the skin. (The full PR interval is normally 0.12 to 0.20 s.)"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "QRS complex",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/06"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · QRS · atria · AV node · ventricles · QRS complex: the ventricles depolarize The impulse races down the bundle of His and the Purkinje fibres. The ventricles contract and pump blood to the lungs and the body. Tall and sharp because the ventricles have the most muscle (about 0.06 to 0.10 s). Atrial repolarization is hidden inside it."
+          },
+          {
+            "id": "h5-t",
+            "title": "T wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01",
+              "agent/add/05"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · T · AV node · ventricles · T wave: the ventricles repolarize The ventricle cells reset their electrical charge and the muscle relaxes, so the ventricles can refill before the next beat. Broad, rounded wave that comes after the flat ST segment."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "h3-pr",
+      "count": 1,
+      "weight": 439,
+      "board": {
+        "scene": "How the heart beats",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "The heart",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h2-p",
+            "title": "P wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01",
+              "agent/add/02"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · P · AV node · ventricles · P wave: the atria depolarize The SA node fires, and the electrical impulse spreads across both atria, which contract and push blood into the ventricles. Small, rounded bump (about 0.08 to 0.10 s)."
+          },
+          {
+            "id": "h3-pr",
+            "title": "PR segment",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/07"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · PR · ventricles · PR segment: the AV node holds the signal The impulse is briefly delayed at the AV node, giving the ventricles time to fill with blood. The line stays flat: almost no voltage reaches the skin. (The full PR interval is normally 0.12 to 0.20 s.)"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "QRS complex",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/06"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · QRS · atria · AV node · ventricles · QRS complex: the ventricles depolarize The impulse races down the bundle of His and the Purkinje fibres. The ventricles contract and pump blood to the lungs and the body. Tall and sharp because the ventricles have the most muscle (about 0.06 to 0.10 s). Atrial repolarization is hidden inside it."
+          },
+          {
+            "id": "h5-t",
+            "title": "T wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01",
+              "agent/add/05"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · T · AV node · ventricles · T wave: the ventricles repolarize The ventricle cells reset their electrical charge and the muscle relaxes, so the ventricles can refill before the next beat. Broad, rounded wave that comes after the flat ST segment."
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_elements",
+      "stepId": "h5-t",
+      "count": 1,
+      "weight": 400,
+      "board": {
+        "scene": "How the heart beats",
+        "steps": [
+          {
+            "id": "h1-heart",
+            "title": "The heart",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · ventricles"
+          },
+          {
+            "id": "h2-p",
+            "title": "P wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/01",
+              "agent/add/02"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · P · AV node · ventricles · P wave: the atria depolarize The SA node fires, and the electrical impulse spreads across both atria, which contract and push blood into the ventricles. Small, rounded bump (about 0.08 to 0.10 s)."
+          },
+          {
+            "id": "h3-pr",
+            "title": "PR segment",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/07"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · AV node · PR · ventricles · PR segment: the AV node holds the signal The impulse is briefly delayed at the AV node, giving the ventricles time to fill with blood. The line stays flat: almost no voltage reaches the skin. (The full PR interval is normally 0.12 to 0.20 s.)"
+          },
+          {
+            "id": "h4-qrs",
+            "title": "QRS complex",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/06"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · QRS · atria · AV node · ventricles · QRS complex: the ventricles depolarize The impulse races down the bundle of His and the Purkinje fibres. The ventricles contract and pump blood to the lungs and the body. Tall and sharp because the ventricles have the most muscle (about 0.06 to 0.10 s). Atrial repolarization is hidden inside it."
+          },
+          {
+            "id": "h5-t",
+            "title": "T wave",
+            "paper": "#ffffff",
+            "camera": null,
+            "layers": [
+              "agent/add/08"
+            ],
+            "text": "How does the heart beat? · SA node · ECG · atria · T · AV node · ventricles · T wave: the ventricles repolarize The ventricle cells reset their electrical charge and the muscle relaxes, so the ventricles can refill before the next beat. Broad, rounded wave after the flat ST segment."
+          }
+        ]
+      }
+    }
+  ]
+}

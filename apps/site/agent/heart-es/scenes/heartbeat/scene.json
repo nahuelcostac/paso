@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "heartbeat",
+  "name": "Cómo late el corazón",
+  "stepIds": [
+    "h1-heart",
+    "h2-p",
+    "h3-pr",
+    "h4-qrs",
+    "h5-t"
+  ]
+}

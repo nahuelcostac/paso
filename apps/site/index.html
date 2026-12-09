@@ -117,14 +117,14 @@
             <div class="agent__log" role="log" aria-label="Conversation with the agent" data-agent-log data-i18n-attrs="aria-label"></div>
             <fieldset class="requests">
               <legend class="requests__legend" data-i18n="agent.pick">Pick a request</legend>
-              <label class="request"><input type="radio" name="agent-request" value="scratch" checked /><span data-i18n="agent.req.scratch">From scratch</span></label>
+              <label class="request"><input type="radio" name="agent-request" value="add" checked /><span data-i18n="agent.req.add">Add steps</span></label>
               <label class="request"><input type="radio" name="agent-request" value="steps" /><span data-i18n="agent.req.steps">Change two steps</span></label>
               <label class="request"><input type="radio" name="agent-request" value="file" /><span data-i18n="agent.req.file">From a handout</span></label>
               <label class="request"><input type="radio" name="agent-request" value="image" /><span data-i18n="agent.req.image">From a sketch</span></label>
             </fieldset>
             <div class="composer">
               <div data-agent-attachments></div>
-              <p class="composer__input" data-agent-request data-i18n="agent.request">Explain how an ECG reads the heart, step by step.</p>
+              <p class="composer__input" data-agent-request data-i18n="agent.request">Add one step per wave (P, PR, QRS and T), each with a card that explains it.</p>
               <div class="composer__foot">
                 <span class="composer__agent" data-i18n="agent.yours">Your own agent</span>
                 <span class="spacer"></span>

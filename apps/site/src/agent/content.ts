@@ -5,7 +5,7 @@
  */
 import type { Lang } from '../i18n';
 
-export type ScenarioId = 'scratch' | 'steps' | 'file' | 'image';
+export type ScenarioId = 'add' | 'steps' | 'file' | 'image';
 
 export type DemoAttachment =
   | { kind: 'step'; stepId: string; scene: string; number: number; title: string }
@@ -28,22 +28,20 @@ export type Scenario = {
 
 export const SCENARIOS: Scenario[] = [
   {
-    id: 'scratch',
-    label: 'From scratch',
-    request: 'Explain how an ECG reads the heart, step by step.',
+    id: 'add',
+    label: 'Add steps',
+    request: 'Add one step per wave (P, PR, QRS and T), each with a card that explains it.',
     attachments: [],
-    target: null,
+    target: { number: 1, name: 'How the heart beats' },
     script: [
-      { say: "I'll make a new scene in eight steps: first the heart's own wiring, then one wave of the trace per step, and at the end how to read the paper." },
+      { calls: 5 },
+      { say: "I've duplicated the heart step for P, PR and QRS. Next I'll make the T step, then add the cards." },
+      { calls: 1 },
+      { say: "All four steps are made. Now I'll add a highlight, a card and an arrow to each." },
       { calls: 4 },
-      { say: 'Step 1 has the wiring: the SA node, the AV node and the bundle branches. Each next step starts as a copy of the one before, so the heart stays still and only the new part appears.' },
-      { calls: 4 },
-      { say: 'The P wave is in. Now the PR pause, the QRS and the T wave, one step each.' },
-      { calls: 10 },
-      { say: 'The trace is complete. Last, where the electrodes go and how to read the paper.' },
+      { say: 'Some lines on the QRS, PR and T cards run long, so I’m rewrapping their text.' },
       { calls: 3 },
-      { calls: 11 },
-      { say: 'Done: **8 steps** in the new scene “ECG”. Step 7 zooms in on the paper strip, and step 8 works out the heart rate from the R waves: 300 ÷ 4 large squares = 75 beats per minute.' },
+      { say: 'Done: **4 new steps** after “The heart”, one per wave: P, PR, QRS and T. Each has a card under the ECG that explains the wave, a box around it with an arrow from the card, and a circle on the part of the heart that is working, all in the wave’s colour.' },
     ],
   },
   {
@@ -100,25 +98,23 @@ export const SCENARIOS: Scenario[] = [
   },
 ];
 
-/** The same four requests on the page in Spanish, played from the Spanish recordings (agent/*-es, demo/ecg-es). */
+/** The same four requests on the page in Spanish, played from the Spanish recordings (agent/*-es). */
 export const SCENARIOS_ES: Scenario[] = [
   {
-    id: 'scratch',
-    label: 'Desde cero',
-    request: 'Explica paso a paso cómo lee un ECG el corazón.',
+    id: 'add',
+    label: 'Añadir pasos',
+    request: 'Añade un paso por onda (P, PR, QRS y T) con una tarjeta que la explique.',
     attachments: [],
-    target: null,
+    target: { number: 1, name: 'Cómo late el corazón' },
     script: [
-      { say: 'Haré una escena nueva en ocho pasos: primero el cableado del propio corazón, luego una onda del trazado en cada paso y, al final, cómo se lee el papel.' },
+      { calls: 5 },
+      { say: 'He duplicado el paso del corazón para P, PR y QRS. Ahora hago el paso de la T y luego añado las tarjetas.' },
+      { calls: 1 },
+      { say: 'Ya están los cuatro pasos. Ahora añado a cada uno un recuadro, una tarjeta y una flecha.' },
       { calls: 4 },
-      { say: 'El paso 1 tiene el cableado: el nódulo sinusal, el nódulo AV y las ramas del haz. Cada paso empieza como copia del anterior, así que el corazón no se mueve y solo aparece la parte nueva.' },
-      { calls: 4 },
-      { say: 'Ya está la onda P. Ahora la pausa PR, el QRS y la onda T, una por paso.' },
-      { calls: 10 },
-      { say: 'El trazado está completo. Por último, dónde van los electrodos y cómo se lee el papel.' },
+      { say: 'Algunas líneas de las tarjetas del QRS, el PR y la T son largas, así que reparto su texto.' },
       { calls: 3 },
-      { calls: 11 },
-      { say: 'Hecho: **8 pasos** en la nueva escena «ECG». El paso 7 se acerca a la tira de papel y el paso 8 calcula la frecuencia cardiaca a partir de las ondas R: 300 ÷ 4 cuadros grandes = 75 latidos por minuto.' },
+      { say: 'Hecho: **4 pasos nuevos** después de «El corazón», uno por onda: P, PR, QRS y T. Cada uno tiene una tarjeta bajo el ECG que explica la onda, un recuadro en ella con una flecha desde la tarjeta y un círculo en la parte del corazón que actúa, todo del color de su onda.' },
     ],
   },
   {

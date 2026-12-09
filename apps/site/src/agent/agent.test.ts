@@ -24,7 +24,7 @@ const comparable = (step: Step) => JSON.stringify({
 
 describe('the agent demo', () => {
   it('has the four requests of the task in each language, each with a recorded run', () => {
-    const ids = ['scratch', 'steps', 'file', 'image'];
+    const ids = ['add', 'steps', 'file', 'image'];
     expect(SCENARIOS.map((scenario) => scenario.id)).toEqual(ids);
     expect(SCENARIOS_ES.map((scenario) => scenario.id)).toEqual(ids);
     for (const lang of ['en', 'es'] as const) expect(agentRuns.filter((run) => run.lang === lang).map((run) => run.scenario)).toEqual(ids);
