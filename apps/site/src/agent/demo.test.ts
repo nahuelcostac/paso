@@ -173,14 +173,14 @@ describe('the agent demo at the pace of a run', () => {
     expect($('.working').textContent).toBe('Working · 0 s');
     await vi.advanceTimersByTimeAsync(1_000);
     // The first call runs: its row spins, and nothing has changed yet.
-    expect($('.work .work__now')?.textContent).toBe('Reading the scene');
+    expect($('.work .work__now')?.textContent).toBe('Reading the step');
     expect($('[data-board-pill-text]').textContent).toBe('Your agent is reading');
     expect(demo.state().played).toBe(0);
     await vi.advanceTimersByTimeAsync(4_000);
     expect(demo.state().played).toBeGreaterThan(0);
     const steps = SCENARIOS.find((scenario) => scenario.id === 'steps')!;
     await vi.advanceTimersByTimeAsync(runLength(plan(steps, timeline('steps'))));
-    expect(demo.state()).toMatchObject({ run: 'done', played: 7 });
+    expect(demo.state()).toMatchObject({ run: 'done', played: 6 });
     expect(send.getAttribute('aria-label')).toBe('Send');
     expect($('[data-board-pill]').hidden).toBe(true);
     expect($('.run-end').textContent).toMatch(/2 changes/);

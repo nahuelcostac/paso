@@ -10,8 +10,8 @@ Each folder is an ordinary Paso project ([docs/data-format.md](../../../docs/dat
 | `batteries-es` | Baterías | 8 | Yes, on the page in Spanish |
 
 - **Model vs agent** is an English translation of the author's own scene, with its element IDs, layout and cameras kept. The chip icon is a new drawing made for the site.
-- **Batteries** was drawn by an AI agent through Paso's board tools ([docs/mcp.md](../../../docs/mcp.md)), on a running Paso service.
-- The Spanish folders are the same scenes, element for element, with the words in Spanish. **Modelo vs agente** takes its words from the author's original Spanish scene. **Baterías** was translated through the board tools (`update_step` and `update_elements`), so the service measured every text and centred every label.
+- **Batteries** was made for the site and the trailer by a script rather than through the board tools, which can't draw lines: a cell with graphite sheets, a separator and an oxide lattice, ions and electrons as small balls, a phone or a charger on the wire, and a charge gauge on every step. The agent demo's **Change two steps** starts from it.
+- The Spanish folders are the same scenes, element for element, with the words in Spanish. **Modelo vs agente** takes its words from the author's original Spanish scene. **Baterías** comes from the same script, with the same element IDs and positions and the words in Spanish.
 
 `scripts/render-demo.mjs` turns each folder into `public/demo/<slug>/<step>.<theme>.svg` and `src/decks/<slug>.json`. Deleted elements and unused images are not kept here: they are history, not drawing.
 

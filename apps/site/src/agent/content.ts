@@ -54,12 +54,12 @@ export const SCENARIOS: Scenario[] = [
     ],
     target: { number: 1, name: 'Batteries' },
     script: [
-      { calls: 3 },
-      { say: "In both steps the blue arrows are the electrons. I'll add the current in its own colour, running the other way, with a line saying why. The other six steps stay as they are." },
       { calls: 2 },
-      { say: 'Step 3 is done. Now step 5, where the charger turns both around.' },
+      { say: "In both steps the blue arrows are the electrons. I'll add the current (I) in green under the wire, running the other way, and a line for it in the legend. The other six steps stay as they are." },
       { calls: 2 },
-      { say: 'Done. In step 3 the current (I) now runs out of +, through the phone and into −; in step 5 the charger pushes it into +. Each has a note on why it runs against the electrons.' },
+      { say: 'Both steps show the current now. In the preview the green arrows look thin next to the blue ones, so I\'ll make them thicker.' },
+      { calls: 2 },
+      { say: 'Done. In step 3 the current (I) runs from + to − through the phone, the opposite way to the electrons; in step 5 the charger turns both around. Inside the cell the Li⁺ ions carry the current, so it runs the same way as the orange arrow. I can label that too if you like.' },
     ],
   },
   {
@@ -127,12 +127,12 @@ export const SCENARIOS_ES: Scenario[] = [
     ],
     target: { number: 1, name: 'Baterías' },
     script: [
-      { calls: 3 },
-      { say: 'En los dos pasos, las flechas azules son los electrones. Añadiré la corriente en su propio color, en sentido contrario, con una frase que explique por qué. Los otros seis pasos se quedan como están.' },
       { calls: 2 },
-      { say: 'El paso 3 está listo. Ahora el paso 5, donde el cargador invierte las dos.' },
+      { say: 'En los dos pasos, las flechas azules son los electrones. Añadiré la corriente (I) en verde bajo el cable, en sentido contrario, y una línea para ella en la leyenda. Los otros seis pasos se quedan como están.' },
       { calls: 2 },
-      { say: 'Hecho. En el paso 3 la corriente (I) sale ahora por +, pasa por el móvil y entra por −; en el paso 5 el cargador la mete por +. Cada uno tiene una nota de por qué va en contra de los electrones.' },
+      { say: 'Los dos pasos ya muestran la corriente. En la vista previa las flechas verdes se ven finas al lado de las azules, así que las haré más gruesas.' },
+      { calls: 2 },
+      { say: 'Hecho. En el paso 3 la corriente (I) va de + a − pasando por el móvil, al revés que los electrones; en el paso 5 el cargador invierte las dos. Dentro de la celda la corriente la llevan los iones Li⁺, así que va en el mismo sentido que la flecha naranja. Si quieres, también lo indico.' },
     ],
   },
   {

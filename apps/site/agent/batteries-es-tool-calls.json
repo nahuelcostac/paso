@@ -1,18 +1,8 @@
 {
-  "description": "How the Spanish agent demo changed two attached steps of the Baterías scene (demo/batteries-es), giving agent/batteries-es: every board tool call, in order, with its arguments, as Paso's MCP server (apps/mcp) received it. The service started with a copy of demo/batteries-es.",
+  "description": "The Spanish page's run (demo/batteries-es to agent/batteries-es): the calls of agent/batteries-tool-calls.json on the same steps, element IDs and positions, with the words in Spanish, played through Paso's MCP server (apps/mcp). The revisions are the ones this run returned.",
   "start": "demo/batteries-es",
-  "revisions": "Each call that changes a step takes the step's revision. In this record it is always the revision returned by an earlier call (result.revision) on the same step, or read by an earlier read_scene, so a replay must pass the revision its own earlier call returned instead of the recorded one.",
+  "revisions": "Each call that changes a step takes the step’s revision. In this record it is always the revision returned by an earlier call (result.revision) on the same step, reads included, so a replay must pass the revision its own earlier call returned instead of the recorded one.",
   "calls": [
-    {
-      "tool": "read_scene",
-      "arguments": {
-        "projectId": "batteries-es",
-        "sceneId": "lithium-ion"
-      },
-      "result": {
-        "revision": "1a69167a0c55144d34443a860b40383311bdf609ccba17078c0718ca0e6cccfb"
-      }
-    },
     {
       "tool": "read_step",
       "arguments": {
@@ -21,7 +11,7 @@
         "stepId": "b3-discharge"
       },
       "result": {
-        "revision": "f156a0c65f2548c84e83b8292e08fef563b8ed1fcf30996824c3dbc133328d83"
+        "revision": "66523bd5cd184d8e1c1a10a5dafbb0b63ba786e28fc98d86931f4c37f524bde2"
       }
     },
     {
@@ -32,7 +22,7 @@
         "stepId": "b5-charge"
       },
       "result": {
-        "revision": "e9ce3ab6a743c150d0a481a58810b06337607112919a00ad55cf0e9873f57bb8"
+        "revision": "9899a57b78dfc3843bdef88dc521a8a44b82a247f28577fd46a119dfaf67f412"
       }
     },
     {
@@ -41,210 +31,302 @@
         "projectId": "batteries-es",
         "sceneId": "lithium-ion",
         "stepId": "b3-discharge",
+        "revision": "66523bd5cd184d8e1c1a10a5dafbb0b63ba786e28fc98d86931f4c37f524bde2",
         "elements": [
           {
             "type": "rectangle",
-            "id": "iPos",
-            "x": 792,
-            "y": -17,
-            "width": 10,
-            "height": 10,
+            "id": "curA1",
+            "x": 400,
+            "y": 44,
+            "width": 2,
+            "height": 2,
             "opacity": 0,
-            "strokeColor": "#1e1e1e",
+            "strokeColor": "#2f9e44",
             "backgroundColor": "transparent"
           },
           {
             "type": "rectangle",
-            "id": "iDevR",
-            "x": 607,
-            "y": -96,
-            "width": 10,
-            "height": 10,
+            "id": "curA2",
+            "x": 160,
+            "y": 44,
+            "width": 2,
+            "height": 2,
             "opacity": 0,
-            "strokeColor": "#1e1e1e",
+            "strokeColor": "#2f9e44",
             "backgroundColor": "transparent"
           },
           {
             "type": "rectangle",
-            "id": "iDevL",
-            "x": 282,
-            "y": -96,
-            "width": 10,
-            "height": 10,
+            "id": "curA3",
+            "x": 860,
+            "y": 44,
+            "width": 2,
+            "height": 2,
             "opacity": 0,
-            "strokeColor": "#1e1e1e",
+            "strokeColor": "#2f9e44",
             "backgroundColor": "transparent"
           },
           {
             "type": "rectangle",
-            "id": "iNeg",
-            "x": 97,
-            "y": -17,
-            "width": 10,
-            "height": 10,
+            "id": "curA4",
+            "x": 620,
+            "y": 44,
+            "width": 2,
+            "height": 2,
             "opacity": 0,
-            "strokeColor": "#1e1e1e",
+            "strokeColor": "#2f9e44",
             "backgroundColor": "transparent"
           },
           {
             "type": "arrow",
-            "id": "iRight",
-            "fromId": "iPos",
-            "toId": "iDevR",
-            "strokeColor": "#c2255c",
-            "strokeWidth": 3
+            "id": "curArrL",
+            "fromId": "curA1",
+            "toId": "curA2",
+            "strokeColor": "#2f9e44",
+            "strokeWidth": 2
           },
           {
             "type": "arrow",
-            "id": "iLeft",
-            "fromId": "iDevL",
-            "toId": "iNeg",
-            "strokeColor": "#c2255c",
-            "strokeWidth": 3
+            "id": "curArrR",
+            "fromId": "curA3",
+            "toId": "curA4",
+            "strokeColor": "#2f9e44",
+            "strokeWidth": 2
           },
           {
             "type": "text",
-            "id": "iLbl",
-            "x": 690,
-            "y": -128,
+            "id": "curL",
+            "x": 180,
+            "y": 56,
             "text": "corriente (I)",
-            "fontSize": 20,
-            "strokeColor": "#c2255c"
+            "fontSize": 26,
+            "strokeColor": "#2f9e44"
+          },
+          {
+            "type": "rectangle",
+            "id": "lgCa",
+            "x": 1092,
+            "y": 661,
+            "width": 2,
+            "height": 2,
+            "opacity": 0,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "lgCb",
+            "x": 1130,
+            "y": 661,
+            "width": 2,
+            "height": 2,
+            "opacity": 0,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "arrow",
+            "id": "lgCarr",
+            "fromId": "lgCa",
+            "toId": "lgCb",
+            "strokeColor": "#2f9e44",
+            "strokeWidth": 2
+          },
+          {
+            "type": "text",
+            "id": "lgCT",
+            "x": 1140,
+            "y": 645,
+            "text": "corriente (I): de + a − por fuera,\nal revés que los electrones",
+            "fontSize": 26,
+            "strokeColor": "#343a40"
           }
-        ],
-        "revision": "f156a0c65f2548c84e83b8292e08fef563b8ed1fcf30996824c3dbc133328d83"
+        ]
       },
       "result": {
-        "revision": "cef6da01e326a3cc4731d04471da80ed18119dc016a1b3496f349b4d30d21215"
+        "revision": "ee8055d3abfb6b5b5b5973aafa61a8adb2561dca4edd52c57dad2a0fb337a85a"
       }
     },
     {
       "tool": "add_elements",
+      "arguments": {
+        "projectId": "batteries-es",
+        "sceneId": "lithium-ion",
+        "stepId": "b5-charge",
+        "revision": "9899a57b78dfc3843bdef88dc521a8a44b82a247f28577fd46a119dfaf67f412",
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "curA1",
+            "x": 160,
+            "y": 44,
+            "width": 2,
+            "height": 2,
+            "opacity": 0,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "curA2",
+            "x": 400,
+            "y": 44,
+            "width": 2,
+            "height": 2,
+            "opacity": 0,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "curA3",
+            "x": 620,
+            "y": 44,
+            "width": 2,
+            "height": 2,
+            "opacity": 0,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "curA4",
+            "x": 860,
+            "y": 44,
+            "width": 2,
+            "height": 2,
+            "opacity": 0,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "arrow",
+            "id": "curArrL",
+            "fromId": "curA1",
+            "toId": "curA2",
+            "strokeColor": "#2f9e44",
+            "strokeWidth": 2
+          },
+          {
+            "type": "arrow",
+            "id": "curArrR",
+            "fromId": "curA3",
+            "toId": "curA4",
+            "strokeColor": "#2f9e44",
+            "strokeWidth": 2
+          },
+          {
+            "type": "text",
+            "id": "curL",
+            "x": 180,
+            "y": 56,
+            "text": "corriente (I)",
+            "fontSize": 26,
+            "strokeColor": "#2f9e44"
+          },
+          {
+            "type": "rectangle",
+            "id": "lgCa",
+            "x": 1092,
+            "y": 511,
+            "width": 2,
+            "height": 2,
+            "opacity": 0,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "rectangle",
+            "id": "lgCb",
+            "x": 1130,
+            "y": 511,
+            "width": 2,
+            "height": 2,
+            "opacity": 0,
+            "strokeColor": "#2f9e44",
+            "backgroundColor": "transparent"
+          },
+          {
+            "type": "arrow",
+            "id": "lgCarr",
+            "fromId": "lgCa",
+            "toId": "lgCb",
+            "strokeColor": "#2f9e44",
+            "strokeWidth": 2
+          },
+          {
+            "type": "text",
+            "id": "lgCT",
+            "x": 1140,
+            "y": 495,
+            "text": "corriente (I): también se invierte,\nsigue al revés que los electrones",
+            "fontSize": 26,
+            "strokeColor": "#343a40"
+          }
+        ]
+      },
+      "result": {
+        "revision": "ece4bfb8813a5e398e95bee94e35f0b5c78ae9d3932cba2c1f317c85e6ee3f6f"
+      }
+    },
+    {
+      "tool": "update_elements",
       "arguments": {
         "projectId": "batteries-es",
         "sceneId": "lithium-ion",
         "stepId": "b3-discharge",
+        "revision": "ee8055d3abfb6b5b5b5973aafa61a8adb2561dca4edd52c57dad2a0fb337a85a",
         "elements": [
           {
-            "type": "text",
-            "id": "iNote",
-            "x": 960,
-            "y": 360,
-            "fontSize": 20,
-            "strokeColor": "#c2255c",
-            "text": "La corriente (I) se dibuja al revés:\nsale por +, pasa por el móvil y entra por −.\nLos electrones son negativos, así que\nse mueven en contra."
+            "id": "curArrL",
+            "strokeWidth": 3
+          },
+          {
+            "id": "curArrR",
+            "strokeWidth": 3
+          },
+          {
+            "id": "lgCarr",
+            "strokeWidth": 3
+          },
+          {
+            "id": "lgCa",
+            "x": 1084
           }
-        ],
-        "revision": "cef6da01e326a3cc4731d04471da80ed18119dc016a1b3496f349b4d30d21215"
+        ]
       },
       "result": {
-        "revision": "c32c57ce027f41b7ee37ada1ac4c575409d9682f980532826d44125a21e1c522"
+        "revision": "adcdeae15725fa5115c8724dbfe0c0ec5bc3b0668422d5874c4a4b128978e407"
       }
     },
     {
-      "tool": "add_elements",
+      "tool": "update_elements",
       "arguments": {
         "projectId": "batteries-es",
         "sceneId": "lithium-ion",
         "stepId": "b5-charge",
+        "revision": "ece4bfb8813a5e398e95bee94e35f0b5c78ae9d3932cba2c1f317c85e6ee3f6f",
         "elements": [
           {
-            "type": "rectangle",
-            "id": "iNeg",
-            "x": 97,
-            "y": -17,
-            "width": 10,
-            "height": 10,
-            "opacity": 0,
-            "strokeColor": "#1e1e1e",
-            "backgroundColor": "transparent"
-          },
-          {
-            "type": "rectangle",
-            "id": "iDevL",
-            "x": 282,
-            "y": -96,
-            "width": 10,
-            "height": 10,
-            "opacity": 0,
-            "strokeColor": "#1e1e1e",
-            "backgroundColor": "transparent"
-          },
-          {
-            "type": "rectangle",
-            "id": "iDevR",
-            "x": 607,
-            "y": -96,
-            "width": 10,
-            "height": 10,
-            "opacity": 0,
-            "strokeColor": "#1e1e1e",
-            "backgroundColor": "transparent"
-          },
-          {
-            "type": "rectangle",
-            "id": "iPos",
-            "x": 792,
-            "y": -17,
-            "width": 10,
-            "height": 10,
-            "opacity": 0,
-            "strokeColor": "#1e1e1e",
-            "backgroundColor": "transparent"
-          },
-          {
-            "type": "arrow",
-            "id": "iLeft",
-            "fromId": "iNeg",
-            "toId": "iDevL",
-            "strokeColor": "#c2255c",
+            "id": "curArrL",
             "strokeWidth": 3
           },
           {
-            "type": "arrow",
-            "id": "iRight",
-            "fromId": "iDevR",
-            "toId": "iPos",
-            "strokeColor": "#c2255c",
+            "id": "curArrR",
             "strokeWidth": 3
           },
           {
-            "type": "text",
-            "id": "iLbl",
-            "x": 690,
-            "y": -128,
-            "text": "corriente (I)",
-            "fontSize": 20,
-            "strokeColor": "#c2255c"
-          }
-        ],
-        "revision": "e9ce3ab6a743c150d0a481a58810b06337607112919a00ad55cf0e9873f57bb8"
-      },
-      "result": {
-        "revision": "cae977ab08b8c0227e5eb18853aade39a4512965ad06f8dfe7d0cdf24bd4eff7"
-      }
-    },
-    {
-      "tool": "add_elements",
-      "arguments": {
-        "projectId": "batteries-es",
-        "sceneId": "lithium-ion",
-        "stepId": "b5-charge",
-        "elements": [
+            "id": "lgCarr",
+            "strokeWidth": 3
+          },
           {
-            "type": "text",
-            "id": "iNote",
-            "x": 960,
-            "y": 340,
-            "fontSize": 20,
-            "strokeColor": "#c2255c",
-            "text": "La corriente (I) va al revés:\nel cargador la mete por +\ny la saca por −."
+            "id": "lgCa",
+            "x": 1084
           }
-        ],
-        "revision": "cae977ab08b8c0227e5eb18853aade39a4512965ad06f8dfe7d0cdf24bd4eff7"
+        ]
       },
       "result": {
-        "revision": "c2de598e7fb815dbe1029611f62446d6ef31b18ce3e26220f9cf3354247df4b4"
+        "revision": "5e23ffdc26cb4efa5a0f1135f48858a8fe2a8547f4cc758a633ceb775ce49bde"
       }
     }
   ]
