@@ -112,7 +112,7 @@ describe('the page', () => {
     }
     expect(html).toContain('>Source on GitHub<');
     expect(html).toContain('href="https://github.com/nahuelcostac/paso/blob/main/LICENSE"');
-    expect(html).toContain('Designed and built by <a href="https://nahuelcosta.com">Nahuel Costa</a>');
+    expect(html).toContain('By <a href="https://nahuelcosta.com">Nahuel Costa</a>');
   });
 
   it('has a share image and a summary for language models', () => {
