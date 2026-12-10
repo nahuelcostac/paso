@@ -116,8 +116,8 @@ describe('the page', () => {
   });
 
   it('has a share image and a summary for language models', () => {
-    expect(html).toContain('<meta property="og:image" content="https://nahuelcostac.github.io/paso/og.png" />');
-    const png = readFileSync(join(site, 'public/og.png'));
+    expect(html).toContain('<meta property="og:image" content="https://nahuelcostac.github.io/paso/og-heart.png" />');
+    const png = readFileSync(join(site, 'public/og-heart.png'));
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
     expect(read('public/llms.txt')).toMatch(/^# Paso\n\n> /);
   });
