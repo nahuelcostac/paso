@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
@@ -19,7 +19,7 @@
     <meta property="og:image" content="https://nahuelcostac.github.io/paso/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Paso presenting a diagram of a lithium-ion battery, step 4 of 8." />
+    <meta property="og:image:alt" content="Paso, a whiteboard for explaining ideas step by step, with a diagram of how the heart beats: the heart, its ECG and a card for each wave." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" type="text/plain" href="/paso/llms.txt" title="Paso for language models" />
     <link rel="stylesheet" href="/src/site.css" />
@@ -54,6 +54,20 @@
           <a class="btn btn--soft" href="https://github.com/nahuelcostac/paso" data-i18n="hero.source">Source on GitHub</a>
         </div>
         <p class="hero__note" data-i18n="hero.note">Free and open source (MIT). For Mac with Apple Silicon and Windows 10 and 11 (x64). macOS may ask you to approve the first launch, and Windows SmartScreen may warn when you run the installer. See the <a href="https://github.com/nahuelcostac/paso/releases/tag/v0.1.0">installation notes</a>.</p>
+      </section>
+
+      <section class="trailer wrap" id="trailer" aria-labelledby="trailer-title">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="trailer.eyebrow">Video</p>
+          <h2 id="trailer-title" data-i18n="trailer.title">What is Paso?</h2>
+        </div>
+        <div class="trailer__frame" data-trailer>
+          <video class="trailer__video" playsinline preload="none" aria-labelledby="trailer-title"></video>
+          <button type="button" class="btn btn--primary trailer__play" data-trailer-play>
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a.8.8 0 0 0 1.2.7l11.5-7.2a.8.8 0 0 0 0-1.4L8.2 4.1a.8.8 0 0 0-1.2.7Z"/></svg>
+            <span data-i18n="trailer.play">Play the video</span><span class="trailer__time">1:26</span>
+          </button>
+        </div>
       </section>
 
       <section class="demo wrap" id="demo" aria-labelledby="demo-title">

@@ -1,6 +1,7 @@
 import { mountPlayer, PLAYER_WORDS, type Demo } from './player';
 import type { DemoDeck } from './deck';
 import { initialLang, rememberEnglish, saveLang, translatePage, type Lang } from './i18n';
+import { mountTrailer } from './trailer';
 import modelVsAgent from './decks/model-vs-agent.json';
 import batteries from './decks/batteries.json';
 
@@ -12,6 +13,9 @@ export const DEMOS: Demo[] = [
 
 let lang = initialLang();
 rememberEnglish();
+
+const trailerRoot = document.querySelector<HTMLElement>('[data-trailer]');
+const trailer = trailerRoot ? mountTrailer(trailerRoot, import.meta.env.BASE_URL, lang) : undefined;
 
 const playerRoot = document.querySelector<HTMLElement>('[data-player]');
 const player = playerRoot ? mountPlayer(playerRoot, DEMOS, import.meta.env.BASE_URL) : undefined;
@@ -33,7 +37,7 @@ if (agent) {
   observer.observe(agent);
 }
 
-// The language switch: the page's words, the diagrams and the agent demo change in place. Spanish loads only when it
+// The language switch: the page's words, the trailer, the diagrams and the agent demo change in place. Spanish loads only when it
 // is chosen, so the page in English carries none of it.
 const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-lang-switch] [data-lang]')];
 const showChoice = () => { for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.lang === lang)); };
@@ -42,6 +46,7 @@ async function show(next: Lang) {
   if (next !== lang) return;
   translatePage(lang, spanish?.SPANISH);
   showChoice();
+  trailer?.setLang(lang);
   player?.setDemos(spanish?.DEMOS_ES ?? DEMOS, PLAYER_WORDS[lang]);
   void agentDemo?.setLang(lang);
 }

@@ -84,7 +84,15 @@ kbd { display: inline-block; min-width: 1.6em; padding: 0 5px; border-radius: va
 .eyebrow { color: var(--ink-3); font-size: var(--text-11); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; }
 h2 { margin-top: var(--space-1); font-size: var(--text-28); line-height: var(--leading-tight); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-title); }
 h3 { font-size: 17px; line-height: 1.35; font-weight: var(--weight-semibold); letter-spacing: -0.01em; }
-.demo, .class, .facts { padding-top: 56px; padding-bottom: 56px; border-top: var(--border); }
+.trailer, .demo, .class, .facts { padding-top: 56px; padding-bottom: 56px; border-top: var(--border); }
+
+/* The trailer: the video in the page's language, in the same frame as the player below it. */
+.trailer__frame { position: relative; }
+.trailer__play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: 48px; padding: 0 18px 0 14px; box-shadow: var(--shadow-lg); }
+.trailer__play[hidden] { display: none; }
+.trailer__play .i { fill: currentColor; stroke: none; }
+.trailer__time { margin-left: var(--space-1); opacity: 0.65; }
+.trailer__video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-card); background: var(--paper); box-shadow: 0 0 0 1px var(--line), var(--shadow-sm); }
 
 /* The player: a small Present. A 16:10 screen of paper with the step on it, and under it the step's title and
    Present's pager. The screen is the 1600 × 1000 view the export frames its slides in, scaled to fit. */
