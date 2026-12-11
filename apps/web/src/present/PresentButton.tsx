@@ -61,7 +61,7 @@ export function PresentButton({ api, store, subscribeEvents, projectId, scene, s
       <Play className="i" aria-hidden="true" />Present
     </button>
     {presenting && createPortal(<Suspense fallback={<div className="present" />}>
-      <Presentation api={api} projectId={projectId} sceneId={presenting.sceneId} sceneName={scene?.name ?? ''} startStepId={presenting.stepId} subscribeEvents={subscribeEvents} fullscreen={fullscreen} onLeave={leave} />
+      <Presentation api={api} store={store} projectId={projectId} sceneId={presenting.sceneId} sceneName={scene?.name ?? ''} startStepId={presenting.stepId} subscribeEvents={subscribeEvents} fullscreen={fullscreen} onLeave={leave} />
     </Suspense>, document.body)}
   </>;
 }

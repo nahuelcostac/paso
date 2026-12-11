@@ -10,7 +10,7 @@ it('syncs two windows with the audience as the single source of the current step
   const image = new Blob(['<svg/>'], { type: 'image/svg+xml' });
   const snapshot = (): PresenterSnapshot => ({
     scene: 'Example', theme: 'dark', startedAt: 1,
-    current: { number, count: 2, notes: number === 1 ? 'First\nline' : 'Second' },
+    current: { id: `step-${number}`, number, count: 2, notes: number === 1 ? 'First\nline' : 'Second' },
     next: number === 1 ? { picture: { key: 'next', image, paper: '#fff' }, title: 'The result' } : undefined,
   });
   const update = vi.fn<(state: PresenterSnapshot) => void>();
@@ -18,10 +18,11 @@ it('syncs two windows with the audience as the single source of the current step
   const drawLaser = vi.fn<(paths: LaserPaths) => void>();
   const ended = vi.fn();
   const detached = vi.fn();
+  const save = vi.fn(async () => undefined);
   const audience = connectAudience(id, snapshot, (move) => {
     if (move === 'previous') number = 1;
     audience.publish();
-  }, detached);
+  }, detached, save);
   const first: LaserPaths = [[1, 'M12,30 Q15,40 20,45 T24,50 Z']];
   const second: LaserPaths = [...first, [2, 'M46,81 Q41,62 40,56 T35,51 Z']];
   audience.point({ x: 0.25, y: 0.5 });
@@ -48,6 +49,9 @@ it('syncs two windows with the audience as the single source of the current step
     number = 2;
     audience.publish();
     await vi.waitFor(() => expect(update).toHaveBeenLastCalledWith(snapshot()));
+    const edit = { stepId: 'step-1', before: 'First\nline', notes: 'Updated\nnotes' };
+    expect(await presenter.saveNotes(edit)).toBeUndefined();
+    expect(save).toHaveBeenCalledExactlyOnceWith(edit);
     presenter.move('previous');
     await vi.waitFor(() => expect(update.mock.lastCall?.[0].current?.number).toBe(1));
     presenter.detach();
