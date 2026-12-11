@@ -12,4 +12,11 @@ contextBridge.exposeInMainWorld('pasoDesktop', {
   // “Export…” with the system's save dialog. Only the bytes, a suggested name and the kind cross over; the main
   // process checks them and writes only where the person chose. Resolves to that path, or null when cancelled.
   saveFile: (file) => ipcRenderer.invoke('paso-save-file', file && typeof file === 'object' ? { name: file.name, kind: file.kind, data: file.data } : undefined),
+  openPresenter: (id) => ipcRenderer.invoke('paso-open-presenter', typeof id === 'string' ? id : undefined),
+  closePresenter: (id) => ipcRenderer.invoke('paso-close-presenter', typeof id === 'string' ? id : undefined),
+  onPresenterClosed: (listener) => {
+    const closed = (_event, id) => listener(id);
+    ipcRenderer.on('paso-presenter-closed', closed);
+    return () => ipcRenderer.removeListener('paso-presenter-closed', closed);
+  },
 });

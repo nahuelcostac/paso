@@ -10,6 +10,9 @@ export type DesktopBridge = {
    * PowerPoint files, and the desktop app writes only where the person chose.
    */
   saveFile?: (file: { name: string; kind: 'pdf' | 'pptx'; data: Uint8Array }) => Promise<string | null>;
+  openPresenter?: (id: string) => Promise<boolean>;
+  closePresenter?: (id: string) => Promise<void>;
+  onPresenterClosed?: (listener: (id: string) => void) => () => void;
   /** “mac” when macOS draws the window's close, minimise and zoom buttons over the page, at the top of the activity bar. */
   windowControls?: 'mac';
 };
@@ -26,6 +29,11 @@ export function nativeFolderChooser(): ((near?: string) => Promise<string | null
 export function nativeFileSaver(): NonNullable<DesktopBridge['saveFile']> | null {
   const save = bridge()?.saveFile;
   return typeof save === 'function' ? save : null;
+}
+
+export function nativePresenter() {
+  const { openPresenter: open, closePresenter: close, onPresenterClosed: onClose } = bridge() ?? {};
+  return open && close && onClose ? { open, close, onClose } : null;
 }
 
 /**

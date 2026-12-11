@@ -33,7 +33,8 @@
 
 /* The strip and its bar, under one thin line. The bar stays when the strip is hidden, at the same height and place,
    so its chevron never moves under the pointer. Over it, the strip is a little shorter: the bar holds the pager. */
-.step-dock { --surface: var(--paper); --focus-ring: 0 0 0 2px var(--surface), 0 0 0 5px var(--focus); flex: none; display: flex; flex-direction: column; background: var(--paper); border-top: var(--border); container: dock / inline-size; }
+.step-dock { --focus-ring: 0 0 0 2px var(--paper), 0 0 0 5px var(--focus); position: relative; flex: none; display: flex; flex-direction: column; background: var(--paper); border-top: var(--border); container: dock / inline-size; }
+.step-dock > :not(.canvas-notes) { --surface: var(--paper); }
 .step-dock .carousel { border-top: 0; }
 .step-dock .carousel:not(:last-child) { height: var(--carousel-over-bar-h); align-items: flex-end; }
 .step-bar { position: relative; flex: none; display: flex; align-items: center; height: var(--step-bar-h); padding: 0 var(--space-4); }
@@ -50,5 +51,12 @@
 /* Shows and hides the strip: an outlined chevron, down to fold the strip and up to bring it back. */
 .step-bar__toggle { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-left: auto; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); }
 .step-bar__toggle:hover { background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); }
+.step-bar__notes {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); height: 28px;
+  padding: 0 var(--space-2); margin-left: auto; border-radius: var(--radius-md); color: var(--ink-2);
+}
+.step-bar__notes:hover, .step-bar__notes[aria-expanded='true'] { background: var(--surface-sunken); color: var(--ink); }
+.step-bar__notes + .step-bar__toggle { margin-left: var(--space-2); }
+@container dock (max-width: 430px) { .step-bar__notes span { display: none; } }
 /* A narrow board keeps the numbers and drops the ticks, which would reach the pager. */
 @container dock (max-width: 900px) { .step-bar__ticks { display: none; } }

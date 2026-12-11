@@ -1,10 +1,11 @@
-import { app, BrowserWindow, dialog, ipcMain, net, protocol, session, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, net, protocol, screen, session, shell } from 'electron';
 import { dataDirectory, discoveryPath, startServer } from '@paso/server';
 import { existsSync } from 'node:fs';
 import { createServer as createSocket } from 'node:net';
 import { dirname, join, resolve } from 'node:path';
 import { registerFolderBridge } from './lib/folder-bridge.mjs';
 import { registerSaveBridge } from './lib/save-bridge.mjs';
+import { registerPresenterBridge } from './lib/presenter-window.mjs';
 import { writeFile } from 'node:fs/promises';
 import { configureLoopbackProxy, registerPermissions, registerSessionBridge, windowChrome } from './lib/app-shell.mjs';
 import { APP_ORIGIN, APP_SCHEME_PRIVILEGES, APP_URL, eventsUrl, hostOf, isAppUrl, isRequestAllowed } from './lib/app-origin.mjs';
@@ -56,6 +57,7 @@ async function start() {
   registerSessionBridge({ ipcMain, trusted: fromPage, session: () => ({ token: service.sessionToken, events: eventsUrl(service.url) }), log: (message, details) => console.warn(message, details) });
   registerFolderBridge({ ipcMain, dialog, parent: () => window, trusted: fromPage });
   registerSaveBridge({ ipcMain, dialog, writeFile, parent: () => window, trusted: fromPage });
+  registerPresenterBridge({ ipcMain, BrowserWindow, screen, audience: window, trusted: fromPage });
   const external = (url) => { try { const parsed = new URL(url); if (parsed.protocol === 'https:' || parsed.protocol === 'http:') void shell.openExternal(url); } catch { /* invalid URL */ } };
   window.webContents.on('will-navigate', (event, url) => { if (!isAppUrl(url)) { event.preventDefault(); external(url); } });
   window.webContents.setWindowOpenHandler(({ url }) => { external(url); return { action: 'deny' }; });

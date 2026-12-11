@@ -3,7 +3,7 @@ import type { Zoom } from './framing';
 import { wheelZoom, zoomViewAt } from './camera-gestures';
 
 type Gesture = Event & { scale: number; clientX: number; clientY: number };
-const isControl = (target: EventTarget | null) => target instanceof Element && Boolean(target.closest('button, .indicator, .present__bar'));
+const isControl = (target: EventTarget | null) => target instanceof Element && Boolean(target.closest('button, .indicator, .present__bar, .present__rehearsal'));
 
 /** Board gestures change only the view. A drag must never change the step. */
 export function useCameraGestures(root: RefObject<HTMLDivElement | null>, zoom: Zoom, setZoom: Dispatch<SetStateAction<Zoom>>, onInteraction: () => void) {
@@ -37,7 +37,7 @@ export function useCameraGestures(root: RefObject<HTMLDivElement | null>, zoom: 
     const elsewhere = (target: EventTarget | null) => target instanceof Node && !surface.contains(target) && target !== document.body && target !== document.documentElement;
     const press = (event: KeyboardEvent) => {
       if (event.code !== 'Space' && event.key !== ' ') return;
-      if (elsewhere(event.target)) return;
+      if (elsewhere(event.target) || isControl(event.target)) return;
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       space = true;

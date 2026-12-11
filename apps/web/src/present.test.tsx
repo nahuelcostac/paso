@@ -32,7 +32,7 @@ vi.mock('./present/pages', async (original) => {
   return { ...real, renderPage: async (_api: unknown, _project: string, deck: import('./present/pages').Deck, step: import('./present/pages').DeckStep, theme: 'light' | 'dark') => {
     mocks.renders.push(step.id);
     if (mocks.failing.has(step.id)) throw new Error('no se puede');
-    return { key: real.pageKey(deck, step, theme), stepId: step.id, url: `page:${step.id}:${step.document.elements.map((e) => e.id).join('+')}`, content: deck.content, anchor: deck.anchor, paper: '#ffffff' };
+    return { key: real.pageKey(deck, step, theme), stepId: step.id, url: `page:${step.id}:${step.document.elements.map((e) => e.id).join('+')}`, image: new Blob(['preview']), content: deck.content, anchor: deck.anchor, paper: '#ffffff' };
   } };
 });
 
@@ -207,11 +207,60 @@ describe('moving through the presentation', () => {
     const { steps } = await open([[box('a')], [box('b')], [box('c')]], 1);
     await start(user);
     await expectShown(steps[1]);
-    const exit = screen.getByRole('button', { name: /Exit/ });
-    expect(exit).toHaveAttribute('tabindex', '-1');   // Tab stays in the presentation; Esc is the keyboard's way out.
-    await user.click(exit);
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Presenter view' })).toHaveFocus();
+    await user.tab();
+    await user.tab();
+    expect(screen.getByRole('button', { name: /Exit/ })).toHaveFocus();
+    await user.keyboard('{Enter}');
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Presentation' })).not.toBeInTheDocument());
     await waitFor(() => expect(hashStep()).toBe(steps[1]));
+  });
+  it('saves and undoes notes in both editors and shows them only when rehearsal notes are enabled', async () => {
+    const user = userEvent.setup();
+    const { projectId, sceneId, steps } = await open([[box('a')], [box('b')]]);
+    await canvasShown();
+    const canvas = screen.getByRole('main', { name: 'Canvas' });
+    const target = { projectId, sceneId, stepId: steps[0] };
+    const notes = 'Primera línea\nSegunda línea';
+    const savedNotes = async (targetStep: string, value: string | undefined) => {
+      await waitFor(async () => expect((await api.getStep({ ...target, stepId: targetStep })).document.speakerNotes).toBe(value));
+    };
+
+    await user.click(within(canvas).getByRole('button', { name: 'Speaker notes' }));
+    fireEvent.change(within(canvas).getByRole('textbox', { name: 'Speaker notes' }), { target: { value: notes } });
+    await savedNotes(steps[0], notes);
+    await user.click(within(canvas).getByRole('button', { name: 'Undo notes' }));
+    await savedNotes(steps[0], undefined);
+    fireEvent.change(within(canvas).getByRole('textbox', { name: 'Speaker notes' }), { target: { value: notes } });
+    await user.click(within(canvas).getByRole('button', { name: 'Speaker notes' }));
+    expect(within(canvas).queryByRole('textbox', { name: 'Speaker notes' })).toBeNull();
+    await savedNotes(steps[0], notes);
+
+    await user.click(screen.getByRole('button', { name: 'Studio' }));
+    const studio = await screen.findByRole('main', { name: 'Studio' });
+    expect(await within(studio).findByRole('button', { name: 'Edit speaker notes for step 1' })).toBeVisible();
+    await user.click(await within(studio).findByRole('button', { name: 'Add speaker notes to step 2' }));
+    const dialog = screen.getByRole('dialog', { name: 'Speaker notes for step 2' });
+    const field = await within(dialog).findByRole('textbox', { name: 'Speaker notes' });
+    fireEvent.change(field, { target: { value: 'Studio note' } });
+    await savedNotes(steps[1], 'Studio note');
+    await user.click(within(dialog).getByRole('button', { name: 'Undo notes' }));
+    await savedNotes(steps[1], undefined);
+    await user.click(within(dialog).getByRole('button', { name: 'Done' }));
+    expect(studio).toBeVisible();
+
+    await user.click(await present());
+    const audience = await stage();
+    await expectShown(steps[0]);
+    expect(within(audience).queryByRole('region', { name: 'Rehearsal notes' })).toBeNull();
+    await user.keyboard('n');
+    const panel = within(audience).getByRole('region', { name: 'Rehearsal notes' });
+    expect(panel).toHaveTextContent('Primera línea Segunda línea');
+    await user.keyboard('{ArrowRight}');
+    expect(panel).toHaveTextContent('No speaker notes for this step.');
+    await user.keyboard('n');
+    expect(panel).not.toBeInTheDocument();
   });
   it('does not touch the address or the Canvas while it presents', async () => {
     const user = userEvent.setup();
@@ -270,7 +319,10 @@ describe('moving through the presentation', () => {
     await user.click(pager.getByRole('button', { name: 'First step' })); await expectShown(steps[0]); await expectIndicator('Step 1 of 4');
     expect(pager.getByRole('button', { name: 'First step' })).toBeDisabled();
     await user.click(pager.getByRole('button', { name: 'Next step' })); await expectShown(steps[1]);
-    for (const name of ['First step', 'Previous step', 'Next step', 'Last step']) expect(pager.getByRole('button', { name })).toHaveAttribute('tabindex', '-1');
+    await user.tab();
+    expect(pager.getByRole('button', { name: 'Last step' })).toHaveFocus();
+    await user.tab();
+    expect(pager.getByRole('button', { name: 'Presenter view' })).toHaveFocus();
   });
   it('zooms around the pointer from the keyboard, keeping the step', async () => {
     const user = userEvent.setup();
@@ -584,7 +636,7 @@ describe('exporting a scene', () => {
     const presentation = await start(user);
     await expectShown(steps[1]);
     const button = within(presentation).getByRole('button', { name: 'Export…' });
-    expect(button).toHaveAttribute('tabindex', '-1');
+    expect(button.tabIndex).toBe(0);
     expect(button).toHaveAttribute('aria-haspopup', 'dialog');
     await user.click(button);
     const dialog = await exportDialog();

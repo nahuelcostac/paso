@@ -7,6 +7,7 @@ export type SceneEntry = { id: string; name: string; revision: string; stepIds: 
 /** What the Storyboard shows about a step: its title, and its revision so thumbnails know when to redraw. */
 export type StepEntry = {
   id: string; title?: string; revision: string;
+  hasNotes?: boolean;
   /** Its presentation camera: a box of its own, or the previous step's, kept. */
   framed?: 'own' | 'previous';
 };
@@ -139,7 +140,11 @@ export class StoryboardStore {
       const listed = await this.api.listSteps(this.projectId, sceneId);
       if (this.stepVersions.get(sceneId) !== version || this.disposed) return;
       const steps = { ...this.state.steps };
-      for (const { document, revision } of listed) steps[document.id] = { id: document.id, revision, ...(document.title ? { title: document.title } : {}), ...(document.camera ? { framed: document.camera === PREVIOUS_CAMERA ? 'previous' as const : 'own' as const } : {}) };
+      for (const { document, revision } of listed) steps[document.id] = {
+        id: document.id, revision, ...(document.title ? { title: document.title } : {}),
+        ...(document.speakerNotes?.trim() ? { hasNotes: true } : {}),
+        ...(document.camera ? { framed: document.camera === PREVIOUS_CAMERA ? 'previous' as const : 'own' as const } : {}),
+      };
       this.set({ steps, stepsLoaded: { ...this.state.stepsLoaded, [sceneId]: true } });
     } catch {
       // The scene may have been deleted meanwhile, or the service is away. Asking again after the next event is enough.

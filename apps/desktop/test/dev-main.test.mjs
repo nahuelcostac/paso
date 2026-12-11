@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => ({ started: [], handlers: new Map(), ipc: new Map
 vi.mock('electron', () => ({
   app: { getPath: () => process.cwd(), setPath: vi.fn(), whenReady: () => Promise.resolve(), on: vi.fn(), quit: vi.fn() },
   BrowserWindow: class {
+    once() {}
     constructor() {
       this.webContents = { mainFrame: {}, on: vi.fn(), setWindowOpenHandler: vi.fn() };
       mocks.windows.push(this);
@@ -15,6 +16,7 @@ vi.mock('electron', () => ({
   ipcMain: { on: (channel, handler) => mocks.ipc.set(channel, handler), handle: (channel, handler) => mocks.handlers.set(channel, handler) },
   net: { fetch: vi.fn() },
   protocol: { registerSchemesAsPrivileged: (schemes) => mocks.schemes.push(...schemes) },
+  screen: {},
   session: { defaultSession: {
     setProxy: vi.fn(),
     setPermissionRequestHandler: vi.fn(),
