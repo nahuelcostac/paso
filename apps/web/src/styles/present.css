@@ -131,8 +131,6 @@
 .presenter__preview p { color: var(--ink-3); }
 .presenter__preview .presenter__pointer {
   z-index: 4;
-  width: auto;
-  height: auto;
   pointer-events: none;
 }
 .presenter__nav { justify-content: center; border-top: var(--border); }

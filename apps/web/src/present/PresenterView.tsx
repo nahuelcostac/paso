@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { keyAction } from './navigation';
-import { LASER_COLOR, laserCursorImage } from './laser-trail';
+import { LASER_COLOR, LASER_CURSOR_SIZE, laserCursorImage } from './laser-trail';
 import { connectPresenter, type AudiencePreview, type LaserPaths, type PresenterPointer, type PresenterSnapshot, type StepMove } from './presenter-channel';
 import '../styles/present.css';
 
@@ -47,7 +47,7 @@ function CurrentPreview({ view, pointer, laser, theme }: {
       {laser.map(([stroke, outline]) => <path key={stroke} d={outline} fill={LASER_COLOR} />)}
     </svg>}
     {pointer && <img className="presenter__pointer" src={laserCursorImage(theme)} alt="" aria-hidden="true" draggable={false}
-      style={{ left: `${pointer.x * 100}%`, top: `${pointer.y * 100}%` }} />}
+      style={{ left: `${pointer.x * 100}%`, top: `${pointer.y * 100}%`, width: x(LASER_CURSOR_SIZE), height: y(LASER_CURSOR_SIZE) }} />}
   </div>;
 }
 

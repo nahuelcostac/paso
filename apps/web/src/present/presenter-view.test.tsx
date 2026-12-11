@@ -11,7 +11,7 @@ vi.mock('./presenter-channel', () => ({
 }));
 afterEach(cleanup);
 
-it('draws the audience cursor at its hotspot with the matching theme', () => {
+it('draws the audience cursor at its hotspot, to scale, with the matching theme', () => {
   const snapshot: PresenterSnapshot = {
     scene: 'Example', theme: 'light', startedAt: Date.now(),
     current: { number: 1, count: 2 },
@@ -27,11 +27,15 @@ it('draws the audience cursor at its hotspot with the matching theme', () => {
   expect(cursor()?.src).toBe(laserCursor('light').split('"')[1]);
   expect(cursor()?.style.left).toBe('25%');
   expect(cursor()?.style.top).toBe('50%');
+  expect(parseFloat(cursor()!.style.width)).toBeCloseTo(1.75);
+  expect(parseFloat(cursor()!.style.height)).toBeCloseTo(2.8);
   act(() => {
     receive.drawLaser([[1, 'M12,30 Q15,40 20,45 T24,50 Z']]);
-    receive.update({ ...snapshot, theme: 'dark' });
+    receive.update({ ...snapshot, theme: 'dark', audience: { ...snapshot.audience!, viewport: { width: 800, height: 500 } } });
   });
   expect(cursor()?.src).toBe(laserCursor('dark').split('"')[1]);
+  expect(parseFloat(cursor()!.style.width)).toBeCloseTo(3.5);
+  expect(parseFloat(cursor()!.style.height)).toBeCloseTo(5.6);
   expect(container.querySelector('.laser path')?.getAttribute('d')).toMatch(/^M12,30/);
   act(() => receive.point(null));
   expect(cursor()).toBeNull();
