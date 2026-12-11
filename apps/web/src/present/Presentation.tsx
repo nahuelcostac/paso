@@ -9,7 +9,7 @@ import type { ServiceEvent } from '../state/projects-store';
 import { useTheme } from '../editor/use-theme';
 import { anchorRect, cameraZoom, NO_ZOOM, presentationFrame, type Viewport, type Zoom } from './framing';
 import { VIEW_ZOOM_STEP, zoomViewAt } from './camera-gestures';
-import { useCameraGestures } from './use-camera-gestures';
+import { isPresentControl, useCameraGestures } from './use-camera-gestures';
 import type { PresentFullscreen } from './fullscreen';
 import { keyAction, moveIndex, preparationOrder, viewKeyAction, type PresentAction, type ViewAction } from './navigation';
 import { Laser, LASER_FADE_MS, laserCursor } from './Laser';
@@ -17,6 +17,7 @@ import { loadDeck, pageKey, renderPage, type Deck, type Page } from './pages';
 import { PageQueue, type QueueResult } from './page-queue';
 import { ExportDialog } from '../export/ExportDialog';
 import { usePresenter } from './use-presenter';
+import { usePresenterPointer } from './use-presenter-pointer';
 import type { PresenterSnapshot } from './presenter-channel';
 
 /** How long the pointer must rest before it hides. */
@@ -193,14 +194,7 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
   const count = deck?.steps.length ?? 0;
   const nextStep = deck?.steps[index + 1];
   const preview = deck && nextStep && queue.peek(pageKey(deck, nextStep, theme));
-  const snapshot = useMemo<PresenterSnapshot>(() => ({
-    scene: sceneName, theme, startedAt,
-    current: step && { number: index + 1, count, title: step.document.title, notes: step.document.speakerNotes },
-    next: nextStep && { title: nextStep.document.title, image: preview?.page?.image, paper: preview?.page?.paper, failed: preview?.failed },
-  }), [sceneName, theme, startedAt, step, index, count, nextStep, preview]);
-  const presenter = usePresenter(snapshot, act);
-  const presenterOpen = presenter.isOpen;
-  useEffect(() => fullscreen.onBrowserExit(() => { if (!presenterOpen()) exit(); }), [fullscreen, exit, presenterOpen]);
+  const current = shown?.result.page;
   useEffect(() => { if (rehearsal.current) rehearsal.current.scrollTop = 0; }, [stepId]);
   // A step with a camera zooms to it, gliding from wherever the previous step was. Leaving one goes back to the whole
   // scene. Between steps without a camera, a zoom made with the keys stays. The first view starts in place. A step
@@ -231,7 +225,7 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
   const holdLaser = (event: React.PointerEvent<HTMLDivElement>) => {
     // A press in the export dialog reaches here through React's tree, not the page's: it is not the drawing's.
     if (!(event.target instanceof Node) || !event.currentTarget.contains(event.target)) return;
-    if (event.button !== 0 || event.isPrimary === false || panReady || (event.target instanceof Element && event.target.closest('button, .indicator, .present__bar, .present__rehearsal'))) return;
+    if (event.button !== 0 || event.isPrimary === false || panReady || isPresentControl(event.target)) return;
     pointer.current = { x: event.clientX, y: event.clientY };
     try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* it still follows the pointer over the page */ }
     const press = ++presses.current;
@@ -267,6 +261,23 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
     setMotion('zoom');
     setZoom((current) => zoomViewAt(current, current.scale + (action === 'zoomIn' ? VIEW_ZOOM_STEP : -VIEW_ZOOM_STEP), around));
   }, []);
+  const snapshot = useMemo<PresenterSnapshot>(() => ({
+    scene: sceneName, theme, startedAt,
+    current: step && { number: index + 1, count, title: step.document.title, notes: step.document.speakerNotes },
+    audience: {
+      viewport, zoom, motion, failed: shown?.result.failed,
+      picture: current && { key: current.key, image: current.image, paper: current.paper, rect: frameOf(current, viewport) },
+    },
+    next: nextStep && {
+      title: nextStep.document.title, failed: preview?.failed,
+      picture: preview?.page && { key: preview.page.key, image: preview.page.image, paper: preview.page.paper },
+    },
+  }), [sceneName, theme, startedAt, step, index, count, nextStep, preview, current, shown?.result.failed, viewport, zoom, motion]);
+  const presenter = usePresenter(snapshot, act);
+  const presenterOpen = presenter.isOpen;
+  const cursorHidden = idle && !holding && !panReady && !panning;
+  usePresenterPointer(root, presenter.active && !exporting, cursorHidden, presenter.point);
+  useEffect(() => fullscreen.onBrowserExit(() => { if (!presenterOpen()) exit(); }), [fullscreen, exit, presenterOpen]);
   useEffect(() => {
     const press = (event: KeyboardEvent) => {
       if (exportingNow.current) return;
@@ -299,7 +310,6 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
   }, [act, view, presenterOpen]);
 
   // Current on top, then the one it fades over, then the neighbours waiting underneath, already painted.
-  const current = shown?.result.page;
   const pages = new Map<string, { page: Page; state: 'current' | 'previous' | 'ready' }>();
   if (deck) for (const position of preparationOrder(index, deck.steps.length)) {
     const page = queue.peek(pageKey(deck, deck.steps[position], theme))?.page;
@@ -308,7 +318,6 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
   if (shown?.previous) pages.set(shown.previous.key, { page: shown.previous, state: 'previous' });
   if (current) pages.set(current.key, { page: current, state: 'current' });
 
-  const frameOf = (page: Page) => anchorRect(page.anchor, presentationFrame(page.content, viewport));
   const control = (action: PresentAction) => () => act(action);
   const zoomed = zoom.scale !== 1 || zoom.x !== 0 || zoom.y !== 0;
   return <div
@@ -321,7 +330,7 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
     <div className="present__stage" data-zoomed={zoomed || undefined} data-motion={motion} style={zoomed ? { transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})` } : undefined}>
       {[...pages.values()].map(({ page, state }) => <div key={page.key} className="present__page" data-state={state} data-step-id={page.stepId}>
         <div className="present__paper" style={{ background: page.paper }} />
-        <img src={page.url} alt="" draggable={false} style={frameOf(page)} />
+        <img src={page.url} alt="" draggable={false} style={frameOf(page, viewport)} />
       </div>)}
       {shown?.result.failed && <div className="present__page" data-state="current"><p className="present__message" role="alert">Couldn't draw this step.</p></div>}
     </div>
@@ -365,3 +374,5 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
     {exporting && <ExportDialog api={api} projectId={projectId} scene={{ id: sceneId, name: sceneName }} overPresent onClose={() => { setExporting(false); setTimeout(() => root.current?.focus()); }} />}
   </div>;
 }
+
+const frameOf = (page: Page, viewport: Viewport) => anchorRect(page.anchor, presentationFrame(page.content, viewport));

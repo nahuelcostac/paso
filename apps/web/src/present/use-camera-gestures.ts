@@ -3,7 +3,7 @@ import type { Zoom } from './framing';
 import { wheelZoom, zoomViewAt } from './camera-gestures';
 
 type Gesture = Event & { scale: number; clientX: number; clientY: number };
-const isControl = (target: EventTarget | null) => target instanceof Element && Boolean(target.closest('button, .indicator, .present__bar, .present__rehearsal'));
+export const isPresentControl = (target: EventTarget | null) => target instanceof Element && Boolean(target.closest('button, .indicator, .present__bar, .present__rehearsal, .present__notice'));
 
 /** Board gestures change only the view. A drag must never change the step. */
 export function useCameraGestures(root: RefObject<HTMLDivElement | null>, zoom: Zoom, setZoom: Dispatch<SetStateAction<Zoom>>, onInteraction: () => void) {
@@ -20,7 +20,7 @@ export function useCameraGestures(root: RefObject<HTMLDivElement | null>, zoom: 
     let suppressClick = false;
     let gestureScale: number | undefined;
     const wheel = (event: WheelEvent) => {
-      if (isControl(event.target)) {
+      if (isPresentControl(event.target)) {
         if (event.ctrlKey || event.metaKey) event.preventDefault();
         return;
       }
@@ -37,7 +37,7 @@ export function useCameraGestures(root: RefObject<HTMLDivElement | null>, zoom: 
     const elsewhere = (target: EventTarget | null) => target instanceof Node && !surface.contains(target) && target !== document.body && target !== document.documentElement;
     const press = (event: KeyboardEvent) => {
       if (event.code !== 'Space' && event.key !== ' ') return;
-      if (elsewhere(event.target) || isControl(event.target)) return;
+      if (elsewhere(event.target) || isPresentControl(event.target)) return;
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       space = true;
@@ -50,7 +50,7 @@ export function useCameraGestures(root: RefObject<HTMLDivElement | null>, zoom: 
     };
     const down = (event: PointerEvent) => {
       suppressClick = false;
-      if (drag || isControl(event.target) || !(event.button === 1 || (space && event.button === 0))) return;
+      if (drag || isPresentControl(event.target) || !(event.button === 1 || (space && event.button === 0))) return;
       event.preventDefault();
       onInteraction();
       drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
@@ -83,7 +83,7 @@ export function useCameraGestures(root: RefObject<HTMLDivElement | null>, zoom: 
     };
     // Safari uses gesture events for a trackpad pinch instead of Ctrl+wheel.
     const gestureStart = (event: Event) => {
-      if (isControl(event.target)) return;
+      if (isPresentControl(event.target)) return;
       event.preventDefault();
       onInteraction();
       gestureScale = camera.current.scale;

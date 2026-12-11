@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { keyAction } from './navigation';
-import { connectPresenter, type PresenterSnapshot, type StepMove } from './presenter-channel';
+import { LASER_COLOR } from './laser-trail';
+import { connectPresenter, type AudiencePreview, type PresenterPointer, type PresenterSnapshot, type StepMove } from './presenter-channel';
 import '../styles/present.css';
 
 function Elapsed({ startedAt }: { startedAt: number }) {
@@ -16,18 +17,38 @@ function Elapsed({ startedAt }: { startedAt: number }) {
   return <time role="timer" aria-label="Elapsed time" dateTime={`PT${seconds}S`}>{elapsed}</time>;
 }
 
-function NextImage({ image }: { image: Blob }) {
+function PreviewImage({ image, alt, style }: { image: Blob; alt: string; style?: CSSProperties }) {
+  // The key changes with the picture. Panning sends the same blob with a new transform.
+  const [picture] = useState(() => image);
   const [url, setUrl] = useState<string>();
   useEffect(() => {
-    const next = URL.createObjectURL(image);
+    const next = URL.createObjectURL(picture);
     setUrl(next);
     return () => URL.revokeObjectURL(next);
-  }, [image]);
-  return <img src={url} alt="Next step preview" draggable={false} />;
+  }, [picture]);
+  return <img src={url} alt={alt} style={style} draggable={false} />;
+}
+
+function CurrentPreview({ view, pointer }: { view: AudiencePreview; pointer: PresenterPointer }) {
+  const { viewport, zoom, picture } = view;
+  const x = (value: number) => `${value / viewport.width * 100}%`;
+  const y = (value: number) => `${value / viewport.height * 100}%`;
+  const rect = picture?.rect;
+  return <div className="presenter__preview presenter__preview--current" style={{ aspectRatio: `${viewport.width} / ${viewport.height}` }}>
+    <div className="present__paper" style={{ background: picture?.paper }} />
+    {picture && rect ? <div className="present__stage" data-motion={view.motion}
+      style={{ transform: `translate(${x(zoom.x)}, ${y(zoom.y)}) scale(${zoom.scale})` }}>
+      <PreviewImage key={picture.key} image={picture.image} alt="Current step preview"
+        style={{ left: x(rect.left), top: y(rect.top), width: x(rect.width), height: y(rect.height) }} />
+    </div> : <p>{view.failed ? "Couldn't draw the preview." : 'Preparing preview…'}</p>}
+    {picture && pointer && <span className="presenter__pointer" aria-hidden="true" data-laser={pointer.laser || undefined}
+      style={{ left: `${pointer.x * 100}%`, top: `${pointer.y * 100}%`, background: pointer.laser ? LASER_COLOR : undefined }} />}
+  </div>;
 }
 
 export default function PresenterView({ session }: { session: string }) {
   const [snapshot, setSnapshot] = useState<PresenterSnapshot>();
+  const [pointer, setPointer] = useState<PresenterPointer>(null);
   const [ended, setEnded] = useState(false);
   const remote = useRef<ReturnType<typeof connectPresenter>>(undefined);
   const root = useRef<HTMLElement>(null);
@@ -38,7 +59,7 @@ export default function PresenterView({ session }: { session: string }) {
   useEffect(() => {
     document.title = 'Presenter view | Paso';
     root.current?.focus();
-    const channel = connectPresenter(session, setSnapshot, () => { setEnded(true); window.close(); });
+    const channel = connectPresenter(session, setSnapshot, () => { setEnded(true); window.close(); }, setPointer);
     remote.current = channel;
     const detach = () => channel.detach();
     window.addEventListener('pagehide', detach);
@@ -83,13 +104,20 @@ export default function PresenterView({ session }: { session: string }) {
           <h2>{current.title || `Step ${current.number}`}</h2>
           <p className="speaker-copy" data-empty={!current.notes?.trim() || undefined}>{current.notes?.trim() ? current.notes : 'No speaker notes for this step.'}</p>
         </section>
-        <aside className="presenter__next" aria-label="Next step">
-          <h2>Next step</h2>
-          {next && <div className="presenter__preview">
-            <div className="present__paper" style={{ background: next.paper }} />
-            {next.image ? <NextImage image={next.image} /> : <p>{next.failed ? "Couldn't draw the preview." : 'Preparing preview…'}</p>}
-          </div>}
-          <p>{next ? next.title || `Step ${current.number + 1}` : 'End of scene'}</p>
+        <aside className="presenter__previews" aria-label="Step previews">
+          {snapshot?.audience && <section aria-label="Current step">
+            <h2>Current step</h2>
+            <CurrentPreview view={snapshot.audience} pointer={pointer} />
+          </section>}
+          <section aria-label="Next step">
+            <h2>Next step</h2>
+            {next && <div className="presenter__preview">
+              <div className="present__paper" style={{ background: next.picture?.paper }} />
+              {next.picture ? <PreviewImage key={next.picture.key} image={next.picture.image} alt="Next step preview" /> :
+                <p>{next.failed ? "Couldn't draw the preview." : 'Preparing preview…'}</p>}
+            </div>}
+            <p className="presenter__next-title">{next ? next.title || `Step ${current.number + 1}` : 'End of scene'}</p>
+          </section>
         </aside>
       </div>
       <nav className="presenter__nav" aria-label="Step navigation">

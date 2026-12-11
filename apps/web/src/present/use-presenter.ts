@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { nativePresenter } from '../lib/desktop';
-import { connectAudience, presenterHash, type PresenterSnapshot, type StepMove } from './presenter-channel';
+import { connectAudience, presenterHash, type PresenterPointer, type PresenterSnapshot, type StepMove } from './presenter-channel';
 
 type Connection = {
   id: string;
@@ -77,5 +77,6 @@ export function usePresenter(snapshot: PresenterSnapshot, move: (action: StepMov
   };
   // During the click that opens a popup, the browser may leave fullscreen. Keep the audience in Present.
   const isOpen = useCallback(() => Boolean(connection.current), []);
-  return { active, isOpen, error, open };
+  const point = useCallback((pointer: PresenterPointer) => connection.current?.channel.point(pointer), []);
+  return { active, isOpen, error, open, point };
 }
