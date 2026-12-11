@@ -129,15 +129,10 @@
 .presenter__preview img, .presenter__preview p { position: absolute; }
 .presenter__preview img { width: 100%; height: 100%; object-fit: contain; }
 .presenter__preview p { color: var(--ink-3); }
-.presenter__pointer {
-  position: absolute;
-  z-index: 1;
-  width: 10px;
-  height: 10px;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: var(--ink);
-  box-shadow: 0 0 0 2px var(--on-accent);
+.presenter__preview .presenter__pointer {
+  z-index: 4;
+  width: auto;
+  height: auto;
   pointer-events: none;
 }
 .presenter__nav { justify-content: center; border-top: var(--border); }

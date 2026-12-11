@@ -4,7 +4,7 @@ import type { PresentAction } from './navigation';
 
 export type StepMove = Exclude<PresentAction, 'exit'>;
 /** Pointer position as a fraction of the audience viewport. */
-export type PresenterPointer = { x: number; y: number; laser: boolean } | null;
+export type PresenterPointer = { x: number; y: number } | null;
 /** Each stroke's SVG outline, in audience viewport pixels, as drawn in Present. */
 export type LaserPaths = ReadonlyArray<readonly [stroke: number, outline: string]>;
 export type PresenterPicture = { key: string; image: Blob; paper: string };

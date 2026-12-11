@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { keyAction } from './navigation';
-import { LASER_COLOR } from './laser-trail';
+import { LASER_COLOR, laserCursorImage } from './laser-trail';
 import { connectPresenter, type AudiencePreview, type LaserPaths, type PresenterPointer, type PresenterSnapshot, type StepMove } from './presenter-channel';
 import '../styles/present.css';
 
@@ -29,7 +29,9 @@ function PreviewImage({ image, alt, style }: { image: Blob; alt: string; style?:
   return <img src={url} alt={alt} style={style} draggable={false} />;
 }
 
-function CurrentPreview({ view, pointer, laser }: { view: AudiencePreview; pointer: PresenterPointer; laser: LaserPaths }) {
+function CurrentPreview({ view, pointer, laser, theme }: {
+  view: AudiencePreview; pointer: PresenterPointer; laser: LaserPaths; theme: PresenterSnapshot['theme'];
+}) {
   const { viewport, zoom, picture } = view;
   const x = (value: number) => `${value / viewport.width * 100}%`;
   const y = (value: number) => `${value / viewport.height * 100}%`;
@@ -41,11 +43,11 @@ function CurrentPreview({ view, pointer, laser }: { view: AudiencePreview; point
       <PreviewImage key={picture.key} image={picture.image} alt="Current step preview"
         style={{ left: x(rect.left), top: y(rect.top), width: x(rect.width), height: y(rect.height) }} />
     </div> : <p>{view.failed ? "Couldn't draw the preview." : 'Preparing preview…'}</p>}
-    {picture && pointer && (!pointer.laser || laser.length === 0) && <span className="presenter__pointer" aria-hidden="true"
-      style={{ left: `${pointer.x * 100}%`, top: `${pointer.y * 100}%` }} />}
     {laser.length > 0 && <svg className="laser" viewBox={`0 0 ${viewport.width} ${viewport.height}`} preserveAspectRatio="none" aria-hidden="true">
       {laser.map(([stroke, outline]) => <path key={stroke} d={outline} fill={LASER_COLOR} />)}
     </svg>}
+    {pointer && <img className="presenter__pointer" src={laserCursorImage(theme)} alt="" aria-hidden="true" draggable={false}
+      style={{ left: `${pointer.x * 100}%`, top: `${pointer.y * 100}%` }} />}
   </div>;
 }
 
@@ -117,9 +119,9 @@ export default function PresenterView({ session }: { session: string }) {
           <p className="speaker-copy" data-empty={!current.notes?.trim() || undefined}>{current.notes?.trim() ? current.notes : 'No speaker notes for this step.'}</p>
         </section>
         <aside className="presenter__previews" aria-label="Step previews">
-          {audience && <section aria-label="Current step">
+          {snapshot && audience && <section aria-label="Current step">
             <h2>Current step</h2>
-            <CurrentPreview view={audience} pointer={pointer} laser={laser} />
+            <CurrentPreview view={audience} pointer={pointer} laser={laser} theme={snapshot.theme} />
           </section>}
           <section aria-label="Next step">
             <h2>Next step</h2>

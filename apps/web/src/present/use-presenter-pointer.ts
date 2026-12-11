@@ -7,7 +7,7 @@ export function usePresenterPointer(root: RefObject<HTMLDivElement | null>, enab
   useEffect(() => {
     const surface = root.current;
     if (!enabled || !surface) return;
-    let position: { x: number; y: number } | null = null;
+    let position: PresenterPointer = null;
     let frame = 0;
     let visible = false;
     const clear = () => {
@@ -26,7 +26,7 @@ export function usePresenterPointer(root: RefObject<HTMLDivElement | null>, enab
         frame = 0;
         if (position) {
           visible = true;
-          publish({ ...position, laser: surface.dataset.laser === 'true' });
+          publish(position);
         }
       });
     };

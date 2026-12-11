@@ -275,7 +275,7 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
   }), [sceneName, theme, startedAt, step, index, count, nextStep, preview, current, shown?.result.failed, viewport, zoom, motion]);
   const presenter = usePresenter(snapshot, act);
   const presenterOpen = presenter.isOpen;
-  const cursorHidden = idle && !holding && !panReady && !panning;
+  const cursorHidden = idle && !panReady && !panning;
   usePresenterPointer(root, presenter.active && !exporting, cursorHidden, presenter.point);
   useEffect(() => fullscreen.onBrowserExit(() => { if (!presenterOpen()) exit(); }), [fullscreen, exit, presenterOpen]);
   useEffect(() => {
@@ -321,7 +321,7 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
   const control = (action: PresentAction) => () => act(action);
   const zoomed = zoom.scale !== 1 || zoom.x !== 0 || zoom.y !== 0;
   return <div
-    ref={root} className="present" role="dialog" aria-modal="true" aria-label="Presentation" tabIndex={-1} data-idle={idle && !panReady && !panning} data-laser={holding || undefined} data-pan-ready={panReady || undefined} data-panning={panning || undefined}
+    ref={root} className="present" role="dialog" aria-modal="true" aria-label="Presentation" tabIndex={-1} data-idle={cursorHidden} data-laser={holding || undefined} data-pan-ready={panReady || undefined} data-panning={panning || undefined}
     style={{ '--laser-cursor': laserCursor(theme) } as React.CSSProperties}
     onPointerDown={holdLaser} onPointerUp={dropLaser} onPointerCancel={dropLaser} onLostPointerCapture={dropLaser}
   >

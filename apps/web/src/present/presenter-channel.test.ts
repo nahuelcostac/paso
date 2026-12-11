@@ -24,7 +24,7 @@ it('syncs two windows with the audience as the single source of the current step
   }, detached);
   const first: LaserPaths = [[1, 'M12,30 Q15,40 20,45 T24,50 Z']];
   const second: LaserPaths = [...first, [2, 'M46,81 Q41,62 40,56 T35,51 Z']];
-  audience.point({ x: 0.25, y: 0.5, laser: false });
+  audience.point({ x: 0.25, y: 0.5 });
   audience.drawLaser(first);
   const presenter = connectPresenter(id, { update, end: ended, point, drawLaser });
   const other = connectPresenter(randomUUID(), {
@@ -34,9 +34,9 @@ it('syncs two windows with the audience as the single source of the current step
   try {
     await vi.waitFor(() => expect(update).toHaveBeenLastCalledWith(snapshot()));
     expect(await update.mock.lastCall?.[0].next?.picture?.image.text()).toBe('<svg/>');
-    await vi.waitFor(() => expect(point).toHaveBeenLastCalledWith({ x: 0.25, y: 0.5, laser: false }));
-    audience.point({ x: 0.75, y: 0.25, laser: true });
-    await vi.waitFor(() => expect(point).toHaveBeenLastCalledWith({ x: 0.75, y: 0.25, laser: true }));
+    await vi.waitFor(() => expect(point).toHaveBeenLastCalledWith({ x: 0.25, y: 0.5 }));
+    audience.point({ x: 0.75, y: 0.25 });
+    await vi.waitFor(() => expect(point).toHaveBeenLastCalledWith({ x: 0.75, y: 0.25 }));
     audience.point(null);
     await vi.waitFor(() => expect(point).toHaveBeenLastCalledWith(null));
     expect(drawLaser).toHaveBeenLastCalledWith(first);
