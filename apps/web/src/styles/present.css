@@ -110,7 +110,7 @@
 .presenter__head time { font-size: var(--text-20); font-weight: var(--weight-semibold); }
 .presenter__body {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   min-height: 0;
   overflow: auto;
 }
@@ -140,7 +140,6 @@
   box-shadow: 0 0 0 2px var(--on-accent);
   pointer-events: none;
 }
-.presenter__pointer[data-laser] { width: 12px; height: 12px; }
 .presenter__nav { justify-content: center; border-top: var(--border); }
 .presenter__nav span { min-width: 8ch; text-align: center; }
 .presenter__waiting { padding: var(--space-5); color: var(--ink-3); }
@@ -148,5 +147,5 @@
   .presenter__body { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(min-content, auto); align-content: start; }
   .presenter__notes, .presenter__previews { overflow: visible; }
   .presenter__previews { border-left: 0; border-top: var(--border); }
-  .presenter__preview { width: min(100%, 22rem); }
+  .presenter__previews > section { width: min(100%, 22rem); }
 }

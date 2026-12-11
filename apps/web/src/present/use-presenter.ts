@@ -5,6 +5,8 @@ import { connectAudience, presenterHash, type PresenterPointer, type PresenterSn
 type Connection = {
   id: string;
   channel: ReturnType<typeof connectAudience>;
+  laserPaths: Map<number, string>;
+  laserFrame?: number;
   show: () => Promise<boolean>;
   close: () => void;
 };
@@ -19,6 +21,7 @@ export function usePresenter(snapshot: PresenterSnapshot, move: (action: StepMov
   const disconnect = useCallback(() => {
     const current = connection.current;
     connection.current = undefined;
+    if (current?.laserFrame) cancelAnimationFrame(current.laserFrame);
     current?.channel.close();
     current?.close();
   }, []);
@@ -45,6 +48,7 @@ export function usePresenter(snapshot: PresenterSnapshot, move: (action: StepMov
         connection.current = {
           id,
           channel,
+          laserPaths: new Map(),
           show: async () => {
             if (desktop) return desktop.open(id);
             if (!popup || popup.closed) {
@@ -78,5 +82,16 @@ export function usePresenter(snapshot: PresenterSnapshot, move: (action: StepMov
   // During the click that opens a popup, the browser may leave fullscreen. Keep the audience in Present.
   const isOpen = useCallback(() => Boolean(connection.current), []);
   const point = useCallback((pointer: PresenterPointer) => connection.current?.channel.point(pointer), []);
-  return { active, isOpen, error, open, point };
+  const trace = useCallback((stroke: number, outline: string) => {
+    const current = connection.current;
+    if (!current || (current.laserPaths.get(stroke) ?? '') === outline) return;
+    if (outline) current.laserPaths.set(stroke, outline);
+    else current.laserPaths.delete(stroke);
+    // Send all outlines together after the audience has drawn this frame.
+    if (!current.laserFrame) current.laserFrame = requestAnimationFrame(() => {
+      current.laserFrame = undefined;
+      current.channel.drawLaser([...current.laserPaths]);
+    });
+  }, []);
+  return { active, isOpen, error, open, point, trace };
 }

@@ -334,7 +334,8 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
       </div>)}
       {shown?.result.failed && <div className="present__page" data-state="current"><p className="present__message" role="alert">Couldn't draw this step.</p></div>}
     </div>
-    {lasers.map((laser) => <Laser key={laser.press} start={pointer.current} held={laser.held} />)}
+    {lasers.map((laser) => <Laser key={laser.press} start={pointer.current} held={laser.held}
+      onTrace={presenter.active ? (outline) => presenter.trace(laser.press, outline) : undefined} />)}
     {/* A minimal frame: the mark and the way out on top, the step and where you are below. It fades with the pointer. */}
     <div className="present__bar present__bar--top">
       <Brand />

@@ -5,6 +5,8 @@ import type { PresentAction } from './navigation';
 export type StepMove = Exclude<PresentAction, 'exit'>;
 /** Pointer position as a fraction of the audience viewport. */
 export type PresenterPointer = { x: number; y: number; laser: boolean } | null;
+/** Each stroke's SVG outline, in audience viewport pixels, as drawn in Present. */
+export type LaserPaths = ReadonlyArray<readonly [stroke: number, outline: string]>;
 export type PresenterPicture = { key: string; image: Blob; paper: string };
 export type AudiencePreview = {
   viewport: Viewport;
@@ -32,28 +34,40 @@ export function connectAudience(id: string, snapshot: () => PresenterSnapshot, m
   const channel = port(id);
   const publish = () => channel.postMessage({ type: 'state', snapshot: snapshot() });
   let pointer: PresenterPointer = null;
+  let laser: LaserPaths = [];
   const point = (next: PresenterPointer) => {
     pointer = next;
     channel.postMessage({ type: 'pointer', pointer });
   };
+  const drawLaser = (paths: LaserPaths) => {
+    laser = paths;
+    channel.postMessage({ type: 'laser', paths });
+  };
   channel.onmessage = ({ data }) => {
-    if (data?.type === 'ready') { publish(); point(pointer); }
+    if (data?.type === 'ready') { publish(); point(pointer); drawLaser(laser); }
     if (data?.type === 'detach') detached();
     if (data?.type === 'move' && (data.action === 'next' || data.action === 'previous' || data.action === 'first' || data.action === 'last')) move(data.action);
   };
   return {
     publish,
     point,
+    drawLaser,
     close() { channel.postMessage({ type: 'end' }); channel.close(); },
   };
 }
 
-export function connectPresenter(id: string, update: (snapshot: PresenterSnapshot) => void, end: () => void, point: (pointer: PresenterPointer) => void) {
+export function connectPresenter(id: string, receive: {
+  update: (snapshot: PresenterSnapshot) => void;
+  end: () => void;
+  point: (pointer: PresenterPointer) => void;
+  drawLaser: (paths: LaserPaths) => void;
+}) {
   const channel = port(id);
   channel.onmessage = ({ data }) => {
-    if (data?.type === 'state') update(data.snapshot);
-    if (data?.type === 'pointer') point(data.pointer);
-    if (data?.type === 'end') end();
+    if (data?.type === 'state') receive.update(data.snapshot);
+    if (data?.type === 'pointer') receive.point(data.pointer);
+    if (data?.type === 'laser') receive.drawLaser(data.paths);
+    if (data?.type === 'end') receive.end();
   };
   channel.postMessage({ type: 'ready' });
   return {
