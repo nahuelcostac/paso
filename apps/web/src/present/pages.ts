@@ -13,7 +13,7 @@ export type DeckStep = { id: string; revision: string; document: Step; elements:
 /** The steps of a scene as the service has them now, and the framing they share. */
 export type Deck = { steps: DeckStep[]; content: Bounds | null; anchor: Bounds };
 /** One step, drawn and ready to show. */
-export type Page = { key: string; stepId: string; url: string; content: Bounds | null; anchor: Bounds; paper: string };
+export type Page = { key: string; stepId: string; url: string; image: Blob; content: Bounds | null; anchor: Bounds; paper: string };
 
 export async function loadDeck(api: ApiClient, projectId: string, sceneId: string): Promise<Deck> {
   const listed = await api.listSteps(projectId, sceneId);
@@ -46,9 +46,10 @@ export async function drawStep(api: ApiClient, projectId: string, deck: Deck, st
 /** Draws one step and waits until the browser can paint it, so the swap to it cannot flash. */
 export async function renderPage(api: ApiClient, projectId: string, deck: Deck, step: DeckStep, theme: Theme): Promise<Page> {
   const { svg, paper } = await drawStep(api, projectId, deck, step, theme);
-  const url = URL.createObjectURL(new Blob([svg.outerHTML], { type: 'image/svg+xml' }));
+  const blob = new Blob([svg.outerHTML], { type: 'image/svg+xml' });
+  const url = URL.createObjectURL(blob);
   const image = new Image();
   image.src = url;
   await image.decode().catch(() => { /* It still loads when it is shown, a moment later. */ });
-  return { key: pageKey(deck, step, theme), stepId: step.id, url, content: deck.content, anchor: deck.anchor, paper };
+  return { key: pageKey(deck, step, theme), stepId: step.id, url, image: blob, content: deck.content, anchor: deck.anchor, paper };
 }

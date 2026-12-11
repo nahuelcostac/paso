@@ -88,6 +88,8 @@ export const PREVIOUS_CAMERA = 'previous';
  */
 export const stepCameraSettingSchema = z.union([stepCameraSchema, z.literal(PREVIOUS_CAMERA)]);
 
+export const MAX_SPEAKER_NOTES_LENGTH = 20_000;
+
 export const stepSchema = z.object({
   schemaVersion: schemaVersionSchema,
   id: idSchema,

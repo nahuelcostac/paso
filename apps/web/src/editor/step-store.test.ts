@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createStep, type Step } from '@paso/shared';
+import { createStep, MAX_SPEAKER_NOTES_LENGTH, type Step } from '@paso/shared';
 import { ApiRequestError } from '../lib/api';
 import { StepStore, type Draft, type Envelope, type Target, type Recovery, type StepTransport, type Session } from './step-store';
 
@@ -27,6 +27,60 @@ function setup() {
 function mount(store: StepStore) { const session = store.current()!; session.baseline = undefined; store.change(session, session.document.elements, session.document.appState, {}); return session; }
 function draw(store: StepStore, session: Session, id: string) { store.change(session, [...session.document.elements, element(id)], { ...session.document.appState, selectedElementIds: { [id]: true }, scrollX: 123, theme: 'dark' }, {}); }
 afterEach(() => vi.useRealTimers());
+
+describe('speaker notes', () => {
+  it('saves and undoes a typing session on an inactive step without changing the drawing or selection', async () => {
+    const { store, documents, api } = setup();
+    const original = { ...createStep({ id: 'b' }), elements: [element('box')], speakerNotes: 'Original' };
+    documents.set('b', { document: original, revision: 'r1' });
+    await store.select(a);
+    await store.load(b);
+    const session = store.session(b)!;
+    const group = Symbol();
+    store.setSpeakerNotes(session, 'Primera línea', group);
+    store.setSpeakerNotes(session, 'Primera línea\nSegunda línea', group);
+    await store.flush(b);
+    expect(api.saveStep).toHaveBeenLastCalledWith(b, 'r1', { ...original, speakerNotes: 'Primera línea\nSegunda línea' }, false);
+    store.undoSpeakerNotes(session);
+    await store.flush(b);
+    expect(documents.get('b')!.document).toEqual(original);
+    expect(store.current()?.target).toEqual(a);
+    expect(documents.get('a')!.revision).toBe('r0');
+  });
+
+  it('keeps a notes-only recovery draft across a reload and detects a competing revision', async () => {
+    const { api, store, recovery, drafts, documents } = setup();
+    await store.load(b);
+    const notes = 'x'.repeat(MAX_SPEAKER_NOTES_LENGTH);
+    store.setSpeakerNotes(store.session(b)!, notes, Symbol());
+    store.setSpeakerNotes(store.session(b)!, `${notes}x`, Symbol());
+    vi.mocked(api.saveStep).mockRejectedValueOnce(new ApiRequestError(409, 'CONFLICT', 'changed'));
+    await store.flushAll();
+    expect(drafts.get('p/s/b')?.document.speakerNotes).toBe(notes);
+    expect(store.session(b)?.status).toBe('conflict');
+    documents.set('b', { document: { ...createStep({ id: 'b' }), title: 'New title' }, revision: 'r1' });
+    const reopened = new StepStore(api, recovery);
+    await reopened.load(b);
+    expect(reopened.session(b)).toMatchObject({ status: 'conflict', document: { speakerNotes: notes } });
+    expect(api.saveStep).toHaveBeenCalledTimes(1);
+    store.stopTimers();
+  });
+
+  it('keeps notes undo across drawing-only changes and clears it when somebody else changes the notes', async () => {
+    const { store, documents } = setup();
+    await store.load(b);
+    store.setSpeakerNotes(store.session(b)!, 'Mine', Symbol());
+    await store.flush(b);
+    const drawn = { ...documents.get('b')!.document, elements: [element('external')] };
+    documents.set('b', { document: drawn, revision: 'r1' });
+    await store.external(b, 'r1');
+    expect(store.session(b)?.notesUndo?.values).toEqual(['']);
+    documents.set('b', { document: { ...drawn, speakerNotes: 'External notes' }, revision: 'r2' });
+    await store.external(b, 'r2');
+    store.undoSpeakerNotes(store.session(b)!);
+    expect(store.session(b)?.document).toEqual({ ...drawn, speakerNotes: 'External notes' });
+  });
+});
 
 describe('step isolation and autosave', () => {
   it('flushes on switch, survives rapid switching, and ignores late loads', async () => {

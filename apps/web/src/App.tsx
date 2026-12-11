@@ -558,7 +558,7 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
             notices={shown === 'projects' ? undefined : notices} overlay={outsidePill}
             views={viewSwitch} corner={presentButton} subscribeEvents={store.subscribeEvents} loose={looseOpen} menu={canvasMenu}
           />
-        </Suspense> : <Storyboard key={row.id} api={api} projectId={row.id} projectName={row.project.name} onlySceneId={onlySceneId} listedSize={onlySceneId ? stepCount(row.steps) : formatSize(row.scenes, row.steps)} events={store.subscribeEvents} thumbnails={thumbnails} route={route} navigate={navigate} stepAgentStates={marks} notices={shown === 'projects' ? undefined : notices} views={viewSwitch} corner={presentButton} renameStep={(target, title) => steps.retitleStep(target, title)} addToChat={addToChat} />}</div>
+        </Suspense> : <Storyboard key={row.id} api={api} projectId={row.id} projectName={row.project.name} onlySceneId={onlySceneId} listedSize={onlySceneId ? stepCount(row.steps) : formatSize(row.scenes, row.steps)} events={store.subscribeEvents} thumbnails={thumbnails} route={route} navigate={navigate} stepAgentStates={marks} notices={shown === 'projects' ? undefined : notices} views={viewSwitch} corner={presentButton} renameStep={(target, title) => steps.retitleStep(target, title)} stepStore={steps} addToChat={addToChat} />}</div>
       : <div className="main"><MainView state={state} row={row} requestedId={route.projectId} onCreate={startCreating} onRetry={() => store.retry()} /></div>}
       {connecting && <Suspense fallback={null}>
         <ConnectAgentDialog api={api} external={agentState.external} onClose={() => setConnecting(false)} />

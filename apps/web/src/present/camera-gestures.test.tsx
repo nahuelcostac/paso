@@ -75,8 +75,10 @@ describe('the manual presentation camera', () => {
   });
   it('keeps buttons out of the gestures and releases Space and the drag on blur', () => {
     render(<Harness />);
-    // Clicking a pager can leave focus on a button. Space must still belong to panning.
-    expect(fireEvent.keyDown(screen.getByRole('button'), { key: ' ', code: 'Space' })).toBe(false);
+    // Buttons keep Space for activation. The drawing keeps Space for panning.
+    expect(fireEvent.keyDown(screen.getByRole('button'), { key: ' ', code: 'Space' })).toBe(true);
+    expect(surface().getAttribute('data-ready')).toBe('false');
+    expect(fireEvent.keyDown(surface(), { key: ' ', code: 'Space' })).toBe(false);
     expect(surface().getAttribute('data-ready')).toBe('true');
     pointer(screen.getByRole('button'), 'pointerdown', { button: 0 });
     pointer(window, 'pointermove', { clientX: 60, clientY: 30 });

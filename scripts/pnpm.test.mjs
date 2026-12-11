@@ -21,8 +21,12 @@ describe('starting pnpm from the scripts', () => {
       }
     },
   );
-  it('runs a standalone pnpm executable directly', () => {
-    expect(pnpmCommand(['build'], { env: { npm_execpath: 'C:\\pnpm\\pnpm.exe' }, platform: 'win32' })).toEqual({ file: 'C:\\pnpm\\pnpm.exe', args: ['build'] });
+  it.each([
+    ['C:\\pnpm\\pnpm.exe', 'win32'],
+    ['/opt/pnpm/@pnpm/macos-arm64/pnpm', 'darwin'],
+    ['/opt/pnpm/@pnpm/linux-x64/pnpm', 'linux'],
+  ])('runs standalone executable %s directly', (entry, platform) => {
+    expect(pnpmCommand(['build'], { env: { npm_execpath: entry }, platform })).toEqual({ file: entry, args: ['build'] });
   });
   it('uses pnpm from the PATH outside pnpm on macOS and Linux, and asks for pnpm on Windows', () => {
     expect(pnpmCommand(['build'], { env: {}, platform: 'darwin' })).toEqual({ file: 'pnpm', args: ['build'] });

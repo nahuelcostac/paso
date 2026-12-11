@@ -1,8 +1,9 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { SceneEnvelope, StepActions } from './step-actions';
 import type { ApiClient } from '../lib/api';
 import type { Route } from '../lib/route';
-import type { StepStore, Session } from './step-store';
+import { targetKey, type StepStore, type Session } from './step-store';
+import { StepNotesEditor } from './StepNotesEditor';
 import { Loading } from './Loading';
 import { StepCarousel } from './StepCarousel';
 import { useThumbnails } from './use-thumbnails';
@@ -62,6 +63,8 @@ export default function Canvas({ api, store, actions, projectId, projectName, sc
   useSyncExternalStore(store.subscribe, store.getSnapshot);
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
+  const [notesShown, setNotesShown] = useState(false);
+  const notesId = useId();
   const theme = useTheme();
   const scene = scenes?.find((item) => item.document.id === route.sceneId)?.document;
   const stepIds = useMemo(() => scene?.stepIds ?? [], [scene]);
@@ -74,6 +77,7 @@ export default function Canvas({ api, store, actions, projectId, projectName, sc
   const [shown, setShown] = useState<Session>();
   const session = canvasOpen && shown?.target.projectId === projectId ? shown : undefined;
   const shownStepId = session?.target.stepId;
+  const notesStep = session && store.session(session.target);
   const shownIds = scenes?.find((item) => item.document.id === session?.target.sceneId)?.document.stepIds;
   const { svgs, titles } = useThumbnails(api, projectId, scene?.id, theme, `${structureRevision}/${stepIds.join()}`);
   // Written during render on purpose: the effect below runs after the canvas mounted, and the canvas asks when it loads.
@@ -201,7 +205,11 @@ export default function Canvas({ api, store, actions, projectId, projectName, sc
       {stepIds.length > 0 && <StepBar
         stepIds={stepIds} currentId={stepId} stripShown={strip.shown} onStep={stepKey}
         onToggle={() => strip.choose(strip.shown ? 'hidden' : 'shown')}
+        notes={notesStep && { shown: notesShown, hasNotes: Boolean(notesStep.document.speakerNotes?.trim()), id: notesId, toggle: () => setNotesShown((on) => !on) }}
       />}
+      {notesStep && notesShown && <section id={notesId} className="canvas-notes" aria-label="Speaker notes">
+        <StepNotesEditor key={targetKey(notesStep.target)} store={store} session={notesStep} />
+      </section>}
     </div>}
   </main>;
 }

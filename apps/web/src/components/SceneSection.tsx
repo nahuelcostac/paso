@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { ArrowDown, ArrowUp, Ellipsis, GripVertical, MessageSquarePlus, Pencil, Plus, Trash2, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Ellipsis, GripVertical, MessageSquarePlus, NotebookPen, NotebookText, Pencil, Plus, Trash2, X } from 'lucide-react';
 import type { ApiClient } from '../lib/api';
 import { useGridColumns, useNear } from '../lib/dom-hooks';
 import { formatSteps } from '../lib/format';
@@ -45,6 +45,7 @@ type Props = {
   manage?: boolean;
   /** Names a step: a click on a card's title, or F2 on the card, opens the field. Resolves when saved. */
   onRenameStep?: (stepId: string, title: string) => Promise<void>;
+  onStepNotes?: (stepId: string, number: number) => void;
   /**
    * Sends steps to the agent chat, in the scene's order. With it, each card has “Add to chat” on hover or focus, and
    * steps can be selected (⌘/Ctrl-click, Shift-click, Shift and the arrows) to add them all at once.
@@ -223,8 +224,10 @@ export function SceneSection(props: Props) {
               }}
             />
           );
-          if (!props.onRenameStep && !selectable) return frame;
+          if (!props.onRenameStep && !selectable && !props.onStepNotes) return frame;
           const rename = props.onRenameStep;
+          const hasNotes = state.steps[id]?.hasNotes;
+          const NotesIcon = hasNotes ? NotebookText : NotebookPen;
           // With a selection, a selected card's button adds all of it; otherwise it adds its own step.
           const adds = isSelected && selected.length > 1 ? selected : [id];
           const others = adds.length - 1;
@@ -242,6 +245,14 @@ export function SceneSection(props: Props) {
                   <MessageSquarePlus className="i" aria-hidden="true" />
                 </button>
               )}
+              {props.onStepNotes && <button
+                type="button" className="step-card__notes" data-has-notes={hasNotes || undefined} aria-haspopup="dialog"
+                aria-label={hasNotes ? `Edit speaker notes for step ${at + 1}` : `Add speaker notes to step ${at + 1}`}
+                title={hasNotes ? 'Edit speaker notes' : 'Add speaker notes'}
+                tabIndex={last === at ? 0 : -1} onFocus={() => setActive(at)} onClick={() => props.onStepNotes?.(id, at + 1)}
+              >
+                <NotesIcon className="i" aria-hidden="true" />
+              </button>}
               {!rename ? null : renamingStep === id ? (
                 <div className="step-card__rename">
                   <NameField

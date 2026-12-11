@@ -8,14 +8,19 @@ export { LASER_FADE_MS, laserCursor } from './laser-trail';
  * The laser of one press, from `start`: it draws while the pointer is held and, once released (`held` false), fades
  * away like the Canvas's. Each press gets its own, so one still fading stays while a new one starts.
  */
-export function Laser({ start, held = true }: { start?: { x: number; y: number }; held?: boolean }) {
+export function Laser({ start, held = true, onTrace }: {
+  start?: { x: number; y: number }; held?: boolean; onTrace?: (outline: string) => void;
+}) {
   const path = useRef<SVGPathElement>(null);
   const trail = useRef<LaserPointer>(undefined);
   const frame = useRef(0);
+  const trace = useRef(onTrace);
+  trace.current = onTrace;
   const draw = useRef(() => {});
   draw.current = () => {
     const outline = trail.current ? laserPath(trail.current.getStrokeOutline()) : '';
     path.current?.setAttribute('d', outline);
+    trace.current?.(outline);
     // Keep going while something is still on screen.
     frame.current = outline || held ? requestAnimationFrame(() => draw.current()) : 0;
   };
@@ -26,7 +31,7 @@ export function Laser({ start, held = true }: { start?: { x: number; y: number }
     trail.current = laser;
     if (start) laser.addPoint([start.x, start.y, performance.now()]);
     wake();
-    return () => { cancelAnimationFrame(frame.current); frame.current = 0; };
+    return () => { cancelAnimationFrame(frame.current); frame.current = 0; trace.current?.(''); };
     // The start is where this press began: read once.
   }, []);
   useEffect(() => {

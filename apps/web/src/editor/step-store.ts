@@ -1,4 +1,4 @@
-import { parseStep, persistedAppStateSchema, type Step, type StepCameraSetting, type ExcalidrawElement } from '@paso/shared';
+import { MAX_SPEAKER_NOTES_LENGTH, parseStep, persistedAppStateSchema, type Step, type StepCameraSetting, type ExcalidrawElement } from '@paso/shared';
 import { ApiRequestError } from '../lib/api';
 
 export type Target = { projectId: string; sceneId: string; stepId: string };
@@ -18,7 +18,10 @@ export interface StepTransport {
   deleteStep(target: Target, revision: string): Promise<void>;
 }
 export type SaveState = 'saved' | 'dirty' | 'saving' | 'failed' | 'conflict';
-export type Session = Draft & { target: Target; status: SaveState; generation: number; canvasVersion: number; baseline?: string; error?: string };
+export type Session = Draft & {
+  target: Target; status: SaveState; generation: number; canvasVersion: number; baseline?: string; error?: string;
+  notesUndo?: { group?: symbol; values: string[] };
+};
 export const targetKey = (target: Target) => `${target.projectId}/${target.sceneId}/${target.stepId}`;
 const signature = (step: Step) => JSON.stringify([step.elements, step.appState, step.files]);
 
@@ -72,6 +75,11 @@ export class StepStore {
     if (existing && existing.status !== 'saved') return;
     await this.refresh(target, true);
   }
+  /** Opens a step's metadata without changing the Canvas selection. */
+  async load(target: Target) {
+    const existing = this.session(target);
+    if (!existing || existing.status === 'saved') await this.refresh(target, true);
+  }
   private async refresh(target: Target, recover = false) {
     const key = targetKey(target);
     const load = (this.loads.get(key) ?? 0) + 1;
@@ -79,7 +87,7 @@ export class StepStore {
     try {
       const fresh = await this.api.getStep(target);
       const draft = recover && !this.sessions.has(key) ? await this.recovery.read(key) : undefined;
-      if (this.loads.get(key) !== load) return;
+      if (this.loads.get(key) !== load || this.removed.has(key)) return;
       const current = this.sessions.get(key);
       // Edits made while GET was in flight win over the GET.
       if (current && current.status !== 'saved') {
@@ -90,11 +98,17 @@ export class StepStore {
         return;
       }
       if (current?.revision === fresh.revision) return;
-      const restored = draft && (signature(draft.document) !== signature(fresh.document) || draft.document.title !== fresh.document.title) ? draft : undefined;
+      const restored = draft && (
+        signature(draft.document) !== signature(fresh.document) ||
+        draft.document.title !== fresh.document.title ||
+        draft.document.speakerNotes !== fresh.document.speakerNotes ||
+        JSON.stringify(draft.document.camera) !== JSON.stringify(fresh.document.camera)
+      ) ? draft : undefined;
       const session: Session = {
         ...(restored ?? { document: parseStep(fresh.document), revision: fresh.revision, binaries: {} }),
         target: { ...target }, status: restored ? (restored.revision === fresh.revision ? 'dirty' : 'conflict') : 'saved',
         generation: 0, canvasVersion: (current?.canvasVersion ?? 0) + 1,
+        notesUndo: current?.document.speakerNotes === fresh.document.speakerNotes ? current?.notesUndo : undefined,
       };
       this.sessions.set(key, session);
       this.emit();
@@ -170,6 +184,38 @@ export class StepStore {
     if (JSON.stringify(session.document.camera) === JSON.stringify(camera)) return;
     const document: Step = { ...session.document };
     if (camera) document.camera = camera; else delete document.camera;
+    session.document = document;
+    session.generation++;
+    if (session.status !== 'conflict') session.status = 'dirty';
+    this.persist(session);
+    this.emit();
+    this.schedule(session);
+  }
+  /** Groups typing in one visit to the field as one undoable change. Saves use the drawing's revision and recovery. */
+  setSpeakerNotes(session: Session, notes: string, group: symbol) {
+    const before = session.document.speakerNotes ?? '';
+    if (notes === before || notes.length > MAX_SPEAKER_NOTES_LENGTH || !this.canEditNotes(session)) return;
+    const history = session.notesUndo ??= { values: [] };
+    if (history.group !== group) {
+      history.values = [...history.values.slice(-49), before];
+      history.group = group;
+    }
+    this.writeSpeakerNotes(session, notes);
+  }
+  undoSpeakerNotes(session: Session) {
+    if (!this.canEditNotes(session)) return;
+    const notes = session.notesUndo?.values.pop();
+    if (notes === undefined) return;
+    session.notesUndo!.group = undefined;
+    this.writeSpeakerNotes(session, notes);
+  }
+  private canEditNotes(session: Session) {
+    const key = targetKey(session.target);
+    return !this.removed.has(key) && this.sessions.get(key) === session;
+  }
+  private writeSpeakerNotes(session: Session, notes: string) {
+    const document = { ...session.document };
+    if (notes) document.speakerNotes = notes; else delete document.speakerNotes;
     session.document = document;
     session.generation++;
     if (session.status !== 'conflict') session.status = 'dirty';

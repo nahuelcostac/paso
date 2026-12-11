@@ -26,16 +26,15 @@
 /* In the desktop app on macOS the window's buttons stay over the top left: the mark starts after them. */
 :root[data-window-controls='mac'] .present__bar--top { padding-left: calc(var(--window-controls-w) + var(--space-5)); }
 .present__bar--bottom { bottom: 0; height: 64px; color: var(--ink-3); font-size: var(--text-12); }
-.present[data-idle='true'] .present__bar { opacity: 0; }
-.present[data-idle='true'] .present__bar > * { pointer-events: none; }
+.present[data-idle='true'] .present__bar:not(:has(:focus-visible)) { opacity: 0; }
+.present[data-idle='true'] .present__bar:not(:has(:focus-visible)) > * { pointer-events: none; }
 .present__title { min-width: 0; max-width: calc(50% - 120px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: var(--weight-medium); }
 .present__hint { white-space: nowrap; }
 /* “Export…” sits left of “Exit”, the same outlined button. */
 .present__actions { display: flex; align-items: center; gap: var(--space-2); }
-.present__exit, .present__export { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-h-lg); padding: 0 var(--space-2) 0 var(--space-3); border-radius: var(--radius-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--accent-line); color: var(--ink-2); font-weight: var(--weight-semibold); }
-.present__export { padding-right: var(--space-3); }
-.present__exit:hover, .present__export:hover { background: var(--accent-soft); color: var(--ink); }
-.present__exit kbd { display: inline-flex; align-items: center; height: 18px; padding: 0 5px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-3); font: var(--weight-medium) var(--text-11) / 1 var(--font-ui); }
+.present__exit, .present__export, .present__presenter { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-h-lg); padding: 0 var(--space-3); border-radius: var(--radius-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--accent-line); color: var(--ink-2); font-weight: var(--weight-semibold); white-space: nowrap; }
+.present__exit:hover, .present__export:hover, .present__presenter:hover { background: var(--accent-soft); color: var(--ink); }
+.present kbd { display: inline-flex; align-items: center; height: 18px; padding: 0 5px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-3); font: var(--weight-medium) var(--text-11) / 1 var(--font-ui); }
 @media (prefers-reduced-motion: reduce) { .present__bar, .present__stage { transition: none; } }
 
 /* The laser, as the Canvas's laser tool: its cursor over the drawing, and while the pointer is held a red trail that fades, over the drawing and under the frame. */
@@ -53,8 +52,93 @@
 .indicator__btn { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink-3); cursor: pointer; transition: opacity 400ms ease; }
 .indicator__btn:hover:not(:disabled) { background: var(--surface-hover); color: var(--ink); }
 .indicator__btn:disabled { opacity: 0.35; cursor: default; }
-.present[data-idle='true'] .indicator__btn { opacity: 0; pointer-events: none; }
+.present[data-idle='true'] .indicator__btn:not(:focus-visible) { opacity: 0; pointer-events: none; }
 .indicator__ticks i { width: 12px; height: 3px; border-radius: var(--radius-pill); background: var(--line-strong); }
 .indicator__ticks i.on { background: var(--accent); }
 /* A narrow window: the numbers alone. */
-@media (max-width: 479px) { .indicator__ticks { display: none; } .present__hint { display: none; } }
+@media (max-width: 760px) { .present__hint { display: none; } }
+@media (max-width: 479px) {
+  .indicator__ticks, .present__exit kbd { display: none; }
+  .present__bar--top .brand { display: none; }
+  .present__bar--top { justify-content: flex-end; padding: 0 var(--space-2); }
+}
+
+.present__rehearsal, .present__notice {
+  position: absolute;
+  z-index: 4;
+  top: 72px;
+  right: var(--space-5);
+  width: min(27rem, calc(100% - 2 * var(--space-5)));
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+  cursor: auto;
+}
+.present__rehearsal {
+  max-height: calc(100% - 144px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.present__rehearsal h2 { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3); }
+.present__notice { background: var(--surface); color: var(--danger-ink); }
+.present__notice + .present__rehearsal { top: 138px; }
+.speaker-copy { white-space: pre-wrap; overflow-wrap: anywhere; line-height: var(--leading-prose); }
+.speaker-copy[data-empty] { color: var(--ink-3); }
+
+.presenter {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  background: var(--page);
+}
+.presenter:focus-visible { box-shadow: none; }
+.presenter__head, .presenter__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  background: var(--surface);
+}
+.presenter__head { border-bottom: var(--border); }
+.presenter__identity { min-width: 0; margin-right: auto; }
+.presenter__identity h1, .presenter__notes h2 { font-size: var(--text-20); letter-spacing: var(--tracking-title); }
+.presenter__identity p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-3); }
+.presenter__head time { font-size: var(--text-20); font-weight: var(--weight-semibold); }
+.presenter__body {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  min-height: 0;
+  overflow: auto;
+}
+.presenter__notes, .presenter__previews { min-width: 0; padding: var(--space-5); overflow: auto; }
+.presenter__notes:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; box-shadow: none; }
+.presenter__notes .speaker-copy { max-width: 68ch; margin-top: var(--space-3); font-size: var(--text-20); }
+.presenter__notes h2, .presenter__next-title { overflow-wrap: anywhere; }
+.presenter__previews { background: var(--surface); border-left: var(--border); }
+.presenter__previews > section + section { margin-top: var(--space-4); }
+.presenter__previews h2 { font-size: var(--text-15); font-weight: var(--weight-semibold); }
+.presenter__next-title { margin-top: var(--space-2); color: var(--ink-2); }
+.presenter__preview {
+  position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden;
+  margin-top: var(--space-3); background: var(--paper); border: var(--border); border-radius: var(--radius-md);
+}
+.presenter__preview img, .presenter__preview p { position: absolute; }
+.presenter__preview img { width: 100%; height: 100%; object-fit: contain; }
+.presenter__preview p { color: var(--ink-3); }
+.presenter__preview .presenter__pointer {
+  z-index: 4;
+  pointer-events: none;
+}
+.presenter__nav { justify-content: center; border-top: var(--border); }
+.presenter__nav span { min-width: 8ch; text-align: center; }
+.presenter__waiting { padding: var(--space-5); color: var(--ink-3); }
+@media (max-width: 620px) {
+  .presenter__body { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(min-content, auto); align-content: start; }
+  .presenter__notes, .presenter__previews { overflow: visible; }
+  .presenter__previews { border-left: 0; border-top: var(--border); }
+  .presenter__previews > section { width: min(100%, 22rem); }
+}

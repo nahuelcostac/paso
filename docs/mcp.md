@@ -215,6 +215,17 @@ credential, not a service-enforced tool-specific capability. A host must not
 make that credential available to an untrusted model through another tool. A
 client credential, by contrast, is limited by the service to these tools' routes.
 
+### Speaker notes
+
+Use `speakerNotes` on `create_step` or `update_step` when you build an explanatory scene.
+Write plain-text talking points for the presenter. Describe what changed, what to emphasize,
+or how to lead into the next step. Use line breaks and up to 20,000 characters in the
+language of the explanation. The presenter sees these notes in a separate window.
+A PowerPoint export puts them in each slide's notes.
+
+`duplicate_step` copies the source notes. Update them to match the new step.
+`read_step` returns the notes when set. Pass an empty string to clear them.
+
 ### Drawing format
 
 Coordinates are canvas pixels. Positive x goes right and positive y goes down.

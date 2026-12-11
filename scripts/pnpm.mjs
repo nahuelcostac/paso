@@ -2,14 +2,15 @@ import { spawn } from 'node:child_process';
 import { win32 } from 'node:path';
 
 /**
- * How to start pnpm without a shell. A script that pnpm runs gets pnpm's own entry in `npm_execpath`, and this Node
- * runs it directly. That matters on Windows, where `pnpm` on the PATH is a .cmd file that Node cannot start without
- * a shell, and a shell would read the arguments as commands.
+ * Start pnpm without a shell. The entry in `npm_execpath` can be a JavaScript file or a standalone executable.
+ * On Windows, pnpm on the PATH can be a .cmd file, which needs a shell that would interpret the arguments.
  */
 export function pnpmCommand(args, { env = process.env, platform = process.platform, node = process.execPath } = {}) {
   const entry = env.npm_execpath;
-  if (entry && /^pnpm(\.c?js|\.exe)?$/i.test(win32.basename(entry))) {
-    return /\.exe$/i.test(entry) ? { file: entry, args } : { file: node, args: [entry, ...args] };
+  const name = entry && win32.basename(entry);
+  if (name && /^pnpm(\.c?js|\.exe)?$/i.test(name)) {
+    const executable = /\.exe$/i.test(name) || (platform !== 'win32' && name.toLowerCase() === 'pnpm');
+    return executable ? { file: entry, args } : { file: node, args: [entry, ...args] };
   }
   if (platform === 'win32') throw new Error('Start this through pnpm, for example `pnpm dev`.');
   return { file: 'pnpm', args };

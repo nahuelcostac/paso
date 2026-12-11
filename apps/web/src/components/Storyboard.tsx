@@ -4,11 +4,13 @@ import type { ApiClient } from '../lib/api';
 import type { Route } from '../lib/route';
 import { useTheme } from '../editor/use-theme';
 import type { ThumbnailCache } from '../editor/thumbnails';
+import type { StepStore } from '../editor/step-store';
 import { ActionError, type ServiceEvent } from '../state/projects-store';
 import { StoryboardStore, useStoryboard, type SceneEntry } from '../state/storyboard-store';
 import type { StepToAttach } from '../state/agent-store';
 import { Dialog } from './Dialog';
 import { SceneSection } from './SceneSection';
+import { StepNotesDialog } from './StepNotesDialog';
 import '../styles/storyboard.css';
 
 type Props = {
@@ -33,6 +35,7 @@ type Props = {
   corner?: React.ReactNode;
   /** Saves a step's title, through the steps the Canvas may have open. */
   renameStep?: (target: { projectId: string; sceneId: string; stepId: string }, title: string) => Promise<void>;
+  stepStore?: StepStore;
   /** Attaches steps to the agent chat's next message, opening the chat. Returns how many were new there. */
   addToChat?: (steps: StepToAttach[]) => number;
 };
@@ -50,7 +53,7 @@ function insertAt(order: string[], from: number, to: number) {
  * The Studio: the selected scene at a glance, its steps as cards with thumbnails, beside the chat that works on it.
  * Studio opens it from the activity bar. Diagram, a step or Escape goes back to the board.
  */
-export function Storyboard({ api, projectId, projectName, listedSize, onlySceneId, events, thumbnails, route, navigate, stepAgentStates, notices, views, corner, renameStep, addToChat }: Props) {
+export function Storyboard({ api, projectId, projectName, listedSize, onlySceneId, events, thumbnails, route, navigate, stepAgentStates, notices, views, corner, renameStep, stepStore, addToChat }: Props) {
   const store = useMemo(() => new StoryboardStore(api, projectId, events), [api, projectId, events]);
   useEffect(() => { store.start(); return () => store.dispose(); }, [store]);
   const state = useStoryboard(store);
@@ -66,6 +69,7 @@ export function Storyboard({ api, projectId, projectName, listedSize, onlySceneI
   const [notice, setNotice] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState('');
   const [creating, setCreating] = useState(false);
+  const [editingNotes, setEditingNotes] = useState<{ sceneId: string; stepId: string; number: number }>();
 
   // A new order shown before it is saved, while a scene is held by the keyboard or dragged.
   const [draft, setDraft] = useState<string[] | null>(null);
@@ -308,6 +312,7 @@ export function Storyboard({ api, projectId, projectName, listedSize, onlySceneI
           dragging={drag?.id === scene.id && drag.moved}
           dropMarker={dropMarker(index)}
           onOpenStep={(stepId) => navigate({ projectId, view: 'canvas', sceneId: scene.id, stepId })}
+          onStepNotes={stepStore ? (stepId, number) => setEditingNotes({ sceneId: scene.id, stepId, number }) : undefined}
           onRenameStep={renameStep ? async (stepId, title) => {
             await renameStep({ projectId, sceneId: scene.id, stepId }, title);
             store.showTitle(stepId, title);
@@ -342,6 +347,8 @@ export function Storyboard({ api, projectId, projectName, listedSize, onlySceneI
 
       <p className="visually-hidden" role="status" aria-live="polite">{announcement}</p>
 
+      {stepStore && editingNotes && <StepNotesDialog store={stepStore} target={{ projectId, sceneId: editingNotes.sceneId, stepId: editingNotes.stepId }}
+        number={editingNotes.number} onClose={() => setEditingNotes(undefined)} />}
       {deleting && (
         <Dialog title={`Delete the scene “${deleting.name}”?`} onClose={closeDelete}>
           <p className="dialog__text">

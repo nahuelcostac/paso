@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, Download, X } from 'lucide-react';
+import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, Download, PanelsTopLeft, X } from 'lucide-react';
 import { PREVIOUS_CAMERA, resolveStepCamera } from '@paso/shared';
 import type { ApiClient } from '../lib/api';
 import { Brand } from '../components/Brand';
@@ -9,13 +9,16 @@ import type { ServiceEvent } from '../state/projects-store';
 import { useTheme } from '../editor/use-theme';
 import { anchorRect, cameraZoom, NO_ZOOM, presentationFrame, type Viewport, type Zoom } from './framing';
 import { VIEW_ZOOM_STEP, zoomViewAt } from './camera-gestures';
-import { useCameraGestures } from './use-camera-gestures';
+import { isPresentControl, useCameraGestures } from './use-camera-gestures';
 import type { PresentFullscreen } from './fullscreen';
 import { keyAction, moveIndex, preparationOrder, viewKeyAction, type PresentAction, type ViewAction } from './navigation';
 import { Laser, LASER_FADE_MS, laserCursor } from './Laser';
 import { loadDeck, pageKey, renderPage, type Deck, type Page } from './pages';
 import { PageQueue, type QueueResult } from './page-queue';
 import { ExportDialog } from '../export/ExportDialog';
+import { usePresenter } from './use-presenter';
+import { usePresenterPointer } from './use-presenter-pointer';
+import type { PresenterSnapshot } from './presenter-channel';
 
 /** How long the pointer must rest before it hides. */
 const CURSOR_IDLE_MS = 2000;
@@ -80,6 +83,9 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
   const [viewport, setViewport] = useState(viewportNow);
   const [shown, setShown] = useState<Shown>();
   const [progress, setProgress] = useState(0);
+  const [startedAt] = useState(Date.now);
+  const [rehearsing, setRehearsing] = useState(false);
+  const rehearsal = useRef<HTMLElement>(null);
   const idle = useIdleCursor(CURSOR_IDLE_MS);
   // “Export…” opens a dialog over the presentation, which keeps its keys while it is open.
   const [exporting, setExporting] = useState(false);
@@ -113,7 +119,6 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
   const exit = useCallback((message?: string) => leave.current(lastShownId.current, message), []);
 
   useEffect(() => { root.current?.focus(); }, []);
-  useEffect(() => fullscreen.onBrowserExit(() => exit()), [fullscreen, exit]);
   useEffect(() => {
     const resize = () => setViewport(viewportNow());
     window.addEventListener('resize', resize);
@@ -181,8 +186,16 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
   const act = useCallback((action: PresentAction) => {
     if (action === 'exit') { exit(); return; }
     if (!deck) return;
-    setCurrentId(deck.steps[moveIndex(action, index, deck.steps.length)].id);
+    setCurrentId((previous) => {
+      const position = deck.steps.findIndex((item) => item.id === previous);
+      return deck.steps[moveIndex(action, position < 0 ? index : position, deck.steps.length)].id;
+    });
   }, [deck, index, exit]);
+  const count = deck?.steps.length ?? 0;
+  const nextStep = deck?.steps[index + 1];
+  const preview = deck && nextStep && queue.peek(pageKey(deck, nextStep, theme));
+  const current = shown?.result.page;
+  useEffect(() => { if (rehearsal.current) rehearsal.current.scrollTop = 0; }, [stepId]);
   // A step with a camera zooms to it, gliding from wherever the previous step was. Leaving one goes back to the whole
   // scene. Between steps without a camera, a zoom made with the keys stays. The first view starts in place. A step
   // that keeps the previous camera uses what the step before it shows, read from the deck as it is now, so it follows
@@ -212,7 +225,7 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
   const holdLaser = (event: React.PointerEvent<HTMLDivElement>) => {
     // A press in the export dialog reaches here through React's tree, not the page's: it is not the drawing's.
     if (!(event.target instanceof Node) || !event.currentTarget.contains(event.target)) return;
-    if (event.button !== 0 || event.isPrimary === false || panReady || (event.target instanceof Element && event.target.closest('button, .indicator, .present__bar'))) return;
+    if (event.button !== 0 || event.isPrimary === false || panReady || isPresentControl(event.target)) return;
     pointer.current = { x: event.clientX, y: event.clientY };
     try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* it still follows the pointer over the page */ }
     const press = ++presses.current;
@@ -248,11 +261,42 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
     setMotion('zoom');
     setZoom((current) => zoomViewAt(current, current.scale + (action === 'zoomIn' ? VIEW_ZOOM_STEP : -VIEW_ZOOM_STEP), around));
   }, []);
+  const snapshot = useMemo<PresenterSnapshot>(() => ({
+    scene: sceneName, theme, startedAt,
+    current: step && { number: index + 1, count, title: step.document.title, notes: step.document.speakerNotes },
+    audience: {
+      viewport, zoom, motion, failed: shown?.result.failed,
+      picture: current && { key: current.key, image: current.image, paper: current.paper, rect: frameOf(current, viewport) },
+    },
+    next: nextStep && {
+      title: nextStep.document.title, failed: preview?.failed,
+      picture: preview?.page && { key: preview.page.key, image: preview.page.image, paper: preview.page.paper },
+    },
+  }), [sceneName, theme, startedAt, step, index, count, nextStep, preview, current, shown?.result.failed, viewport, zoom, motion]);
+  const presenter = usePresenter(snapshot, act);
+  const presenterOpen = presenter.isOpen;
+  const cursorHidden = idle && !panReady && !panning;
+  usePresenterPointer(root, presenter.active && !exporting, cursorHidden, presenter.point);
+  useEffect(() => fullscreen.onBrowserExit(() => { if (!presenterOpen()) exit(); }), [fullscreen, exit, presenterOpen]);
   useEffect(() => {
     const press = (event: KeyboardEvent) => {
       if (exportingNow.current) return;
-      // Nothing here takes focus, and it must not wander to the app underneath.
-      if (event.key === 'Tab') { event.preventDefault(); return; }
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        const controls = [...(root.current?.querySelectorAll<HTMLElement>('button:not(:disabled), [tabindex="0"]') ?? [])];
+        const at = controls.indexOf(document.activeElement as HTMLElement);
+        const next = event.shiftKey ? (at <= 0 ? controls.length - 1 : at - 1) : (at + 1) % controls.length;
+        controls[next]?.focus();
+        return;
+      }
+      if (event.key.toLowerCase() === 'n' && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.repeat && !presenterOpen()) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (rehearsal.current?.contains(document.activeElement)) root.current?.focus();
+        setRehearsing((on) => !on);
+        return;
+      }
+      if (event.target instanceof Node && rehearsal.current?.contains(event.target) && ['PageUp', 'PageDown', 'Home', 'End'].includes(event.key)) return;
       const looking = viewKeyAction(event);
       if (looking) { event.preventDefault(); event.stopPropagation(); view(looking); return; }
       const action = keyAction(event);
@@ -263,10 +307,9 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
     };
     window.addEventListener('keydown', press, true);
     return () => window.removeEventListener('keydown', press, true);
-  }, [act, view]);
+  }, [act, view, presenterOpen]);
 
   // Current on top, then the one it fades over, then the neighbours waiting underneath, already painted.
-  const current = shown?.result.page;
   const pages = new Map<string, { page: Page; state: 'current' | 'previous' | 'ready' }>();
   if (deck) for (const position of preparationOrder(index, deck.steps.length)) {
     const page = queue.peek(pageKey(deck, deck.steps[position], theme))?.page;
@@ -275,12 +318,10 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
   if (shown?.previous) pages.set(shown.previous.key, { page: shown.previous, state: 'previous' });
   if (current) pages.set(current.key, { page: current, state: 'current' });
 
-  const frameOf = (page: Page) => anchorRect(page.anchor, presentationFrame(page.content, viewport));
-  const count = deck?.steps.length ?? 0;
   const control = (action: PresentAction) => () => act(action);
   const zoomed = zoom.scale !== 1 || zoom.x !== 0 || zoom.y !== 0;
   return <div
-    ref={root} className="present" role="dialog" aria-modal="true" aria-label="Presentation" tabIndex={-1} data-idle={idle && !panReady && !panning} data-laser={holding || undefined} data-pan-ready={panReady || undefined} data-panning={panning || undefined}
+    ref={root} className="present" role="dialog" aria-modal="true" aria-label="Presentation" tabIndex={-1} data-idle={cursorHidden} data-laser={holding || undefined} data-pan-ready={panReady || undefined} data-panning={panning || undefined}
     style={{ '--laser-cursor': laserCursor(theme) } as React.CSSProperties}
     onPointerDown={holdLaser} onPointerUp={dropLaser} onPointerCancel={dropLaser} onLostPointerCapture={dropLaser}
   >
@@ -289,37 +330,50 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
     <div className="present__stage" data-zoomed={zoomed || undefined} data-motion={motion} style={zoomed ? { transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})` } : undefined}>
       {[...pages.values()].map(({ page, state }) => <div key={page.key} className="present__page" data-state={state} data-step-id={page.stepId}>
         <div className="present__paper" style={{ background: page.paper }} />
-        <img src={page.url} alt="" draggable={false} style={frameOf(page)} />
+        <img src={page.url} alt="" draggable={false} style={frameOf(page, viewport)} />
       </div>)}
       {shown?.result.failed && <div className="present__page" data-state="current"><p className="present__message" role="alert">Couldn't draw this step.</p></div>}
     </div>
-    {lasers.map((laser) => <Laser key={laser.press} start={pointer.current} held={laser.held} />)}
+    {lasers.map((laser) => <Laser key={laser.press} start={pointer.current} held={laser.held}
+      onTrace={presenter.active ? (outline) => presenter.trace(laser.press, outline) : undefined} />)}
     {/* A minimal frame: the mark and the way out on top, the step and where you are below. It fades with the pointer. */}
     <div className="present__bar present__bar--top">
       <Brand />
       <div className="present__actions">
-        <button type="button" className="present__export" tabIndex={-1} aria-haspopup="dialog" onClick={() => setExporting(true)}>
+        <button type="button" className="present__presenter" onClick={() => { setRehearsing(false); void presenter.open(); }}>
+          <PanelsTopLeft className="i" aria-hidden="true" />Presenter view
+        </button>
+        <button type="button" className="present__export" aria-haspopup="dialog" onClick={() => setExporting(true)}>
           <Download className="i" aria-hidden="true" />Export…
         </button>
-        <button type="button" className="present__exit" tabIndex={-1} onClick={() => exit()}>
+        <button type="button" className="present__exit" onClick={() => exit()}>
           <X className="i" aria-hidden="true" />Exit<kbd>Esc</kbd>
         </button>
       </div>
     </div>
+    {presenter.error && <p className="present__notice" role="alert">{presenter.error}</p>}
+    {rehearsing && !presenter.active && <section ref={rehearsal} className="present__rehearsal" aria-label="Rehearsal notes" tabIndex={0} aria-keyshortcuts="N">
+      <h2>Rehearsal notes <kbd>N</kbd></h2>
+      <p className="speaker-copy" data-empty={!step?.document.speakerNotes?.trim() || undefined}>
+        {step?.document.speakerNotes?.trim() ? step.document.speakerNotes : 'No speaker notes for this step.'}
+      </p>
+    </section>}
     <div className="present__bar present__bar--bottom">
       <p className="present__title">{step?.document.title}</p>
-      <p className="present__hint" aria-hidden="true" title="Pinch or use Ctrl/Cmd + wheel to zoom. Pan with two fingers, the wheel or Space + drag.">← → steps · hold: laser · + − zoom{zoomed && zoom !== home.current ? ` · ${Math.round(zoom.scale * 100)}%, 0 resets` : ''}</p>
+      <p className="present__hint" aria-hidden="true" title="Pinch or use Ctrl/Cmd + wheel to zoom. Pan with two fingers, the wheel or Space + drag.">← → steps · hold: laser · + − zoom{!presenter.active && ' · N rehearsal notes'}{zoomed && zoom !== home.current ? ` · ${Math.round(zoom.scale * 100)}%, 0 resets` : ''}</p>
     </div>
     {count > 0 && <div className="indicator">
-      <button type="button" className="indicator__btn" tabIndex={-1} aria-label="First step" title="First step (Home)" disabled={index === 0} onClick={control('first')}><ChevronFirst className="i" aria-hidden="true" /></button>
-      <button type="button" className="indicator__btn" tabIndex={-1} aria-label="Previous step" title="Previous step (←)" disabled={index === 0} onClick={control('previous')}><ChevronLeft className="i" aria-hidden="true" /></button>
+      <button type="button" className="indicator__btn" aria-label="First step" title="First step (Home)" disabled={index === 0} onClick={control('first')}><ChevronFirst className="i" aria-hidden="true" /></button>
+      <button type="button" className="indicator__btn" aria-label="Previous step" title="Previous step (←)" disabled={index === 0} onClick={control('previous')}><ChevronLeft className="i" aria-hidden="true" /></button>
       <span className="indicator__where" role="status" aria-label={`Step ${index + 1} of ${count}`}>
         {count <= MAX_TICKS && <span className="indicator__ticks" aria-hidden="true">{deck!.steps.map((item, position) => <i key={item.id} className={position === index ? 'on' : undefined} />)}</span>}
         <span aria-hidden="true">{pad(index + 1)} / {pad(count)}</span>
       </span>
-      <button type="button" className="indicator__btn" tabIndex={-1} aria-label="Next step" title="Next step (→)" disabled={index === count - 1} onClick={control('next')}><ChevronRight className="i" aria-hidden="true" /></button>
-      <button type="button" className="indicator__btn" tabIndex={-1} aria-label="Last step" title="Last step (End)" disabled={index === count - 1} onClick={control('last')}><ChevronLast className="i" aria-hidden="true" /></button>
+      <button type="button" className="indicator__btn" aria-label="Next step" title="Next step (→)" disabled={index === count - 1} onClick={control('next')}><ChevronRight className="i" aria-hidden="true" /></button>
+      <button type="button" className="indicator__btn" aria-label="Last step" title="Last step (End)" disabled={index === count - 1} onClick={control('last')}><ChevronLast className="i" aria-hidden="true" /></button>
     </div>}
     {exporting && <ExportDialog api={api} projectId={projectId} scene={{ id: sceneId, name: sceneName }} overPresent onClose={() => { setExporting(false); setTimeout(() => root.current?.focus()); }} />}
   </div>;
 }
+
+const frameOf = (page: Page, viewport: Viewport) => anchorRect(page.anchor, presentationFrame(page.content, viewport));
