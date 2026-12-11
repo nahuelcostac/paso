@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, Download, PanelsTopLeft, X } from 'lucide-react';
 import { PREVIOUS_CAMERA, resolveStepCamera } from '@paso/shared';
 import type { ApiClient } from '../lib/api';
@@ -7,6 +7,7 @@ import { pad } from '../components/StepFrame';
 import { ApiRequestError } from '../lib/api';
 import type { ServiceEvent } from '../state/projects-store';
 import { useTheme } from '../editor/use-theme';
+import type { StepStore } from '../editor/step-store';
 import { anchorRect, cameraZoom, NO_ZOOM, presentationFrame, type Viewport, type Zoom } from './framing';
 import { VIEW_ZOOM_STEP, zoomViewAt } from './camera-gestures';
 import { isPresentControl, useCameraGestures } from './use-camera-gestures';
@@ -18,7 +19,9 @@ import { PageQueue, type QueueResult } from './page-queue';
 import { ExportDialog } from '../export/ExportDialog';
 import { usePresenter } from './use-presenter';
 import { usePresenterPointer } from './use-presenter-pointer';
-import type { PresenterSnapshot } from './presenter-channel';
+import type { PresenterSnapshot, SaveNotes } from './presenter-channel';
+import { PresentNotes } from './PresentNotes';
+import { saveScene } from './save-check';
 
 /** How long the pointer must rest before it hides. */
 const CURSOR_IDLE_MS = 2000;
@@ -68,8 +71,8 @@ type Shown = { identity: string; result: QueueResult<Page>; previous?: Page };
  * The fullscreen presentation of one scene. It reads steps from the service only: everything was saved before it opened.
  * `onLeave` receives the step last shown, and a message when the presentation could not go on.
  */
-export default function Presentation({ api, projectId, sceneId, sceneName, startStepId, subscribeEvents, fullscreen, onLeave }: {
-  api: ApiClient; projectId: string; sceneId: string; startStepId: string | undefined;
+export default function Presentation({ api, store, projectId, sceneId, sceneName, startStepId, subscribeEvents, fullscreen, onLeave }: {
+  api: ApiClient; store: StepStore; projectId: string; sceneId: string; startStepId: string | undefined;
   /** For “Export…”: the file's title and name. */
   sceneName: string;
   subscribeEvents: (listener: (event: ServiceEvent) => void) => () => void;
@@ -110,6 +113,25 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
   if (index >= 0) lastIndex.current = index;
   const step = deck?.steps[index];
   const stepId = step?.id;
+  useSyncExternalStore(store.subscribe, store.getSnapshot);
+  const session = stepId && store.session({ projectId, sceneId, stepId });
+  const notes = session ? session.document.speakerNotes : step?.document.speakerNotes;
+  const stepCount = deck?.steps.length ?? 0;
+  const saveNotes = useCallback<SaveNotes>(async ({ stepId, before, notes }) => {
+    if (!deck?.steps.some((item) => item.id === stepId)) return 'This step is no longer in the presentation.';
+    const target = { projectId, sceneId, stepId };
+    await store.load(target);
+    const session = store.session(target);
+    if (!session) return 'This step is no longer available.';
+    const conflict = 'The step has a save conflict. Open it on the Canvas to resolve it.';
+    if (session.status === 'conflict') return conflict;
+    const currentNotes = session.document.speakerNotes ?? '';
+    if (currentNotes !== before && currentNotes !== notes) return 'These notes changed while you were editing. Copy your draft and reopen the editor to see the latest version.';
+    store.setSpeakerNotes(session, notes, Symbol());
+    await store.flush(target);
+    if (store.session(target)?.status === 'conflict') return conflict;
+    if (session.status !== 'saved') return "Couldn't save the notes. Try again.";
+  }, [store, projectId, sceneId, deck]);
 
   const leave = useRef(onLeave);
   const lastShownId = useRef(stepId ?? startStepId);
@@ -191,7 +213,6 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
       return deck.steps[moveIndex(action, position < 0 ? index : position, deck.steps.length)].id;
     });
   }, [deck, index, exit]);
-  const count = deck?.steps.length ?? 0;
   const nextStep = deck?.steps[index + 1];
   const preview = deck && nextStep && queue.peek(pageKey(deck, nextStep, theme));
   const current = shown?.result.page;
@@ -263,7 +284,7 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
   }, []);
   const snapshot = useMemo<PresenterSnapshot>(() => ({
     scene: sceneName, theme, startedAt,
-    current: step && { number: index + 1, count, title: step.document.title, notes: step.document.speakerNotes },
+    current: step && { id: step.id, number: index + 1, count: stepCount, title: step.document.title, notes },
     audience: {
       viewport, zoom, motion, failed: shown?.result.failed,
       picture: current && { key: current.key, image: current.image, paper: current.paper, rect: frameOf(current, viewport) },
@@ -272,8 +293,8 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
       title: nextStep.document.title, failed: preview?.failed,
       picture: preview?.page && { key: preview.page.key, image: preview.page.image, paper: preview.page.paper },
     },
-  }), [sceneName, theme, startedAt, step, index, count, nextStep, preview, current, shown?.result.failed, viewport, zoom, motion]);
-  const presenter = usePresenter(snapshot, act);
+  }), [sceneName, theme, startedAt, step, index, stepCount, notes, nextStep, preview, current, shown?.result.failed, viewport, zoom, motion]);
+  const presenter = usePresenter(snapshot, act, saveNotes);
   const presenterOpen = presenter.isOpen;
   const cursorHidden = idle && !panReady && !panning;
   usePresenterPointer(root, presenter.active && !exporting, cursorHidden, presenter.point);
@@ -283,12 +304,14 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
       if (exportingNow.current) return;
       if (event.key === 'Tab') {
         event.preventDefault();
-        const controls = [...(root.current?.querySelectorAll<HTMLElement>('button:not(:disabled), [tabindex="0"]') ?? [])];
+        const controls = [...(root.current?.querySelectorAll<HTMLElement>('button:not(:disabled), textarea:not(:disabled), [tabindex="0"]') ?? [])]
+          .filter((control) => !control.closest('[hidden]'));
         const at = controls.indexOf(document.activeElement as HTMLElement);
         const next = event.shiftKey ? (at <= 0 ? controls.length - 1 : at - 1) : (at + 1) % controls.length;
         controls[next]?.focus();
         return;
       }
+      if (event.target instanceof Element && event.target.closest('.present-notes__editor')) return;
       if (event.key.toLowerCase() === 'n' && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.repeat && !presenterOpen()) {
         event.preventDefault();
         event.stopPropagation();
@@ -352,27 +375,26 @@ export default function Presentation({ api, projectId, sceneId, sceneName, start
       </div>
     </div>
     {presenter.error && <p className="present__notice" role="alert">{presenter.error}</p>}
-    {rehearsing && !presenter.active && <section ref={rehearsal} className="present__rehearsal" aria-label="Rehearsal notes" tabIndex={0} aria-keyshortcuts="N">
-      <h2>Rehearsal notes <kbd>N</kbd></h2>
-      <p className="speaker-copy" data-empty={!step?.document.speakerNotes?.trim() || undefined}>
-        {step?.document.speakerNotes?.trim() ? step.document.speakerNotes : 'No speaker notes for this step.'}
-      </p>
+    {!presenter.active && snapshot.current && <section hidden={!rehearsing} ref={rehearsal} className="present__rehearsal" aria-label="Rehearsal notes" tabIndex={rehearsing ? 0 : -1} aria-keyshortcuts="N">
+      <PresentNotes heading={<>Rehearsal notes <kbd>N</kbd></>} step={snapshot.current} save={saveNotes} />
     </section>}
     <div className="present__bar present__bar--bottom">
       <p className="present__title">{step?.document.title}</p>
       <p className="present__hint" aria-hidden="true" title="Pinch or use Ctrl/Cmd + wheel to zoom. Pan with two fingers, the wheel or Space + drag.">← → steps · hold: laser · + − zoom{!presenter.active && ' · N rehearsal notes'}{zoomed && zoom !== home.current ? ` · ${Math.round(zoom.scale * 100)}%, 0 resets` : ''}</p>
     </div>
-    {count > 0 && <div className="indicator">
+    {stepCount > 0 && <div className="indicator">
       <button type="button" className="indicator__btn" aria-label="First step" title="First step (Home)" disabled={index === 0} onClick={control('first')}><ChevronFirst className="i" aria-hidden="true" /></button>
       <button type="button" className="indicator__btn" aria-label="Previous step" title="Previous step (←)" disabled={index === 0} onClick={control('previous')}><ChevronLeft className="i" aria-hidden="true" /></button>
-      <span className="indicator__where" role="status" aria-label={`Step ${index + 1} of ${count}`}>
-        {count <= MAX_TICKS && <span className="indicator__ticks" aria-hidden="true">{deck!.steps.map((item, position) => <i key={item.id} className={position === index ? 'on' : undefined} />)}</span>}
-        <span aria-hidden="true">{pad(index + 1)} / {pad(count)}</span>
+      <span className="indicator__where" role="status" aria-label={`Step ${index + 1} of ${stepCount}`}>
+        {stepCount <= MAX_TICKS && <span className="indicator__ticks" aria-hidden="true">{deck!.steps.map((item, position) => <i key={item.id} className={position === index ? 'on' : undefined} />)}</span>}
+        <span aria-hidden="true">{pad(index + 1)} / {pad(stepCount)}</span>
       </span>
-      <button type="button" className="indicator__btn" aria-label="Next step" title="Next step (→)" disabled={index === count - 1} onClick={control('next')}><ChevronRight className="i" aria-hidden="true" /></button>
-      <button type="button" className="indicator__btn" aria-label="Last step" title="Last step (End)" disabled={index === count - 1} onClick={control('last')}><ChevronLast className="i" aria-hidden="true" /></button>
+      <button type="button" className="indicator__btn" aria-label="Next step" title="Next step (→)" disabled={index === stepCount - 1} onClick={control('next')}><ChevronRight className="i" aria-hidden="true" /></button>
+      <button type="button" className="indicator__btn" aria-label="Last step" title="Last step (End)" disabled={index === stepCount - 1} onClick={control('last')}><ChevronLast className="i" aria-hidden="true" /></button>
     </div>}
-    {exporting && <ExportDialog api={api} projectId={projectId} scene={{ id: sceneId, name: sceneName }} overPresent onClose={() => { setExporting(false); setTimeout(() => root.current?.focus()); }} />}
+    {exporting && <ExportDialog api={api} projectId={projectId} scene={{ id: sceneId, name: sceneName }}
+      prepare={() => saveScene(store, projectId, { id: sceneId, stepIds: deck?.steps.map((item) => item.id) ?? [] }, 'export')}
+      overPresent onClose={() => { setExporting(false); setTimeout(() => root.current?.focus()); }} />}
   </div>;
 }
 

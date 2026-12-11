@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { keyAction } from './navigation';
 import { LASER_COLOR, LASER_CURSOR_SIZE, laserCursorImage } from './laser-trail';
-import { connectPresenter, type AudiencePreview, type LaserPaths, type PresenterPointer, type PresenterSnapshot, type StepMove } from './presenter-channel';
+import { connectPresenter, type AudiencePreview, type LaserPaths, type PresenterPointer, type PresenterSnapshot, type SaveNotes, type StepMove } from './presenter-channel';
+import { PresentNotes } from './PresentNotes';
 import '../styles/present.css';
 
 function Elapsed({ startedAt }: { startedAt: number }) {
@@ -89,6 +90,7 @@ export default function PresenterView({ session }: { session: string }) {
   useEffect(() => { if (notes.current) notes.current.scrollTop = 0; }, [current?.number]);
   useEffect(() => {
     const press = (event: KeyboardEvent) => {
+      if (event.target instanceof Element && event.target.closest('.present-notes__editor')) return;
       if (event.target instanceof Node && notes.current?.contains(event.target) && ['PageUp', 'PageDown', 'Home', 'End'].includes(event.key)) return;
       const action = keyAction(event);
       if (!action) return;
@@ -100,6 +102,7 @@ export default function PresenterView({ session }: { session: string }) {
     return () => window.removeEventListener('keydown', press);
   }, [ended, current]);
   const move = (action: StepMove) => remote.current?.move(action);
+  const save: SaveNotes = async (edit) => remote.current ? remote.current.saveNotes(edit) : 'The presentation is unavailable.';
 
   return <main ref={root} className="presenter" aria-label="Presenter view" tabIndex={-1}>
     <header className="presenter__head">
@@ -115,8 +118,7 @@ export default function PresenterView({ session }: { session: string }) {
     {ended || !current ? <p className="presenter__waiting" role="status">{ended ? 'Presentation ended.' : 'Waiting for the presentation…'}</p> : <>
       <div className="presenter__body">
         <section ref={notes} className="presenter__notes" aria-label="Speaker notes" tabIndex={0}>
-          <h2>{current.title || `Step ${current.number}`}</h2>
-          <p className="speaker-copy" data-empty={!current.notes?.trim() || undefined}>{current.notes?.trim() ? current.notes : 'No speaker notes for this step.'}</p>
+          <PresentNotes heading={current.title || `Step ${current.number}`} step={current} save={save} />
         </section>
         <aside className="presenter__previews" aria-label="Step previews">
           {snapshot && audience && <section aria-label="Current step">

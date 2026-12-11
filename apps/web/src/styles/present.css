@@ -83,7 +83,19 @@
   user-select: text;
   -webkit-user-select: text;
 }
-.present__rehearsal h2 { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3); }
+.present__rehearsal h2 { display: flex; align-items: center; gap: var(--space-2); }
+.present__rehearsal .present-notes__header { margin-bottom: var(--space-3); }
+.present-notes__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+.present-notes__header > button { flex: none; }
+.present-notes__editor { margin-top: var(--space-3); }
+.present-notes__editor .notes-editor__foot { justify-content: flex-end; }
+.present-notes__editor .notes-editor__foot > :last-child { margin-left: 0; }
+.present-notes__error { color: var(--danger-ink); }
 .present__notice { background: var(--surface); color: var(--danger-ink); }
 .present__notice + .present__rehearsal { top: 138px; }
 .speaker-copy { white-space: pre-wrap; overflow-wrap: anywhere; line-height: var(--leading-prose); }

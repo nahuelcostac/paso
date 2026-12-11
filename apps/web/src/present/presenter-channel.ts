@@ -1,8 +1,12 @@
+import { MAX_SPEAKER_NOTES_LENGTH } from '@paso/shared';
 import type { Theme } from '../editor/thumbnails';
 import type { Rect, Viewport, Zoom } from './framing';
 import type { PresentAction } from './navigation';
 
 export type StepMove = Exclude<PresentAction, 'exit'>;
+/** A draft belongs to the step it started on, even if the presentation has moved past it. */
+export type NotesEdit = { stepId: string; before: string; notes: string };
+export type SaveNotes = (edit: NotesEdit) => Promise<string | undefined>;
 /** Pointer position as a fraction of the audience viewport. */
 export type PresenterPointer = { x: number; y: number } | null;
 /** Each stroke's SVG outline, in audience viewport pixels, as drawn in Present. */
@@ -19,7 +23,7 @@ export type PresenterSnapshot = {
   scene: string;
   theme: Theme;
   startedAt: number;
-  current?: { number: number; count: number; title?: string; notes?: string };
+  current?: { id: string; number: number; count: number; title?: string; notes?: string };
   audience?: AudiencePreview;
   next?: { title?: string; picture?: PresenterPicture; failed?: boolean };
 };
@@ -30,8 +34,9 @@ export const presenterHash = (id: string) => `#presenter=${id}`;
 const port = (id: string) => new BroadcastChannel(`paso-presenter/${id}`);
 
 /** Present owns the current step. The presenter sends the same navigation actions as the audience controls. */
-export function connectAudience(id: string, snapshot: () => PresenterSnapshot, move: (action: StepMove) => void, detached: () => void) {
+export function connectAudience(id: string, snapshot: () => PresenterSnapshot, move: (action: StepMove) => void, detached: () => void, saveNotes: SaveNotes) {
   const channel = port(id);
+  let closed = false;
   const publish = () => channel.postMessage({ type: 'state', snapshot: snapshot() });
   let pointer: PresenterPointer = null;
   let laser: LaserPaths = [];
@@ -47,12 +52,19 @@ export function connectAudience(id: string, snapshot: () => PresenterSnapshot, m
     if (data?.type === 'ready') { publish(); point(pointer); drawLaser(laser); }
     if (data?.type === 'detach') detached();
     if (data?.type === 'move' && (data.action === 'next' || data.action === 'previous' || data.action === 'first' || data.action === 'last')) move(data.action);
+    if (data?.type === 'save-notes' && typeof data.request === 'string') {
+      const { request, edit } = data;
+      const reply = (error?: string) => { if (!closed) channel.postMessage({ type: 'notes-result', request, error }); };
+      if (typeof edit?.stepId !== 'string' || typeof edit.before !== 'string' || typeof edit.notes !== 'string' || edit.notes.length > MAX_SPEAKER_NOTES_LENGTH) {
+        reply("Couldn't save the notes. Check the 20,000 character limit.");
+      } else void saveNotes(edit).then(reply, () => reply("Couldn't save the notes. Try again."));
+    }
   };
   return {
     publish,
     point,
     drawLaser,
-    close() { channel.postMessage({ type: 'end' }); channel.close(); },
+    close() { closed = true; channel.postMessage({ type: 'end' }); channel.close(); },
   };
 }
 
@@ -63,16 +75,36 @@ export function connectPresenter(id: string, receive: {
   drawLaser: (paths: LaserPaths) => void;
 }) {
   const channel = port(id);
+  const pending = new Map<string, (error?: string) => void>();
   channel.onmessage = ({ data }) => {
     if (data?.type === 'state') receive.update(data.snapshot);
     if (data?.type === 'pointer') receive.point(data.pointer);
     if (data?.type === 'laser') receive.drawLaser(data.paths);
+    if (data?.type === 'notes-result') {
+      pending.get(data.request)?.(data.error);
+      pending.delete(data.request);
+    }
     if (data?.type === 'end') receive.end();
   };
   channel.postMessage({ type: 'ready' });
   return {
     move(action: StepMove) { channel.postMessage({ type: 'move', action }); },
+    saveNotes(edit: NotesEdit) {
+      const request = crypto.randomUUID();
+      return new Promise<string | undefined>((resolve) => {
+        const timer = setTimeout(() => {
+          pending.delete(request);
+          resolve('No save confirmation. Check the notes and try again.');
+        }, 15_000);
+        pending.set(request, (error) => { clearTimeout(timer); resolve(error); });
+        channel.postMessage({ type: 'save-notes', request, edit });
+      });
+    },
     detach() { channel.postMessage({ type: 'detach' }); },
-    close() { channel.close(); },
+    close() {
+      for (const resolve of pending.values()) resolve('The presenter window closed.');
+      pending.clear();
+      channel.close();
+    },
   };
 }
