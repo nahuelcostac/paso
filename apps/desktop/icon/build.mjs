@@ -1,6 +1,7 @@
 // Draws Paso's app icon from the brand mark in @paso/shared (packages/shared/src/brand.ts), the same
 // source as the sidebar logo and the browser tab icon. Nothing here is committed: packaging and
 // `pnpm dev:desktop` call buildIcon, so a change to the mark reaches the app on its next build.
+// The one copy is docs/images/paso-icon.svg, for the README; test/icon.test.mjs keeps it equal to appIconSvg().
 // It needs macOS, for sips and iconutil. By hand: node apps/desktop/icon/build.mjs [outDir]
 import { execFileSync } from 'node:child_process';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';

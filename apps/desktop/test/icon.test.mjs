@@ -17,6 +17,12 @@ describe('the desktop app icon', () => {
   it('keeps no hand-drawn copy of the icon in the repository', () => {
     for (const file of ['paso.svg', 'Paso.icns']) expect(existsSync(new URL(`../icon/${file}`, import.meta.url))).toBe(false);
   });
+
+  it('is the icon the README shows', async () => {
+    // GitHub can only show a committed file. If the mark changed, rewrite the copy with:
+    // node --input-type=module -e "import { appIconSvg } from './apps/desktop/icon/build.mjs'; import { writeFileSync } from 'node:fs'; writeFileSync('docs/images/paso-icon.svg', appIconSvg());"
+    expect(await readFile(new URL('../../../docs/images/paso-icon.svg', import.meta.url), 'utf8')).toBe(appIconSvg());
+  });
 });
 
 // Builds the real .icns and reads it back, so the shipped pixels follow the mark too.
