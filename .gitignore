@@ -5,5 +5,7 @@ coverage/
 .env.*
 !.env.example
 
-# Live Kanvas board: kept only in the main checkout, never on task branches
+# Kanvas, the task board used during development: the board and its CLI stay in the main checkout only
 kanvas.json
+.agents/skills/kanvas/
+.claude/skills/kanvas/

@@ -41,7 +41,7 @@ Task branches are named `<task-id>/<slug>`, such as `fn-03/data-service`. Rename
 
 ## The board
 
-`kanvas.json` is untracked and exists only in the main checkout. Only the orchestrator uses it, following `.agents/skills/kanvas/SKILL.md`.
+`kanvas.json` and the Kanvas skill (`.agents/skills/kanvas/`, `.claude/skills/kanvas/`) are development tools, not part of the repository: git ignores them and they exist only in the main checkout. Only the orchestrator uses them, following `.agents/skills/kanvas/SKILL.md`.
 
 If your checkout has no `kanvas.json`, you are in a task worktree: do not create one or run the Kanvas CLI.
 
