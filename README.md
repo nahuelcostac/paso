@@ -11,8 +11,8 @@ I always wanted a tool like this for my classes, but it didn't exist, so I decid
 Also, I like quick prototyping, but creating diagrams takes time. Paso lets you choose your own harness so you and your agents edit the same board. Everything is saved as plain files on your computer, and the app works offline.
 
 <p>
-<picture><source media="(prefers-color-scheme: light)" srcset="docs/images/diagram-dark.png"><img src="docs/images/diagram-light.png" width="49%" alt="Paso on macOS in the Diagram view: the Projects panel with the project “Welcome to Paso” and its scene, the third step on the canvas, and the scene's three steps in the strip below"></picture>
-<picture><source media="(prefers-color-scheme: light)" srcset="docs/images/studio-dark.png"><img src="docs/images/studio-light.png" width="49%" alt="Paso on macOS in the Studio view: the scene's three steps as cards, and the Agent panel with the third step added to the chat and a request typed in the message box"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/diagram-dark.png"><img src="docs/images/diagram-light.png" width="49%" alt="Paso on macOS in the Diagram view: the Projects panel with the project “Welcome to Paso” and its scene, the third step on the canvas, and the scene's three steps in the strip below"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/studio-dark.png"><img src="docs/images/studio-light.png" width="49%" alt="Paso on macOS in the Studio view: the scene's three steps as cards, and the Agent panel with the third step added to the chat and a request typed in the message box"></picture>
 </p>
 
 ## See it in action
