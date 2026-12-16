@@ -23,6 +23,7 @@ import { WorkspaceSwitcher } from './components/WorkspaceSwitcher';
 import { createCanvasMenu } from './editor/canvas-menu';
 import { PresentButton } from './present/PresentButton';
 import { saveScene } from './present/save-check';
+import { presentScenes } from './present/scenes';
 import { useScenes } from './state/scenes';
 import { ActionError, ProjectsStore, useProjects, type ProjectRow } from './state/projects-store';
 import { AgentStore, HARNESS_NAMES, activeTurn, stepMarks, useAgent, type StepToAttach } from './state/agent-store';
@@ -436,10 +437,13 @@ export function App({ config, recovery }: { config: ClientConfig; recovery?: Rec
   }, [viewOpen, chooseView]);
   const viewSwitch = <ViewSwitch view={route.view} onChange={chooseView} />;
 
-  // Present, in the top right corner of both views. Leaving it keeps the view.
+  // Present, in the top right corner of both views. Leaving it keeps the view. It goes on through the project's scenes;
+  // a loose diagram has only its own.
+  // The sidebar's listing, which also follows changes made to a scene's files outside Paso.
+  const presentable = useMemo(() => openProject ? presentScenes(openProject.project.sceneIds, openProject.sceneList, openProject.unreadable) : [], [openProject]);
   const presentButton = row?.kind === 'ok' ? <PresentButton
     key={`${row.id}/${onlySceneId ?? ''}`} api={api} store={steps} subscribeEvents={store.subscribeEvents} projectId={row.id}
-    scene={scenes?.find((item) => item.document.id === sceneId)?.document} stepId={route.stepId}
+    scene={scenes?.find((item) => item.document.id === sceneId)?.document} scenes={presentable} stepId={route.stepId}
     onShowStep={(id, stepId) => navigate({ projectId: row.id, view: route.view, sceneId: id, stepId })}
   /> : null;
 

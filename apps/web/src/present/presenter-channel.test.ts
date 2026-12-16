@@ -10,7 +10,7 @@ it('syncs two windows with the audience as the single source of the current step
   const image = new Blob(['<svg/>'], { type: 'image/svg+xml' });
   const snapshot = (): PresenterSnapshot => ({
     scene: 'Example', theme: 'dark', startedAt: 1,
-    current: { id: `step-${number}`, number, count: 2, notes: number === 1 ? 'First\nline' : 'Second' },
+    current: { sceneId: 'scene-1', id: `step-${number}`, number, count: 2, notes: number === 1 ? 'First\nline' : 'Second' },
     next: number === 1 ? { picture: { key: 'next', image, paper: '#fff' }, title: 'The result' } : undefined,
   });
   const update = vi.fn<(state: PresenterSnapshot) => void>();
@@ -19,7 +19,9 @@ it('syncs two windows with the audience as the single source of the current step
   const ended = vi.fn();
   const detached = vi.fn();
   const save = vi.fn(async () => undefined);
-  const audience = connectAudience(id, snapshot, (move) => {
+  const moves: Array<[string, boolean]> = [];
+  const audience = connectAudience(id, snapshot, (move, held) => {
+    moves.push([move, held]);
     if (move === 'previous') number = 1;
     audience.publish();
   }, detached, save);
@@ -49,11 +51,14 @@ it('syncs two windows with the audience as the single source of the current step
     number = 2;
     audience.publish();
     await vi.waitFor(() => expect(update).toHaveBeenLastCalledWith(snapshot()));
-    const edit = { stepId: 'step-1', before: 'First\nline', notes: 'Updated\nnotes' };
+    const edit = { sceneId: 'scene-1', stepId: 'step-1', before: 'First\nline', notes: 'Updated\nnotes' };
     expect(await presenter.saveNotes(edit)).toBeUndefined();
     expect(save).toHaveBeenCalledExactlyOnceWith(edit);
     presenter.move('previous');
     await vi.waitFor(() => expect(update.mock.lastCall?.[0].current?.number).toBe(1));
+    // A key held down says so: the audience does not leave the scene for it.
+    presenter.move('next', true);
+    await vi.waitFor(() => expect(moves).toEqual([['previous', false], ['next', true]]));
     presenter.detach();
     await vi.waitFor(() => expect(detached).toHaveBeenCalledOnce());
     audience.close();

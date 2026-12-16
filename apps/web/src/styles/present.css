@@ -14,6 +14,8 @@
 .present__page { position: absolute; inset: 0; z-index: 0; background: var(--paper); }
 .present__page[data-state='previous'] { z-index: 1; }
 .present__page[data-state='current'] { z-index: 2; animation: present-fade var(--motion-fast); }
+/* A scene reached from another is a cut: the two share no frame, so there is nothing to fade over. */
+.present__stage[data-cut] .present__page { animation: none; }
 @keyframes present-fade { from { opacity: 0; } }
 /* The step's own canvas colour, across the whole screen. In dark theme it goes through the filter its drawing went through, so white comes out as --paper. */
 .present__paper { position: absolute; inset: 0; filter: var(--thumb-filter); }
@@ -25,27 +27,41 @@
 .present__bar--top { top: 0; height: 72px; }
 /* In the desktop app on macOS the window's buttons stay over the top left: the mark starts after them. */
 :root[data-window-controls='mac'] .present__bar--top { padding-left: calc(var(--window-controls-w) + var(--space-5)); }
-.present__bar--bottom { bottom: 0; height: 64px; color: var(--ink-3); font-size: var(--text-12); }
+/* The foot: the pager in the middle, always centred and whole. Each side takes what is left: its first item is the way to
+   the scene past that end, when there is one, and the title or the keys drop out (onto a hidden line) when they don't fit. */
+.present__foot { position: absolute; z-index: 4; left: 0; right: 0; bottom: 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-2); padding: 0 calc(var(--space-5) - 4px); pointer-events: none; }
+.present__foot > .indicator, .present__side > * { pointer-events: auto; }
+.present__side { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); height: 44px; padding: 4px; overflow: hidden; color: var(--ink-3); font-size: var(--text-12); transition: opacity 400ms ease; }
+.present__side > * { line-height: var(--control-h-lg); }
+.present__side--start { grid-column: 1; }
+.present__side--end { grid-column: 3; flex-direction: row-reverse; }
+/* An empty first item, so the keys alone also drop out when they don't fit. */
+.present__side--end::before { content: ''; width: 0; height: var(--control-h-lg); margin-left: calc(-1 * var(--space-3)); }
+.present[data-idle='true'] .present__side:not(:has(:focus-visible)) { opacity: 0; }
+.present[data-idle='true'] .present__side:not(:has(:focus-visible)) > * { pointer-events: none; }
 .present[data-idle='true'] .present__bar:not(:has(:focus-visible)) { opacity: 0; }
 .present[data-idle='true'] .present__bar:not(:has(:focus-visible)) > * { pointer-events: none; }
-.present__title { min-width: 0; max-width: calc(50% - 120px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: var(--weight-medium); }
+.present__title { flex: 1 1 120px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: var(--weight-medium); }
 .present__hint { white-space: nowrap; }
 /* “Export…” sits left of “Exit”, the same outlined button. */
 .present__actions { display: flex; align-items: center; gap: var(--space-2); }
-.present__exit, .present__export, .present__presenter { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-h-lg); padding: 0 var(--space-3); border-radius: var(--radius-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--accent-line); color: var(--ink-2); font-weight: var(--weight-semibold); white-space: nowrap; }
-.present__exit:hover, .present__export:hover, .present__presenter:hover { background: var(--accent-soft); color: var(--ink); }
+.present__exit, .present__export, .present__presenter, .present__scene { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-h-lg); padding: 0 var(--space-3); border-radius: var(--radius-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--accent-line); color: var(--ink-2); font-weight: var(--weight-semibold); white-space: nowrap; }
+.present__exit:hover, .present__export:hover, .present__presenter:hover, .present__scene:hover { background: var(--accent-soft); color: var(--ink); }
+.present__scene { flex: 0 1 auto; min-width: 0; max-width: min(240px, 100%); font-size: var(--text-14); cursor: pointer; }
+.present__scene .i { flex: none; }
+.present__scene span, .presenter__scene span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .present kbd { display: inline-flex; align-items: center; height: 18px; padding: 0 5px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-3); font: var(--weight-medium) var(--text-11) / 1 var(--font-ui); }
-@media (prefers-reduced-motion: reduce) { .present__bar, .present__stage { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .present__bar, .present__side, .present__stage { transition: none; } }
 
 /* The laser, as the Canvas's laser tool: its cursor over the drawing, and while the pointer is held a red trail that fades, over the drawing and under the frame. */
 .present { cursor: var(--laser-cursor, auto); }
-.present__bar, .indicator { cursor: auto; }
+.present__bar, .present__side, .indicator { cursor: auto; }
 .present[data-pan-ready] { cursor: grab; }
 .present[data-panning] { cursor: grabbing; }
 .laser { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 
 /* The pager: centred at the bottom, on a grey pill, and always there. */
-.indicator { position: absolute; z-index: 4; left: 50%; bottom: 14px; translate: -50% 0; display: flex; align-items: center; gap: 2px; height: 36px; padding: 0 4px; border-radius: var(--radius-md); background: var(--surface-sunken); color: var(--ink-3); font-size: var(--text-12); font-weight: var(--weight-medium); white-space: nowrap; }
+.indicator { grid-column: 2; display: flex; align-items: center; gap: 2px; height: 36px; padding: 0 4px; border-radius: var(--radius-md); background: var(--surface-sunken); color: var(--ink-3); font-size: var(--text-12); font-weight: var(--weight-medium); white-space: nowrap; }
 .indicator__where { display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-2); }
 .indicator__ticks { display: flex; gap: 4px; }
 /* First, previous, next and last: quiet until hovered, and they fade with the frame when the pointer rests. */
@@ -55,28 +71,44 @@
 .present[data-idle='true'] .indicator__btn:not(:focus-visible) { opacity: 0; pointer-events: none; }
 .indicator__ticks i { width: 12px; height: 3px; border-radius: var(--radius-pill); background: var(--line-strong); }
 .indicator__ticks i.on { background: var(--accent); }
-/* A narrow window: the numbers alone. */
-@media (max-width: 760px) { .present__hint { display: none; } }
+/* Narrower windows: first many ticks go, then all of them, and the numbers stay. */
+@media (max-width: 1023px) { .indicator[data-many] .indicator__ticks { display: none; } }
+@media (max-width: 760px) { .present__hint, .indicator__ticks { display: none; } }
 @media (max-width: 479px) {
-  .indicator__ticks, .present__exit kbd { display: none; }
+  .present__exit kbd { display: none; }
   .present__bar--top .brand { display: none; }
   .present__bar--top { justify-content: flex-end; padding: 0 var(--space-2); }
+  .present__foot { padding: 0 var(--space-1); }
+  /* No room beside the pager for a name: the scenes' buttons go above it. */
+  .present__foot:has(.present__scene) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+  .present__foot:has(.present__scene) .present__side { grid-row: 1; }
+  .present__foot:has(.present__scene) .present__side--end { grid-column: 2; }
+  .present__foot:has(.present__scene) .indicator { grid-row: 2; grid-column: 1 / -1; justify-self: center; margin-bottom: 4px; }
 }
 
-.present__rehearsal, .present__notice {
+/* Over the drawing's top right corner: why something could not be done, and the rehearsal notes under it. */
+.present__aside {
   position: absolute;
   z-index: 4;
   top: 72px;
+  bottom: 72px;
   right: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
   width: min(27rem, calc(100% - 2 * var(--space-5)));
+  pointer-events: none;
+}
+.present__rehearsal, .present__notice {
   padding: var(--space-4);
   border: var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-md);
   cursor: auto;
+  pointer-events: auto;
 }
 .present__rehearsal {
-  max-height: calc(100% - 144px);
+  min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
   background: var(--surface);
@@ -96,8 +128,8 @@
 .present-notes__editor .notes-editor__foot { justify-content: flex-end; }
 .present-notes__editor .notes-editor__foot > :last-child { margin-left: 0; }
 .present-notes__error { color: var(--danger-ink); }
-.present__notice { background: var(--surface); color: var(--danger-ink); }
-.present__notice + .present__rehearsal { top: 138px; }
+.present__notice { display: flex; flex: none; align-items: center; justify-content: space-between; gap: var(--space-2); background: var(--surface); color: var(--danger-ink); overflow-wrap: anywhere; }
+.present__notice .icon-btn { margin: -8px -8px -8px 0; }
 .speaker-copy { white-space: pre-wrap; overflow-wrap: anywhere; line-height: var(--leading-prose); }
 .speaker-copy[data-empty] { color: var(--ink-3); }
 
@@ -145,12 +177,23 @@
   z-index: 4;
   pointer-events: none;
 }
-.presenter__nav { justify-content: center; border-top: var(--border); }
-.presenter__nav span { min-width: 8ch; text-align: center; }
+.presenter__previews h2:has(.presenter__next-scene) { display: flex; align-items: baseline; gap: var(--space-3); white-space: nowrap; }
+.presenter__next-scene { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ink-3); font-size: var(--text-14); font-weight: var(--weight-medium); }
+/* The steps in the middle, and the scenes beside them at the ends, as at Present's foot. */
+.presenter__nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 var(--space-4); border-top: var(--border); }
+.presenter__steps { grid-row: 2; grid-column: 2; display: flex; align-items: center; gap: var(--space-4); }
+.presenter__steps > span { min-width: 8ch; text-align: center; }
+.presenter__scene { grid-row: 2; grid-column: 1; justify-self: start; min-width: 0; max-width: min(280px, 100%); }
+.presenter__scene--next { grid-column: 3; justify-self: end; }
+.presenter__problem { grid-row: 1; grid-column: 1 / -1; margin-bottom: var(--space-2); color: var(--danger-ink); text-align: center; overflow-wrap: anywhere; }
 .presenter__waiting { padding: var(--space-5); color: var(--ink-3); }
 @media (max-width: 620px) {
   .presenter__body { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(min-content, auto); align-content: start; }
   .presenter__notes, .presenter__previews { overflow: visible; }
   .presenter__previews { border-left: 0; border-top: var(--border); }
   .presenter__previews > section { width: min(100%, 22rem); }
+  .presenter__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-2); }
+  .presenter__scene { margin-bottom: var(--space-2); }
+  .presenter__steps { grid-row: 3; grid-column: 1 / -1; justify-self: center; }
+  .presenter__scene--next { grid-column: 2; }
 }

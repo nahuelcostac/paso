@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { cleanup, configure, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
@@ -10,6 +10,7 @@ import { startServer } from '@paso/server';
 import { App } from './App';
 import type { Draft, Recovery } from './editor/step-store';
 import { ApiClient, type ClientConfig } from './lib/api';
+import { connectPresenter, presenterSession, type PresenterSnapshot } from './present/presenter-channel';
 
 /**
  * Present with the real app, service, store and keyboard. Two edges are stand-ins because jsdom has no canvas:
@@ -727,5 +728,320 @@ describe('exporting a scene', () => {
     expect(item).toHaveAttribute('title', 'This scene has no steps to export');
     await user.click(item);
     expect(screen.queryByRole('dialog', { name: 'Export “Escena”' })).not.toBeInTheDocument();
+  });
+});
+
+describe('going from one scene to another', () => {
+  type Content = { elements: Array<ReturnType<typeof box>>; camera?: { x: number; y: number; width: number; height: number }; speakerNotes?: string };
+  /** A project with these scenes, by name. The address opens `at`: a scene's name and a step of it. */
+  async function project(contents: Record<string, Array<Content | string>>, [name, step] = [Object.keys(contents)[0], 0] as [string, number], projectId?: string) {
+    const id = projectId ?? (await api.createProject({ name: 'Proyecto' })).document.id;
+    const scenes: Record<string, { id: string; steps: string[] }> = {};
+    for (const [sceneName, steps] of Object.entries(contents)) {
+      const scene = scenes[sceneName] = { id: (await api.createScene(id, sceneName)).document.id, steps: [] as string[] };
+      for (const content of steps) scene.steps.push((await api.createStep(id, scene.id, typeof content === 'string' ? { elements: [box(content)] } : content)).document.id);
+    }
+    window.location.hash = `#/${id}/canvas/${scenes[name].id}/${scenes[name].steps[step]}`;
+    render(<App config={config} recovery={recovery} />);
+    return { projectId: id, scenes };
+  }
+  const three = { Start: ['a', 'b'], Empty: [], Recap: ['c', 'd'] };
+  const hashScene = () => window.location.hash.split('/')[3];
+  const dialogButtons = () => within(screen.getByRole('dialog', { name: 'Presentation' }));
+  const sceneButton = (name: string) => dialogButtons().queryByRole('button', { name });
+  const ready = (stepId: string) => waitFor(() => expect(document.querySelector(`.present__page[data-step-id="${stepId}"]`)).toBeInTheDocument());
+  const gone = () => waitFor(() => expect(screen.queryByRole('dialog', { name: 'Presentation' })).not.toBeInTheDocument());
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 200));
+  const removeScene = async (projectId: string, sceneId: string) => api.deleteScene(projectId, sceneId, (await api.getScene(projectId, sceneId)).revision);
+
+  it('goes on from the last step to the next scene and back to where it was, skipping an empty one, with the keys and the buttons', async () => {
+    const user = userEvent.setup();
+    const { scenes: { Start, Recap } } = await project(three);
+    const presentation = await start(user);
+    await expectShown(Start.steps[0]);
+    expect(sceneButton('Next scene: Recap')).toBeNull();
+    // The next scene's first step is drawn before it is asked for.
+    await ready(Recap.steps[0]);
+    for (const [forward, back] of [['{ArrowRight}', '{ArrowLeft}'], ['{PageDown}', '{PageUp}']]) {
+      await user.keyboard(forward); await expectShown(Start.steps[1]);
+      expect(sceneButton('Next scene: Recap')).toBeInTheDocument();
+      expect(sceneButton('Previous scene: Start')).toBeNull();
+      await user.keyboard(forward); await expectShown(Recap.steps[0]); await expectIndicator('Step 1 of 2');
+      expect(screen.getByText('Scene: Recap')).toHaveAttribute('role', 'status');
+      expect(document.querySelector('.present__stage')).toHaveAttribute('data-cut', 'true');
+      expect(sceneButton('Next scene: Recap')).toBeNull();
+      await user.keyboard(back); await expectShown(Start.steps[1]);
+      await user.keyboard(back); await expectShown(Start.steps[0]);
+    }
+    await user.keyboard('{End}');
+    await user.click(sceneButton('Next scene: Recap')!);
+    await expectShown(Recap.steps[0]);
+    // The button went with the focus on it: the presentation has it, and Tab goes on from there.
+    expect(document.activeElement).toBe(presentation);
+    await user.click(sceneButton('Previous scene: Start')!);
+    await expectShown(Start.steps[1]);
+    await user.click(sceneButton('Next scene: Recap')!);
+    await user.keyboard('{ArrowRight}'); await expectShown(Recap.steps[1]);
+    expect(document.querySelector('.present__stage')).not.toHaveAttribute('data-cut');
+    // The address stays still meanwhile, and leaving lands on the scene and step last shown.
+    expect(hashScene()).toBe(Start.id);
+    await user.keyboard('{Escape}');
+    await gone();
+    await waitFor(() => expect([hashScene(), hashStep()]).toEqual([Recap.id, Recap.steps[1]]));
+    await waitFor(() => expect(screen.getByTestId('canvas')).toHaveAttribute('data-step-id', Recap.steps[1]));
+  });
+
+  it('stops at both ends of the project, keeps Home and End in the scene, and a key held down does not leave it', async () => {
+    const user = userEvent.setup();
+    const { scenes: { Start, Recap } } = await project(three);
+    await start(user);
+    await expectShown(Start.steps[0]);
+    await user.keyboard('{ArrowLeft}{Home}'); await settle(); await expectShown(Start.steps[0]);
+    expect(dialogButtons().queryByRole('button', { name: /scene:/ })).toBeNull();
+    for (let press = 0; press < 5; press++) fireEvent.keyDown(window, { key: 'ArrowRight', repeat: press > 0 });
+    await settle(); await expectShown(Start.steps[1]);
+    await user.keyboard('{End}'); await settle(); await expectShown(Start.steps[1]);
+    await user.keyboard('{ArrowRight}'); await expectShown(Recap.steps[0]);
+    await user.keyboard('{Home}'); await settle(); await expectShown(Recap.steps[0]);
+    fireEvent.keyDown(window, { key: 'ArrowLeft', repeat: true }); await settle(); await expectShown(Recap.steps[0]);
+    await user.keyboard('{End}{ArrowRight}{PageDown}'); await settle(); await expectShown(Recap.steps[1]);
+    expect(sceneButton('Previous scene: Start')).toBeNull();
+    expect(dialogButtons().queryByRole('button', { name: /Next scene/ })).toBeNull();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('offers both ways from a scene of one step, where Enter held on a button clicks once', async () => {
+    const user = userEvent.setup();
+    const { scenes } = await project({ One: ['a'], Two: ['b'], Three: ['c'] }, ['Two', 0]);
+    await start(user);
+    await expectShown(scenes.Two.steps[0]);
+    expect(sceneButton('Previous scene: One')).toBeInTheDocument();
+    const next = sceneButton('Next scene: Three')!;
+    expect(fireEvent.keyDown(next, { key: 'Enter' })).toBe(true);
+    expect(fireEvent.keyDown(next, { key: 'Enter', repeat: true })).toBe(false);
+    await user.click(sceneButton('Previous scene: One')!); await expectShown(scenes.One.steps[0]);
+    // The same button, now with the next name: it keeps the focus.
+    await user.click(sceneButton('Next scene: Two')!); await expectShown(scenes.Two.steps[0]);
+    expect(sceneButton('Next scene: Three')).toHaveFocus();
+  });
+
+  it('never leaves a loose diagram', async () => {
+    const user = userEvent.setup();
+    const { document: first } = await api.createScene('_loose', 'Uno').catch(async () => {
+      await fetch(`${service.url}/api/projects/_loose/scenes`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'Uno' }) });
+      return (await api.listScenes('_loose'))[0];
+    });
+    await api.createStep('_loose', first.id, { elements: [box('z')] });
+    const { scenes } = await project({ Dos: ['a', 'b'], Tres: ['c'] }, ['Dos', 1], '_loose');
+    await start(user);
+    await expectShown(scenes.Dos.steps[1]);
+    await user.keyboard('{ArrowRight}'); await settle(); await expectShown(scenes.Dos.steps[1]);
+    await user.keyboard('{Home}{ArrowLeft}'); await settle(); await expectShown(scenes.Dos.steps[0]);
+    expect(dialogButtons().queryByRole('button', { name: /scene:/ })).toBeNull();
+  });
+
+  it('stays and says why when the next scene has work that cannot be saved', async () => {
+    const user = userEvent.setup();
+    const { projectId, scenes: { Start, Recap } } = await project(three, ['Recap', 0]);
+    await canvasShown();
+    await waitFor(() => expect(screen.getByTestId('canvas')).toHaveAttribute('data-step-id', Recap.steps[0]));
+    await user.click(screen.getByRole('button', { name: 'Draw' }));
+    const target = { projectId, sceneId: Recap.id, stepId: Recap.steps[0] };
+    const stored = await api.getStep(target);
+    await api.saveStep(target, stored.revision, { ...stored.document, title: 'externo' });
+    await waitFor(() => expect(screen.getByText(/The step changed outside Paso/)).toBeInTheDocument());
+    window.location.hash = `#/${projectId}/canvas/${Start.id}/${Start.steps[0]}`;
+    await waitFor(() => expect(screen.getByTestId('canvas')).toHaveAttribute('data-step-id', Start.steps[0]));
+    await start(user); await expectShown(Start.steps[0]);
+    await user.keyboard('{End}'); await expectShown(Start.steps[1]);
+    await user.keyboard('{ArrowRight}');
+    const alert = await dialogButtons().findByRole('alert');
+    expect(alert).toHaveTextContent("Can't open “Recap”: step 1 has a conflict.");
+    await expectShown(Start.steps[1]); await expectIndicator('Step 2 of 2');
+    await user.click(within(alert).getByRole('button', { name: 'Dismiss notice' }));
+    expect(dialogButtons().queryByRole('alert')).toBeNull();
+    await user.click(sceneButton('Next scene: Recap')!);
+    await dialogButtons().findByRole('alert');
+    // It goes with the next move.
+    await user.keyboard('{ArrowLeft}'); await expectShown(Start.steps[0]);
+    expect(dialogButtons().queryByRole('alert')).toBeNull();
+  });
+
+  it('stays and says why when the next scene cannot be read, and opens it once it can', async () => {
+    const user = userEvent.setup();
+    const { scenes: { Start, Recap } } = await project(three);
+    const realList = ApiClient.prototype.listSteps;
+    ApiClient.prototype.listSteps = async function (projectId, scene) { if (scene === Recap.id) throw new Error('caído'); return realList.call(this, projectId, scene); };
+    try {
+      await start(user); await expectShown(Start.steps[0]);
+      await user.keyboard('{End}'); await expectShown(Start.steps[1]);
+      await user.keyboard('{ArrowRight}');
+      expect(await dialogButtons().findByRole('alert')).toHaveTextContent("Can't open “Recap”: its steps couldn't be read.");
+      await expectShown(Start.steps[1]);
+    } finally { ApiClient.prototype.listSteps = realList; }
+    await user.keyboard('{ArrowRight}'); await expectShown(Recap.steps[0]);
+    expect(dialogButtons().queryByRole('alert')).toBeNull();
+  });
+
+  it('opens a scene read ahead while the service is away', async () => {
+    const user = userEvent.setup();
+    const { scenes: { Start, Recap } } = await project(three);
+    await start(user);
+    await expectShown(Start.steps[0]); await ready(Recap.steps[0]);
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = (async () => { throw new TypeError('offline'); }) as typeof fetch;
+    try { await user.keyboard('{End}{ArrowRight}'); await expectShown(Recap.steps[0]); } finally { globalThis.fetch = realFetch; }
+  });
+
+  it('stays and says why at a scene whose files are not valid', async () => {
+    const user = userEvent.setup();
+    const { projectId, scenes: { Start, Broken } } = await project({ Start: ['a'], Broken: ['b'], Recap: ['c'] });
+    const file = join(dataDir, projectId, 'scenes', Broken.id, 'steps', `${Broken.steps[0]}.json`);
+    const step = JSON.parse(await readFile(file, 'utf8'));
+    await writeFile(file, JSON.stringify({ ...step, elements: [box('b'), box('b')] }));
+    await waitFor(async () => expect((await api.sceneListing(projectId)).unreadable).toHaveLength(1));
+    await screen.findByRole('button', { name: /^Broken ?, .*can't be opened/ });
+    await start(user);
+    await expectShown(Start.steps[0]);
+    await user.click(sceneButton('Next scene: Broken')!);
+    expect(await dialogButtons().findByRole('alert')).toHaveTextContent("Can't open “Broken”: its files aren't valid.");
+    await expectShown(Start.steps[0]);
+    // Repaired on disk, which leaves project.json as it was, it opens.
+    await writeFile(file, JSON.stringify(step));
+    await waitFor(async () => expect((await api.sceneListing(projectId)).unreadable).toHaveLength(0));
+    await ready(Broken.steps[0]);
+    await user.keyboard('{ArrowRight}'); await expectShown(Broken.steps[0]);
+    expect(dialogButtons().queryByRole('alert')).toBeNull();
+  });
+
+  it('follows scenes renamed, added, reordered and deleted meanwhile', async () => {
+    const user = userEvent.setup();
+    const { projectId, scenes: { One, Two, Three } } = await project({ One: ['a'], Two: ['b'], Three: ['c'] });
+    await start(user);
+    await expectShown(One.steps[0]);
+    await api.renameScene(projectId, Two.id, (await api.getScene(projectId, Two.id)).revision, 'Segunda');
+    await waitFor(() => expect(sceneButton('Next scene: Segunda')).toBeInTheDocument());
+    await api.reorderScenes(projectId, (await api.getProject(projectId)).revision, [Two.id, One.id, Three.id]);
+    await waitFor(() => expect(sceneButton('Next scene: Three')).toBeInTheDocument());
+    expect(sceneButton('Previous scene: Segunda')).toBeInTheDocument();
+    await removeScene(projectId, Three.id);
+    await waitFor(() => expect(dialogButtons().queryByRole('button', { name: /Next scene/ })).toBeNull());
+    // A new scene counts once it has a step.
+    const { document: added } = await api.createScene(projectId, 'Nueva');
+    const { document: step } = await api.createStep(projectId, added.id, { elements: [box('n')] });
+    await waitFor(() => expect(sceneButton('Next scene: Nueva')).toBeInTheDocument());
+    await user.keyboard('{ArrowRight}'); await expectShown(step.id);
+    // The scene open under the presentation goes: the app opens another, and the presentation goes on.
+    await removeScene(projectId, One.id);
+    await waitFor(() => expect(sceneButton('Previous scene: Segunda')).toBeInTheDocument());
+    await waitFor(() => expect(hashScene()).not.toBe(One.id));
+    await user.keyboard('{ArrowLeft}'); await expectShown(Two.steps[0]);
+    await user.keyboard('{ArrowRight}'); await expectShown(step.id);
+    // The scene on screen goes: there is nothing left to present, and the person is told.
+    await removeScene(projectId, added.id);
+    await gone();
+    expect(screen.getByText('The scene you were presenting no longer exists.')).toBeInTheDocument();
+    await waitFor(() => expect(hashScene()).toBe(Two.id));
+  });
+
+  it('ends when the browser\'s history opens another scene underneath', async () => {
+    const user = userEvent.setup();
+    const { projectId, scenes: { Start, Recap } } = await project(three);
+    await start(user); await expectShown(Start.steps[0]);
+    await user.keyboard('{End}{ArrowRight}'); await expectShown(Recap.steps[0]);
+    window.location.hash = `#/${projectId}/canvas/${Recap.id}/${Recap.steps[1]}`;
+    await gone();
+    expect(hashScene()).toBe(Recap.id);
+  });
+
+  it('frames each scene on its own, at once, and leaves a zoom made by hand behind', async () => {
+    const user = userEvent.setup();
+    const camera = { x: 0, y: 0, width: 100, height: 100 };
+    const { scenes: { Start, Recap } } = await project({ Start: ['a'], Recap: [{ elements: [box('c'), box('far', 900)], camera }, 'd'] });
+    await start(user);
+    await expectShown(Start.steps[0]);
+    const plate = document.querySelector<HTMLElement>('.present__stage')!;
+    await user.keyboard('+');
+    expect(plate.style.transform).toMatch(/scale\(1\.1/);
+    await user.keyboard('{ArrowRight}'); await expectShown(Recap.steps[0]);
+    expect(plate).toHaveAttribute('data-motion', 'none');
+    const framed = plate.style.transform;
+    expect(Number(/scale\(([\d.]+)\)/.exec(framed)![1])).toBeGreaterThan(2);
+    await user.keyboard('-0');
+    expect(plate.style.transform).toBe(framed);
+    await user.keyboard('{ArrowLeft}'); await expectShown(Start.steps[0]);
+    expect(plate.style.transform).toBe('');
+    expect(plate).toHaveAttribute('data-motion', 'none');
+  });
+
+  it('saves a rehearsal draft to the step and scene where it began, and exports the scene on screen', async () => {
+    const user = userEvent.setup();
+    const { projectId, scenes: { Start, Recap } } = await project(three, ['Start', 1]);
+    await start(user);
+    await expectShown(Start.steps[1]);
+    await user.keyboard('n');
+    const panel = within(dialogButtons().getByRole('region', { name: 'Rehearsal notes' }));
+    await user.click(panel.getByRole('button', { name: 'Edit notes' }));
+    await user.type(panel.getByRole('textbox', { name: 'Speaker notes for step 2' }), 'From the start');
+    await user.click(sceneButton('Next scene: Recap')!); await expectShown(Recap.steps[0]);
+    expect(panel.getByRole('textbox', { name: 'Speaker notes for step 2 of “Start”' })).toHaveValue('From the start');
+    await user.click(panel.getByRole('button', { name: 'Save notes' }));
+    await waitFor(async () => expect((await api.getStep({ projectId, sceneId: Start.id, stepId: Start.steps[1] })).document.speakerNotes).toBe('From the start'));
+    expect((await api.getStep({ projectId, sceneId: Recap.id, stepId: Recap.steps[0] })).document.speakerNotes).toBeUndefined();
+    await waitFor(() => expect(panel.queryByRole('textbox')).toBeNull());
+    await user.click(dialogButtons().getByRole('button', { name: 'Export…' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Export “Recap”' });
+    await user.click(within(dialog).getByRole('button', { name: 'Export' }));
+    await waitFor(() => expect(exports.calls).toEqual([expect.objectContaining({ sceneId: Recap.id, sceneName: 'Recap' })]));
+  });
+
+  it('keeps the presenter window in step through the scenes, from either window', async () => {
+    const user = userEvent.setup();
+    const { projectId, scenes: { Start, Recap } } = await project({ Start: ['a', { elements: [box('b')], speakerNotes: 'Last of the first' }], Empty: [], Recap: [{ elements: [box('c')], speakerNotes: 'Opening' }, 'd'] });
+    // Node's own channel rejects jsdom's events. This delivers as the browser does: later, and to every other window.
+    const channels = new Set<{ name: string; onmessage?: (event: { data: unknown }) => void }>();
+    vi.stubGlobal('BroadcastChannel', class {
+      onmessage?: (event: { data: unknown }) => void;
+      constructor(readonly name: string) { channels.add(this); }
+      postMessage(data: unknown) { for (const other of channels) if (other !== this && other.name === this.name) setTimeout(() => { if (channels.has(other)) other.onmessage?.({ data }); }); }
+      close() { channels.delete(this); }
+    });
+    let id = '';
+    const opened = vi.spyOn(window, 'open').mockImplementation((url) => { id = presenterSession(new URL(String(url)).hash)!; return { closed: false, focus() {}, close() {} } as unknown as Window; });
+    await start(user);
+    await expectShown(Start.steps[0]);
+    await user.click(dialogButtons().getByRole('button', { name: 'Presenter view' }));
+    expect(opened).toHaveBeenCalledOnce();
+    let now!: PresenterSnapshot;
+    const presenter = connectPresenter(id, { update: (snapshot) => { now = snapshot; }, end: () => {}, point: () => {}, drawLaser: () => {} });
+    try {
+      await waitFor(() => expect(now).toMatchObject({ scene: 'Start', current: { number: 1, count: 2 }, scenes: {} }));
+      const { startedAt } = now;
+      // To the last step, where a key held down stays, and on to the next scene.
+      presenter.move('next');
+      await waitFor(() => expect(now).toMatchObject({ current: { number: 2, notes: 'Last of the first' }, next: { scene: 'Recap', picture: {} }, scenes: { next: 'Recap' } }));
+      presenter.move('next', true);
+      await settle(); expect(now.scene).toBe('Start');
+      presenter.move('next');
+      await expectShown(Recap.steps[0]);
+      await waitFor(() => expect(now).toMatchObject({ scene: 'Recap', startedAt, current: { sceneId: Recap.id, number: 1, count: 2, notes: 'Opening' }, scenes: { previous: 'Start' } }));
+      expect(now.next?.scene).toBeUndefined();
+      // A draft begun in the first scene is still saved there.
+      expect(await presenter.saveNotes({ sceneId: Start.id, stepId: Start.steps[1], before: 'Last of the first', notes: 'Edited later' })).toBeUndefined();
+      expect((await api.getStep({ projectId, sceneId: Start.id, stepId: Start.steps[1] })).document.speakerNotes).toBe('Edited later');
+      await user.keyboard('{ArrowLeft}'); await expectShown(Start.steps[1]);
+      await waitFor(() => expect(now).toMatchObject({ scene: 'Start', startedAt, current: { number: 2, count: 2, notes: 'Edited later' } }));
+      // A refusal of the presenter's own move is told there, and not to the audience.
+      const file = join(dataDir, projectId, 'scenes', Recap.id, 'steps', `${Recap.steps[1]}.json`);
+      await writeFile(file, 'no');
+      await waitFor(async () => expect((await api.sceneListing(projectId)).unreadable).toHaveLength(1));
+      await settle();
+      presenter.move('next');
+      await waitFor(() => expect(now.problem).toBe("Can't open “Recap”: its files aren't valid."));
+      expect(dialogButtons().queryByRole('alert')).toBeNull();
+      await expectShown(Start.steps[1]);
+      await user.keyboard('{ArrowRight}');
+      expect(await dialogButtons().findByRole('alert')).toHaveTextContent("Can't open “Recap”");
+    } finally { presenter.close(); opened.mockRestore(); cleanup(); vi.unstubAllGlobals(); }
   });
 });

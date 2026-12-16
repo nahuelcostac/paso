@@ -4,6 +4,7 @@ import { keyAction } from './navigation';
 import { LASER_COLOR, LASER_CURSOR_SIZE, laserCursorImage } from './laser-trail';
 import { connectPresenter, type AudiencePreview, type LaserPaths, type PresenterPointer, type PresenterSnapshot, type SaveNotes, type StepMove } from './presenter-channel';
 import { PresentNotes } from './PresentNotes';
+import { SceneButton } from './SceneButton';
 import '../styles/present.css';
 
 function Elapsed({ startedAt }: { startedAt: number }) {
@@ -87,7 +88,12 @@ export default function PresenterView({ session }: { session: string }) {
   useEffect(() => {
     if (snapshot) document.documentElement.dataset.theme = snapshot.theme;
   }, [snapshot]);
-  useEffect(() => { if (notes.current) notes.current.scrollTop = 0; }, [current?.number]);
+  const stepId = current?.id;
+  useEffect(() => {
+    if (notes.current) notes.current.scrollTop = 0;
+    // A scene's button goes once its scene is open, and the focus with it.
+    if (stepId && document.activeElement === document.body) root.current?.focus();
+  }, [stepId]);
   useEffect(() => {
     const press = (event: KeyboardEvent) => {
       if (event.target instanceof Element && event.target.closest('.present-notes__editor')) return;
@@ -96,7 +102,7 @@ export default function PresenterView({ session }: { session: string }) {
       if (!action) return;
       event.preventDefault();
       if (action === 'exit') window.close();
-      else if (!ended && current) remote.current?.move(action);
+      else if (!ended && current) remote.current?.move(action, event.repeat);
     };
     window.addEventListener('keydown', press);
     return () => window.removeEventListener('keydown', press);
@@ -108,7 +114,7 @@ export default function PresenterView({ session }: { session: string }) {
     <header className="presenter__head">
       <div className="presenter__identity">
         <h1>Presenter view</h1>
-        {snapshot && !ended && <p>{snapshot.scene}</p>}
+        {snapshot && !ended && <p role="status" aria-label={`Scene: ${snapshot.scene}`}>{snapshot.scene}</p>}
       </div>
       {snapshot && !ended && <Elapsed startedAt={snapshot.startedAt} />}
       <button type="button" className="icon-btn" aria-label="Close presenter view" title="Close presenter view" onClick={() => window.close()}>
@@ -118,7 +124,7 @@ export default function PresenterView({ session }: { session: string }) {
     {ended || !current ? <p className="presenter__waiting" role="status">{ended ? 'Presentation ended.' : 'Waiting for the presentation…'}</p> : <>
       <div className="presenter__body">
         <section ref={notes} className="presenter__notes" aria-label="Speaker notes" tabIndex={0}>
-          <PresentNotes heading={current.title || `Step ${current.number}`} step={current} save={save} />
+          <PresentNotes heading={current.title || `Step ${current.number}`} scene={snapshot?.scene ?? ''} step={current} save={save} />
         </section>
         <aside className="presenter__previews" aria-label="Step previews">
           {snapshot && audience && <section aria-label="Current step">
@@ -126,24 +132,29 @@ export default function PresenterView({ session }: { session: string }) {
             <CurrentPreview view={audience} pointer={pointer} laser={laser} theme={snapshot.theme} />
           </section>}
           <section aria-label="Next step">
-            <h2>Next step</h2>
+            <h2>Next step{next?.scene !== undefined && <span className="presenter__next-scene">Next scene: {next.scene}</span>}</h2>
             {next && <div className="presenter__preview" style={{ width: `${nextWidth}%` }}>
               <div className="present__paper" style={{ background: next.picture?.paper }} />
               {next.picture ? <PreviewImage key={next.picture.key} image={next.picture.image} alt="Next step preview" /> :
                 <p>{next.failed ? "Couldn't draw the preview." : 'Preparing preview…'}</p>}
             </div>}
-            <p className="presenter__next-title">{next ? next.title || `Step ${current.number + 1}` : 'End of scene'}</p>
+            <p className="presenter__next-title">{next ? next.title || `Step ${next.scene === undefined ? current.number + 1 : 1}` : 'End of scene'}</p>
           </section>
         </aside>
       </div>
       <nav className="presenter__nav" aria-label="Step navigation">
-        <button type="button" className="btn btn--soft" disabled={current.number <= 1} aria-keyshortcuts="ArrowLeft PageUp" onClick={() => move('previous')}>
-          <ChevronLeft className="i" aria-hidden="true" />Previous
-        </button>
-        <span role="status">Step {current.number} of {current.count}</span>
-        <button type="button" className="btn btn--soft" disabled={current.number >= current.count} aria-keyshortcuts="ArrowRight PageDown" onClick={() => move('next')}>
-          Next<ChevronRight className="i" aria-hidden="true" />
-        </button>
+        {snapshot?.problem && <p className="presenter__problem" role="alert">{snapshot.problem}</p>}
+        {snapshot?.scenes?.previous !== undefined && <SceneButton direction="previous" name={snapshot.scenes.previous} className="btn btn--soft presenter__scene" onClick={() => move('previous')} />}
+        <div className="presenter__steps">
+          <button type="button" className="btn btn--soft" disabled={current.number <= 1} aria-keyshortcuts="ArrowLeft PageUp" onClick={() => move('previous')}>
+            <ChevronLeft className="i" aria-hidden="true" />Previous
+          </button>
+          <span role="status">Step {current.number} of {current.count}</span>
+          <button type="button" className="btn btn--soft" disabled={current.number >= current.count} aria-keyshortcuts="ArrowRight PageDown" onClick={() => move('next')}>
+            Next<ChevronRight className="i" aria-hidden="true" />
+          </button>
+        </div>
+        {snapshot?.scenes?.next !== undefined && <SceneButton direction="next" name={snapshot.scenes.next} className="btn btn--soft presenter__scene presenter__scene--next" onClick={() => move('next')} />}
       </nav>
     </>}
   </main>;

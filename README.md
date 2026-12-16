@@ -108,11 +108,12 @@ You can also work from your own Claude Code, Codex, Cursor, Antigravity or any o
 3. Add the next step with **+** at the end of the step strip under the canvas. The new step starts as a copy of the last one, so you only draw what changes. Drag a card in the strip to reorder it. Each card also has **Duplicate step** and **Delete step**.
 4. Optional: choose where the presentation looks on each step. Choose **Frame** under **Present**, then drag over the canvas, or press Enter to use what you see. On later steps, **Keep previous step's framing** keeps the camera still.
 5. Optional: switch to the **Studio** view, at the top right, to see all the steps of the project as cards. Click a card's title to name the step, and click a card to open it. **Diagram** goes back to the canvas. The shortcuts are ⌘⌥1 and ⌘⌥2 on macOS, and Ctrl+Alt+1 and Ctrl+Alt+2 on Windows.
-6. Choose **Present**. Paso goes full screen and presents the current scene, starting at the step you have open.
-   - → or Page Down: next step. ← or Page Up: previous step. Home and End: first and last.
+6. Choose **Present**. Paso goes full screen and presents the project from the step you have open, one scene after another.
+   - → or Page Down: next step. ← or Page Up: previous step. Home and End: first and last of the scene.
+   - After a scene's last step, the same keys, or the button with the next scene's name, go on to the next scene. Before the first step, they go back to the previous one.
    - Hold the mouse button to use a laser pointer. + and − zoom, and 0 resets.
    - Esc, or **Exit**, ends the presentation.
-7. Optional: choose **Export…** while presenting to save the scene as PowerPoint or PDF, with one slide or page per step.
+7. Optional: choose **Export…** while presenting to save the scene on screen as PowerPoint or PDF, with one slide or page per step.
 
 A **diagram** (**New diagram**, the pencil button next to **New project**) is a single drawing outside any project, for a quick sketch.
 
