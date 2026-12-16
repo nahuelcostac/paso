@@ -1,5 +1,5 @@
 import { realpathSync } from 'node:fs';
-import { copyFile, mkdtemp, mkdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { copyFile, mkdtemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -90,5 +90,29 @@ describe('harness detection and registry', () => {
   it.runIf(windows)('does not run arbitrary cmd scripts', async () => {
     await writeFile(join(root, 'bin', 'agy.cmd'), '@echo 1.5.16');
     expect(await detectHarness('agy', { searchPaths: [join(root, 'bin')] })).toMatchObject({ found: false });
+  });
+  it.runIf(!windows)('runs the POSIX login shell detached with no controlling terminal', async () => {
+    const agyPath = await fake('agy', "console.log('1.5.31')");
+    const report = join(root, 'shell-check.json');
+    const shellPath = await writeLauncher(join(root, 'fake-shell'), `
+      import { openSync, closeSync, readFileSync, writeFileSync } from 'node:fs';
+      let hasTty = true;
+      try { const fd = openSync('/dev/tty', 'r'); closeSync(fd); } catch { hasTty = false; }
+      let sessionLeader = null;
+      if (process.platform === 'linux') {
+        const stat = readFileSync('/proc/self/stat', 'utf8');
+        const rest = stat.slice(stat.lastIndexOf(')') + 2).trim().split(/\\s+/);
+        sessionLeader = Number(rest[3]) === process.pid;
+      }
+      writeFileSync(${JSON.stringify(report)}, JSON.stringify({ argv: process.argv.slice(2), hasTty, sessionLeader }));
+      console.log(${JSON.stringify(agyPath)});
+    `);
+    vi.stubEnv('SHELL', shellPath);
+    const found = await detectHarness('agy', { searchPaths: [], loginShell: true });
+    expect(found).toMatchObject({ found: true, path: realpathSync(agyPath), version: '1.5.31' });
+    const info = JSON.parse(await readFile(report, 'utf8'));
+    expect(info.argv).toEqual(['-ilc', 'command -v agy']);
+    expect(info.hasTty).toBe(false);
+    if (process.platform === 'linux') expect(info.sessionLeader).toBe(true);
   });
 });

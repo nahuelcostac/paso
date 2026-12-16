@@ -1,4 +1,4 @@
-import { execFile } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { mkdir, open, readFile, unlink } from 'node:fs/promises';
 import { atomicRename } from './atomic-rename.js';
 import { homedir } from 'node:os';
@@ -14,14 +14,62 @@ type HarnessId = typeof ids[number];
 type Status = 'signed_in' | 'signed_out' | 'unknown';
 export type DetectionOptions = { searchPaths?: string[]; loginShell?: boolean; timeoutMs?: number };
 function validId(value: unknown): value is HarnessId { return typeof value === 'string' && ids.some((id) => id === value); }
+const MAX_OUTPUT_BYTES = 64 * 1024;
+function killDetached(child: ReturnType<typeof spawn>) {
+  try {
+    if (process.platform !== 'win32' && child.pid) process.kill(-child.pid, 'SIGKILL');
+    else child.kill('SIGKILL');
+  } catch {
+    try { child.kill('SIGKILL'); } catch { /* Already exited. */ }
+  }
+}
 function run(file: string, args: string[], timeout: number): Promise<{ ok: boolean; output: string }> {
   const launch = harnessLaunch(file, args);
   if (!launch) return Promise.resolve({ ok: false, output: '' });
-  return new Promise((done) => execFile(launch.file, launch.args, { timeout, maxBuffer: 64 * 1024, windowsHide: true, shell: false,
-    // The same reduced environment a session gets, so "signed in" means what the session will see.
-    env: harnessEnvironment(launch.env ?? {}) }, (error, stdout, stderr) => {
-    done({ ok: !error, output: String(stdout) + (args[0] === 'login' ? String(stderr) : '') });
-  }));
+  return new Promise((done) => {
+    const captureStderr = args[0] === 'login';
+    const stdout: Buffer[] = [];
+    const stderr: Buffer[] = [];
+    let totalBytes = 0;
+    let timedOut = false;
+    let overflow = false;
+    let settled = false;
+    // Detached on POSIX so an interactive login shell (`-ilc`) starts its own session with no controlling tty
+    // and cannot stop Paso via SIGTTIN when Paso itself was launched from a terminal.
+    const child = spawn(launch.file, launch.args, {
+      detached: process.platform !== 'win32',
+      stdio: ['ignore', 'pipe', 'pipe'],
+      windowsHide: true,
+      shell: false,
+      // The same reduced environment a session gets, so "signed in" means what the session will see.
+      env: harnessEnvironment(launch.env ?? {}),
+    });
+    const finish = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      const out = Buffer.concat(stdout).toString('utf8');
+      const err = captureStderr ? Buffer.concat(stderr).toString('utf8') : '';
+      done({ ok, output: out + err });
+    };
+    const timer = setTimeout(() => {
+      timedOut = true;
+      killDetached(child);
+    }, timeout);
+    const onChunk = (target: Buffer[] | null) => (chunk: Buffer) => {
+      totalBytes += chunk.length;
+      if (totalBytes > MAX_OUTPUT_BYTES) {
+        overflow = true;
+        killDetached(child);
+        return;
+      }
+      if (target) target.push(chunk);
+    };
+    child.stdout?.on('data', onChunk(stdout));
+    child.stderr?.on('data', onChunk(captureStderr ? stderr : null));
+    child.once('error', () => finish(false));
+    child.once('close', (code, signal) => finish(!timedOut && !overflow && code === 0 && signal === null));
+  });
 }
 async function find(id: HarnessId, options: DetectionOptions) {
   const windows = process.platform === 'win32';
