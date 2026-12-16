@@ -252,8 +252,8 @@ export async function startServer(options: StartServerOptions) {
       // The compiled MCP server must exist where the configuration points (in development, after `pnpm build`).
       built: existsSync(command) && args.every((arg) => !arg.endsWith('.js') && !arg.endsWith('.mjs') || existsSync(arg)),
       discoverable: discovery !== undefined,
-      // Run from a disk image or from macOS's temporary copy of a downloaded app, the path changes on the next launch.
-      movable: /\/AppTranslocation\/|^\/Volumes\//.test(command),
+      // Run from a disk image, macOS's temporary copy of a downloaded app, or a Linux AppImage mount, the path changes on the next launch.
+      movable: /\/AppTranslocation\/|^\/Volumes\/|^\/tmp\/\.mount_/.test(command) || Boolean(process.env.APPIMAGE),
       platform: process.platform,
     };
   };

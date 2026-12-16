@@ -195,7 +195,7 @@ export function ConnectAgentDialog({ api, external, onClose }: { api: ApiClient;
       </p>
       {setup && !setup.built && <p className="notice notice--error connect__warning" role="alert"><TriangleAlert className="i" aria-hidden="true" /><span>The board server isn't built yet. Run <code>pnpm build</code>, then connect the agent.</span></p>}
       {setup && !setup.discoverable && <p className="notice notice--error connect__warning" role="alert"><TriangleAlert className="i" aria-hidden="true" /><span>This Paso doesn't tell outside agents where it runs, so they can't reach it.</span></p>}
-      {setup?.movable && <p className="notice notice--error connect__warning" role="alert"><TriangleAlert className="i" aria-hidden="true" /><span>Paso is running from a disk image or a temporary copy. Move it to Applications and open it from there first, or the configuration will stop working.</span></p>}
+      {setup?.movable && <p className="notice notice--error connect__warning" role="alert"><TriangleAlert className="i" aria-hidden="true" /><span>{setup.platform === 'linux' ? 'Paso is running from an AppImage temporary mount. Outside agent configurations will stop working after you close Paso.' : 'Paso is running from a disk image or a temporary copy. Move it to Applications and open it from there first, or the configuration will stop working.'}</span></p>}
       {loadError && <p className="dialog__error" role="alert">{loadError}</p>}
 
       {created ? (

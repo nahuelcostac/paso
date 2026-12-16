@@ -43,6 +43,38 @@ export async function buildIcon(outDir = defaultIconDir) {
   return { svg, png, icns };
 }
 
+/** Writes paso.svg and paso.png (512×512) to outDir for Linux AppImage and window icons. */
+export async function buildLinuxIcon(outDir = defaultIconDir) {
+  await mkdir(outDir, { recursive: true });
+  const svg = join(outDir, 'paso.svg');
+  const png = join(outDir, 'paso.png');
+  await writeFile(svg, appIconSvg());
+  const work = await mkdtemp(join(tmpdir(), 'paso-icon-'));
+  try {
+    const candidates = [
+      ['rsvg-convert', ['-w', '512', '-h', '512', '-o', png, svg], {}],
+      ['inkscape', ['--export-type=png', '--export-width=512', '--export-height=512', '--export-filename', png, svg], { env: { ...process.env, HOME: work, XDG_CONFIG_HOME: work } }],
+      ['convert', ['-background', 'none', '-density', '384', svg, '-resize', '512x512', `PNG32:${png}`], {}],
+    ];
+    let rendered = false;
+    for (const [command, args, options] of candidates) {
+      try {
+        execFileSync(command, args, { stdio: 'ignore', ...options });
+        rendered = true;
+        break;
+      } catch (error) {
+        if (error?.code !== 'ENOENT') throw error;
+      }
+    }
+    if (!rendered) {
+      throw new Error('Building the Linux icon requires rsvg-convert, inkscape, or convert (ImageMagick).');
+    }
+  } finally {
+    await rm(work, { recursive: true, force: true });
+  }
+  return { svg, png };
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { icns } = await buildIcon(process.argv[2] ? resolve(process.argv[2]) : undefined);
   console.log(`Wrote ${icns}`);

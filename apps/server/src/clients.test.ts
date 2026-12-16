@@ -362,4 +362,13 @@ describe('discovery', () => {
       env: { ELECTRON_RUN_AS_NODE: '1' }, discoverable: false, movable: false,
     });
   });
+
+  it('marks setup as movable when running from a Linux AppImage temporary mount', async () => {
+    await start({ agent: { mcp: { command: '/tmp/.mount_Paso123456/paso', entry: '/tmp/.mount_Paso123456/resources/app/mcp/cli.mjs', electronRunAsNode: true } } });
+    const { setup } = (await app('/api/clients')).data;
+    expect(setup).toMatchObject({
+      command: '/tmp/.mount_Paso123456/paso',
+      movable: true,
+    });
+  });
 });
