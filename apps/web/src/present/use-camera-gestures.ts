@@ -3,7 +3,7 @@ import type { Zoom } from './framing';
 import { wheelZoom, zoomViewAt } from './camera-gestures';
 
 type Gesture = Event & { scale: number; clientX: number; clientY: number };
-export const isPresentControl = (target: EventTarget | null) => target instanceof Element && Boolean(target.closest('button, .indicator, .present__bar, .present__rehearsal, .present__notice'));
+export const isPresentControl = (target: EventTarget | null) => target instanceof Element && Boolean(target.closest('button, .indicator, .present__bar, .present__side, .present__rehearsal, .present__notice'));
 
 /** Board gestures change only the view. A drag must never change the step. */
 export function useCameraGestures(root: RefObject<HTMLDivElement | null>, zoom: Zoom, setZoom: Dispatch<SetStateAction<Zoom>>, onInteraction: () => void) {

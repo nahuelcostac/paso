@@ -25,6 +25,12 @@ describe('moving between steps', () => {
 describe('what to prepare', () => {
   it('starts with the step on screen and goes outwards, forward first', () => { expect(preparationOrder(5, 10)).toEqual([5, 6, 4, 7, 3]); });
   it('stays inside the scene', () => { expect(preparationOrder(0, 2)).toEqual([0, 1]); expect(preparationOrder(0, 1)).toEqual([0]); expect(preparationOrder(9, 10)).toEqual([9, 8, 7]); });
+  it('goes past an end only where there is a scene there', () => {
+    expect(preparationOrder(2, 3, { next: true })).toEqual([2, 3, 1, 0]);
+    expect(preparationOrder(0, 3, { previous: true })).toEqual([0, 1, -1, 2]);
+    expect(preparationOrder(0, 1, { previous: true, next: true })).toEqual([0, 1, -1]);
+    expect(preparationOrder(5, 10, { previous: true, next: true })).toEqual([5, 6, 4, 7, 3]);
+  });
   it('never asks for more than a few pages, however long the scene', () => { expect(preparationOrder(500, 1000).length).toBe(5); });
 });
 

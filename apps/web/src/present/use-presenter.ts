@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { nativePresenter } from '../lib/desktop';
-import { connectAudience, presenterHash, type PresenterPointer, type PresenterSnapshot, type SaveNotes, type StepMove } from './presenter-channel';
+import { connectAudience, presenterHash, type MoveTo, type PresenterPointer, type PresenterSnapshot, type SaveNotes } from './presenter-channel';
 
 type Connection = {
   id: string;
@@ -11,7 +11,7 @@ type Connection = {
   close: () => void;
 };
 
-export function usePresenter(snapshot: PresenterSnapshot, move: (action: StepMove) => void, saveNotes: SaveNotes) {
+export function usePresenter(snapshot: PresenterSnapshot, move: MoveTo, saveNotes: SaveNotes) {
   const [active, setActive] = useState(false);
   const [error, setError] = useState<string>();
   const connection = useRef<Connection>(undefined);
@@ -43,7 +43,7 @@ export function usePresenter(snapshot: PresenterSnapshot, move: (action: StepMov
           disconnect();
           setActive(false);
         };
-        const channel = connectAudience(id, () => latest.current.snapshot, (action) => latest.current.move(action), closed, (edit) => latest.current.saveNotes(edit));
+        const channel = connectAudience(id, () => latest.current.snapshot, (action, held) => latest.current.move(action, held), closed, (edit) => latest.current.saveNotes(edit));
         const stopWatching = desktop?.onClose((closedId) => { if (closedId === id) closed(); });
         connection.current = {
           id,
