@@ -7,6 +7,7 @@ import { registerFolderBridge } from './lib/folder-bridge.mjs';
 import { registerSaveBridge } from './lib/save-bridge.mjs';
 import { registerPresenterBridge } from './lib/presenter-window.mjs';
 import { writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { claimSingleInstance, configureLoopbackProxy, registerPermissions, registerSessionBridge, windowChrome } from './lib/app-shell.mjs';
 import { APP_ORIGIN, APP_SCHEME_PRIVILEGES, APP_URL, appCsp, eventsUrl, hostOf, isAppUrl, isRequestAllowed } from './lib/app-origin.mjs';
 import { serveApp, staticPage } from './lib/app-protocol.mjs';
@@ -51,7 +52,8 @@ async function start() {
   const stateFile = join(app.getPath('userData'), 'window-state.json');
   const placement = placeWindow(readState(stateFile), screen.getAllDisplays(), screen.getPrimaryDisplay());
   // Titled before the page sets its own title, so even a window whose page did not load says what it is.
-  const window = new BrowserWindow({ ...placement.bounds, title: 'Paso', ...windowChrome(process.platform), webPreferences: { preload: join(root, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true } });
+  const windowIcon = process.platform === 'linux' && existsSync(join(root, 'icon.png')) ? { icon: join(root, 'icon.png') } : {};
+  const window = new BrowserWindow({ ...placement.bounds, title: 'Paso', ...windowChrome(process.platform), ...windowIcon, webPreferences: { preload: join(root, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true } });
   if (placement.maximized) window.maximize();
   trackWindowState(window, stateFile);
   registerFolderBridge({ ipcMain, dialog, parent: () => window, trusted: fromPage });

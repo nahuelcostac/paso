@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { build as bundleEntry } from 'esbuild';
 import { Arch, Platform, build } from 'electron-builder';
-import { appIconSvg, buildIcon, defaultIconDir } from './icon/build.mjs';
+import { appIconSvg, buildIcon, buildLinuxIcon, defaultIconDir } from './icon/build.mjs';
 import { packagingConfig } from './packaging-config.mjs';
 import { appVersion } from './version.mjs';
 
@@ -18,13 +18,15 @@ const platform = process.platform;
 // such as the win-unpacked folder after SignPath signed its Paso.exe. Nothing in that folder changes.
 const { values: { prepackaged: prepackagedArg } } = parseArgs({ options: { prepackaged: { type: 'string' } } });
 const prepackaged = prepackagedArg === undefined ? undefined : resolve(prepackagedArg);
-if (platform !== 'darwin' && platform !== 'win32') throw new Error('Desktop packaging requires macOS or Windows.');
+if (platform !== 'darwin' && platform !== 'win32' && platform !== 'linux') throw new Error('Desktop packaging requires macOS, Windows, or Linux.');
 if (prepackaged && platform !== 'win32') throw new Error('--prepackaged builds the Windows installer and needs Windows.');
 if (prepackaged && !existsSync(join(prepackaged, 'Paso.exe'))) throw new Error(`No Paso.exe in ${prepackaged}.`);
 await rm(stage, { recursive: true, force: true });
 let icon;
 if (platform === 'darwin') {
   ({ icns: icon } = await buildIcon());
+} else if (platform === 'linux') {
+  ({ png: icon } = await buildLinuxIcon());
 } else {
   await mkdir(defaultIconDir, { recursive: true });
   icon = join(defaultIconDir, 'paso.svg');
@@ -34,13 +36,16 @@ if (platform === 'darwin') {
 await mkdir(stage, { recursive: true });
 if (!prepackaged) await stageApp();
 const { version: electronVersion } = JSON.parse(await readFile(join(repo, 'node_modules/electron/package.json'), 'utf8'));
-const { targets, buildOptions } = packagingConfig(platform, icon, output, electronVersion);
+const linuxArch = process.arch === 'arm64' ? 'arm64' : 'x64';
+const { targets, buildOptions } = packagingConfig(platform, icon, output, electronVersion, linuxArch);
 const manifest = { name: 'paso-desktop', version: appVersion, type: 'module', main: 'main.mjs', build: buildOptions };
 await writeFile(join(stage, 'package.json'), JSON.stringify(manifest, null, 2));
 process.env.CSC_IDENTITY_AUTO_DISCOVERY = 'false';
 await build({ projectDir: stage, prepackaged, targets: platform === 'win32'
   ? Platform.WINDOWS.createTarget(targets, Arch.x64)
-  : Platform.MAC.createTarget(targets, Arch.arm64), publish: 'never' });
+  : platform === 'linux'
+    ? Platform.LINUX.createTarget(targets, linuxArch === 'arm64' ? Arch.arm64 : Arch.x64)
+    : Platform.MAC.createTarget(targets, Arch.arm64), publish: 'never' });
 
 async function stageApp() {
   await mkdir(join(stage, 'mcp'), { recursive: true });
@@ -52,6 +57,7 @@ async function stageApp() {
   await cp(join(desktop, 'main.mjs'), join(stage, 'main.mjs'));
   await cp(join(desktop, 'preload.cjs'), join(stage, 'preload.cjs'));
   await cp(join(desktop, 'lib'), join(stage, 'lib'), { recursive: true });
+  if (platform === 'linux') await cp(icon, join(stage, 'icon.png'));
   await cp(join(repo, 'apps/web/dist'), join(stage, 'web'), { recursive: true });
   await rm(join(stage, 'mcp/renderer/fonts'), { recursive: true, force: true });
 }

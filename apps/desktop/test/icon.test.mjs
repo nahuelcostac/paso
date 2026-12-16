@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { brandMark, brandMarkLayout, brandMarkSvg, macIconGrid } from '@paso/shared';
-import { appIconSvg, buildIcon } from '../icon/build.mjs';
+import { appIconSvg, buildIcon, buildLinuxIcon } from '../icon/build.mjs';
 
 describe('the desktop app icon', () => {
   it('is the brand mark on Apple’s 1024 grid', () => {
@@ -49,6 +49,38 @@ describe.runIf(process.platform === 'darwin')('the built .icns', () => {
     expect(pixel(512, 980)[3]).toBe(0);
     expect(pixel(layout.tile.x + 10, layout.tile.y + 10)[3]).toBe(0);
     expect(pixel(layout.tile.x + 10, 512)[3]).toBe(255);
+  });
+
+  it('fills the tile with the ink and draws the step on it', () => {
+    expect(hex(pixel(...onStep(12, 12)))).toBe(brandMark.ink);
+    expect(hex(pixel(...onStep(3.5, 14.5)))).toBe(brandMark.onInk);
+    expect(hex(pixel(...onStep(10, 8)))).toBe(brandMark.onInk);
+    expect(hex(pixel(...onStep(14.5, 3)))).toBe(brandMark.onInk);
+  });
+});
+
+describe.runIf(process.platform === 'linux')('the built Linux PNG icon', () => {
+  let work;
+  let pixel;
+  beforeAll(async () => {
+    work = await mkdtemp(join(tmpdir(), 'paso-linux-icon-test-'));
+    const { png, svg } = await buildLinuxIcon(work);
+    expect(await readFile(svg, 'utf8')).toBe(appIconSvg());
+    pixel = decodePng(await readFile(png));
+  }, 60_000);
+  afterAll(() => rm(work, { recursive: true, force: true }));
+
+  const layout = brandMarkLayout(macIconGrid);
+  const scale = layout.tile.size / brandMark.tile;
+  const half = (value) => Math.round(value / 2);
+  const onStep = (x, y) => [x, y].map((value) => half(layout.tile.x + ((brandMark.tile - brandMark.glyph) / 2 + value * brandMark.glyph / brandMark.glyphViewBox) * scale));
+  const hex = ([r, g, b]) => `#${[r, g, b].map((value) => value.toString(16).padStart(2, '0')).join('')}`;
+
+  it('leaves the margin and rounded corners transparent', () => {
+    expect(pixel(half(50), half(512))[3]).toBe(0);
+    expect(pixel(half(512), half(980))[3]).toBe(0);
+    expect(pixel(half(layout.tile.x + 10), half(layout.tile.y + 10))[3]).toBe(0);
+    expect(pixel(half(layout.tile.x + 10), half(512))[3]).toBe(255);
   });
 
   it('fills the tile with the ink and draws the step on it', () => {

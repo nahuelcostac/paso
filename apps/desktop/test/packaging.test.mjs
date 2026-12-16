@@ -46,6 +46,23 @@ it('keeps the macOS directory target and icon', () => {
   });
 });
 
+it('configures Linux AppImage packaging for x64 and arm64', () => {
+  const { targets, buildOptions } = packagingConfig('linux', 'paso.png', 'release', '45.4.1');
+  expect(targets).toEqual(['AppImage']);
+  expect(buildOptions.linux).toEqual({
+    target: [{ target: 'AppImage', arch: ['x64'] }],
+    icon: 'paso.png',
+    category: 'Graphics',
+    executableName: 'paso',
+  });
+  expect(buildOptions.appImage).toEqual({ artifactName: 'Paso-${version}-${arch}.AppImage' });
+  expect(buildOptions.mac).toBeUndefined();
+  expect(buildOptions.nsis).toBeUndefined();
+
+  const arm64 = packagingConfig('linux', 'paso.png', 'release', '45.4.1', 'arm64');
+  expect(arm64.buildOptions.linux.target).toEqual([{ target: 'AppImage', arch: ['arm64'] }]);
+});
+
 it('accepts the tag for the current repository version', () => {
   expect(() => validateReleaseTag(`v${repoManifest.version}`)).not.toThrow();
 });
