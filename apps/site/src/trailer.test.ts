@@ -55,15 +55,15 @@ describe('the trailer', () => {
 
   it('shows the trailer of the page language and swaps it, captions included, when the language changes', () => {
     const { root, video: element } = frame();
-    const trailer = mountTrailer(root, '/paso/', 'es');
-    expect(element.poster).toMatch(/\/paso\/trailer\/poster-es\.jpg$/);
-    expect(src(element)).toBe('/paso/trailer/paso-trailer-es.mp4');
-    expect(element.querySelector('track')?.getAttribute('src')).toBe('/paso/trailer/captions-es.vtt');
+    const trailer = mountTrailer(root, '/', 'es');
+    expect(element.poster).toMatch(/\/trailer\/poster-es\.jpg$/);
+    expect(src(element)).toBe('/trailer/paso-trailer-es.mp4');
+    expect(element.querySelector('track')?.getAttribute('src')).toBe('/trailer/captions-es.vtt');
     expect(element.querySelector('track')?.srclang).toBe('es');
     expect(element.querySelector('track')?.label).toBe('Español');
 
     trailer.setLang('en');
-    expect(src(element)).toBe('/paso/trailer/paso-trailer-en.mp4');
+    expect(src(element)).toBe('/trailer/paso-trailer-en.mp4');
     expect(element.querySelector('track')?.srclang).toBe('en');
     expect(element.querySelectorAll('track')).toHaveLength(1);
     // load() would make Chromium download the video before anyone presses play.
@@ -73,12 +73,12 @@ describe('the trailer', () => {
     element.setAttribute('data-playing', '');
     trailer.setLang('en');
     expect(element.hasAttribute('data-playing')).toBe(true);
-    expect(src(element)).toBe('/paso/trailer/paso-trailer-en.mp4');
+    expect(src(element)).toBe('/trailer/paso-trailer-en.mp4');
   });
 
   it('plays from its button, then hands over to the browser controls; a new language goes back to the poster', () => {
     const { root, video, play } = frame();
-    const trailer = mountTrailer(root, '/paso/', 'en');
+    const trailer = mountTrailer(root, '/', 'en');
     expect(video.controls).toBe(false);
     expect(play.hidden).toBe(false);
 

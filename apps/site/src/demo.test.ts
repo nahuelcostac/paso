@@ -115,8 +115,18 @@ describe('the page', () => {
     expect(html).toContain('By <a href="https://nahuelcosta.com">Nahuel Costa</a>');
   });
 
+  it('names https://heypaso.com/ as its address, and nothing on the old one', () => {
+    expect(html).toContain('<link rel="canonical" href="https://heypaso.com/" />');
+    expect(html).toContain('<meta property="og:url" content="https://heypaso.com/" />');
+    expect(html).toContain('<link rel="alternate" type="text/plain" href="/llms.txt"');
+    expect(read('public/llms.txt')).toContain('[Website](https://heypaso.com/)');
+    for (const file of ['index.html', 'public/llms.txt', 'README.md', '../../README.md']) {
+      expect(read(file), file).not.toMatch(/github\.io|["(]\/paso\//);
+    }
+  });
+
   it('has a share image and a summary for language models', () => {
-    expect(html).toContain('<meta property="og:image" content="https://nahuelcostac.github.io/paso/og-heart.png" />');
+    expect(html).toContain('<meta property="og:image" content="https://heypaso.com/og-heart.png" />');
     const png = readFileSync(join(site, 'public/og-heart.png'));
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
     expect(read('public/llms.txt')).toMatch(/^# Paso\n\n> /);

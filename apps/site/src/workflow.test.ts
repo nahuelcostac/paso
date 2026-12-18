@@ -26,10 +26,10 @@ describe('the Pages workflow', () => {
     expect(source).toContain('persist-credentials: false');
   });
 
-  it('publishes the site build from main, for the /paso/ address', () => {
+  it('publishes the site build from main, at the root of its own domain', () => {
     expect(source).toMatch(/push:\n {4}branches: \[main\]/);
     expect(job('build')).toContain("pnpm --filter '@paso/site' build");
     expect(job('build')).toContain('path: apps/site/dist');
-    expect(SITE_BASE).toBe('/paso/');
+    expect(SITE_BASE).toBe('/');
   });
 });

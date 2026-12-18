@@ -4,7 +4,7 @@
 
 A whiteboard for explaining ideas step by step.
 
-**[Website](https://nahuelcostac.github.io/paso/)** · **[Try the demo](https://nahuelcostac.github.io/paso/#demo)** · **[Download](https://github.com/nahuelcostac/paso/releases/latest)**
+**[Website](https://heypaso.com/)** · **[Try the demo](https://heypaso.com/#demo)** · **[Download](https://github.com/nahuelcostac/paso/releases/latest)**
 
 I always wanted a tool like this for my classes, but it didn't exist, so I decided to build it myself.
 
@@ -17,13 +17,13 @@ Also, I like quick prototyping, but creating diagrams takes time. Paso lets you 
 
 ## See it in action
 
-[![Paso's trailer: a diagram of how the heart beats, built in five steps](apps/site/public/trailer/poster-en.jpg)](https://nahuelcostac.github.io/paso/#trailer)
+[![Paso's trailer: a diagram of how the heart beats, built in five steps](apps/site/public/trailer/poster-en.jpg)](https://heypaso.com/#trailer)
 
-On [the website](https://nahuelcostac.github.io/paso/), in English and Spanish, you can:
+On [the website](https://heypaso.com/), in English and Spanish, you can:
 
-- [watch the video](https://nahuelcostac.github.io/paso/#trailer) (1:26);
-- [step through two real scenes](https://nahuelcostac.github.io/paso/#demo), with the laser pointer;
-- [see an agent at work](https://nahuelcostac.github.io/paso/#agent): a recorded demo that adds steps, changes two of them, and turns a handout or a sketch into a diagram.
+- [watch the video](https://heypaso.com/#trailer) (1:26);
+- [step through two real scenes](https://heypaso.com/#demo), with the laser pointer;
+- [see an agent at work](https://heypaso.com/#agent): a recorded demo that adds steps, changes two of them, and turns a handout or a sketch into a diagram.
 
 ## What it does
 
@@ -36,7 +36,7 @@ On [the website](https://nahuelcostac.github.io/paso/), in English and Spanish, 
 
 ## Install
 
-Download the latest version from [GitHub Releases](https://github.com/nahuelcostac/paso/releases/latest), or from [the website](https://nahuelcostac.github.io/paso/).
+Download the latest version from [GitHub Releases](https://github.com/nahuelcostac/paso/releases/latest), or from [the website](https://heypaso.com/).
 
 | System | File | First launch |
 | --- | --- | --- |
@@ -154,7 +154,7 @@ The repository is a pnpm workspace:
 - `apps/web`: the React interface;
 - `apps/mcp`: the board tools for agents, over MCP;
 - `apps/desktop`: the Electron app and its packaging;
-- `apps/site`: [the website](https://nahuelcostac.github.io/paso/).
+- `apps/site`: [the website](https://heypaso.com/).
 
 More documentation:
 

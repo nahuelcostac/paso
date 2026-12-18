@@ -96,7 +96,7 @@ describe('the chat', () => {
   });
 
   it('reads drawings from the site, in the theme on screen', () => {
-    expect(layerUrl('/paso/', 'agent/add/03', 'dark')).toBe('/paso/agent/add/03.dark.svg');
-    expect(layerUrl('/paso/', 'demo/batteries/b1-cell', 'light')).toBe('/paso/demo/batteries/b1-cell.light.svg');
+    expect(layerUrl('/', 'agent/add/03', 'dark')).toBe('/agent/add/03.dark.svg');
+    expect(layerUrl('/', 'demo/batteries/b1-cell', 'light')).toBe('/demo/batteries/b1-cell.light.svg');
   });
 });

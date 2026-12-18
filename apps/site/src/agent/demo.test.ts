@@ -29,7 +29,7 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe('the agent demo, shown whole (reduced motion)', () => {
   it('answers a request with the whole run at once, and undoes it', async () => {
-    const demo = mountAgentDemo($('[data-agent-demo]'), '/paso/', { reducedMotion: () => true });
+    const demo = mountAgentDemo($('[data-agent-demo]'), '/', { reducedMotion: () => true });
     await demo.ready;
     // It starts on the heart, one step the agent builds on.
     expect($('[data-board-empty]').hidden).toBe(true);
@@ -58,7 +58,7 @@ describe('the agent demo, shown whole (reduced motion)', () => {
   });
 
   it('starts a request on the steps it attaches, and changes only those', async () => {
-    const demo = mountAgentDemo($('[data-agent-demo]'), '/paso/', { reducedMotion: () => true });
+    const demo = mountAgentDemo($('[data-agent-demo]'), '/', { reducedMotion: () => true });
     await demo.ready;
     await pick('steps');
     expect($('[data-agent-target]').textContent).toBe('01Batteries');
@@ -77,23 +77,23 @@ describe('the agent demo, shown whole (reduced motion)', () => {
   });
 
   it('shows the handout and the sketch it sends, from the site itself', async () => {
-    const demo = mountAgentDemo($('[data-agent-demo]'), '/paso/', { reducedMotion: () => true });
+    const demo = mountAgentDemo($('[data-agent-demo]'), '/', { reducedMotion: () => true });
     await demo.ready;
     await pick('file');
     const doc = $<HTMLAnchorElement>('[data-agent-attachments] .attachment__doc');
-    expect(doc.getAttribute('href')).toBe('/paso/agent/files/battery-packs.pdf');
+    expect(doc.getAttribute('href')).toBe('/agent/files/battery-packs.pdf');
     expect(doc.textContent).toBe('battery-packs.pdfPDF · 47 KB');
     await pick('image');
-    expect($<HTMLImageElement>('[data-agent-attachments] img').getAttribute('src')).toBe('/paso/agent/files/einthoven-sketch.jpg');
+    expect($<HTMLImageElement>('[data-agent-attachments] img').getAttribute('src')).toBe('/agent/files/einthoven-sketch.jpg');
     $<HTMLButtonElement>('[data-agent-send]').click();
-    expect($('.attachments--sent img').getAttribute('src')).toBe('/paso/agent/files/einthoven-sketch.jpg');
+    expect($('.attachments--sent img').getAttribute('src')).toBe('/agent/files/einthoven-sketch.jpg');
     // Every picture on the board is one of the site's own drawings.
-    for (const image of $$('[data-board-stage] img')) expect(image.getAttribute('src')).toMatch(/^\/paso\/(agent|demo)\/[\w-]+\/[\w-]+\.(light|dark)\.svg$/);
+    for (const image of $$('[data-board-stage] img')) expect(image.getAttribute('src')).toMatch(/^\/(agent|demo)\/[\w-]+\/[\w-]+\.(light|dark)\.svg$/);
     expect(tabs()).toHaveLength(5);
   });
 
   it('moves between the steps with the keyboard', async () => {
-    const demo = mountAgentDemo($('[data-agent-demo]'), '/paso/', { reducedMotion: () => true });
+    const demo = mountAgentDemo($('[data-agent-demo]'), '/', { reducedMotion: () => true });
     await demo.ready;
     await pick('steps');
     const screen = $('[data-board-screen]');
@@ -111,7 +111,7 @@ describe('the agent demo, shown whole (reduced motion)', () => {
 
 describe('the agent demo in Spanish', () => {
   it('plays the Spanish run, in Spanish words, from the Spanish drawings', async () => {
-    const demo = mountAgentDemo($('[data-agent-demo]'), '/paso/', { lang: 'es', reducedMotion: () => true });
+    const demo = mountAgentDemo($('[data-agent-demo]'), '/', { lang: 'es', reducedMotion: () => true });
     await demo.ready;
     expect($('[data-agent-request]').textContent).toBe('Añade un paso por onda (P, PR, QRS y T) con una tarjeta que la explique.');
     expect($('[data-agent-target]').textContent).toBe('01Cómo late el corazón');
@@ -119,13 +119,13 @@ describe('the agent demo in Spanish', () => {
     expect($('[data-board-scene]').textContent).toBe('Cómo late el corazón');
     expect($('.work li')?.textContent).toBe('Ha leído la escenaread_scene');
     expect($('.run-end').textContent).toMatch(/\d\d:\d\d · 4 cambios/);
-    for (const image of $$('[data-board-stage] img')) expect(image.getAttribute('src')).toMatch(/^\/paso\/agent\/add-es\//);
+    for (const image of $$('[data-board-stage] img')) expect(image.getAttribute('src')).toMatch(/^\/agent\/add-es\//);
     [...$('[data-agent-log]').querySelectorAll('button')].find((button) => button.textContent === 'Deshacer ejecución')!.click();
     expect($$('[data-undo-lines] li').map((line) => line.textContent)).toEqual(['Se borran 4 pasos que creó el agente.']);
   });
 
   it('starts the request over in the other language, on the same option', async () => {
-    const demo = mountAgentDemo($('[data-agent-demo]'), '/paso/', { reducedMotion: () => true });
+    const demo = mountAgentDemo($('[data-agent-demo]'), '/', { reducedMotion: () => true });
     await demo.ready;
     await pick('steps');
     $<HTMLButtonElement>('[data-agent-send]').click();
@@ -144,7 +144,7 @@ describe('the agent demo in Spanish', () => {
 
   it('stops a run on screen when the language changes', async () => {
     vi.useFakeTimers();
-    const demo = mountAgentDemo($('[data-agent-demo]'), '/paso/', { reducedMotion: () => false });
+    const demo = mountAgentDemo($('[data-agent-demo]'), '/', { reducedMotion: () => false });
     await demo.ready;
     $<HTMLButtonElement>('[data-agent-send]').click();
     await vi.advanceTimersByTimeAsync(5_000);
@@ -162,7 +162,7 @@ describe('the agent demo in Spanish', () => {
 describe('the agent demo at the pace of a run', () => {
   it('thinks, calls its tools one by one, lands each change, and can be played again', async () => {
     vi.useFakeTimers();
-    const demo = mountAgentDemo($('[data-agent-demo]'), '/paso/', { reducedMotion: () => false });
+    const demo = mountAgentDemo($('[data-agent-demo]'), '/', { reducedMotion: () => false });
     await demo.ready;
     await pick('steps');
     const send = $<HTMLButtonElement>('[data-agent-send]');
@@ -204,7 +204,7 @@ describe('the agent demo at the pace of a run', () => {
   });
 
   it('starts a new conversation when another request is picked', async () => {
-    const demo = mountAgentDemo($('[data-agent-demo]'), '/paso/', { reducedMotion: () => true });
+    const demo = mountAgentDemo($('[data-agent-demo]'), '/', { reducedMotion: () => true });
     await demo.ready;
     $<HTMLButtonElement>('[data-agent-send]').click();
     expect(tabs()).toHaveLength(5);
