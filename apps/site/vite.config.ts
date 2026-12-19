@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
 import { brandFaviconHref, brandMark, brandMarkLayout } from '@paso/shared';
 
-/** The site lives at https://nahuelcostac.github.io/paso/ (GitHub Pages, .github/workflows/site.yml). */
-export const SITE_BASE = '/paso/';
+/** The site lives at the root of https://heypaso.com/ (GitHub Pages with a custom domain, .github/workflows/site.yml). */
+export const SITE_BASE = '/';
 
 /** Paso's mark, drawn from @paso/shared as the app's sidebar draws it. Its colours come from the theme (site.css). */
 function brandMarkMarkup() {

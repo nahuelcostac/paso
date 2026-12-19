@@ -1,8 +1,9 @@
 name: Site
 
-# Builds the promo site in apps/site and publishes it on GitHub Pages, at https://nahuelcostac.github.io/paso/.
+# Builds the promo site in apps/site and publishes it on GitHub Pages, at https://heypaso.com/.
 # The demo's drawings are committed (pnpm --filter @paso/site render), so this only runs the Vite build.
 # Pages must use "GitHub Actions" as its source: Settings → Pages → Build and deployment → Source.
+# The custom domain is set in Settings → Pages → Custom domain. With this source, Pages ignores a CNAME file, so the build has none.
 
 on:
   push:

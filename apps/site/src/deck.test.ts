@@ -80,7 +80,7 @@ describe('moving between steps', () => {
 
 describe('drawing URLs', () => {
   it('sit under the base path, one per step and theme', () => {
-    expect(drawingUrl('/paso/', 'batteries', 'b1-cell', 'dark')).toBe('/paso/demo/batteries/b1-cell.dark.svg');
+    expect(drawingUrl('/', 'batteries', 'b1-cell', 'dark')).toBe('/demo/batteries/b1-cell.dark.svg');
     expect(drawingUrl('/', 'x', 'a b', 'light')).toBe('/demo/x/a%20b.light.svg');
   });
 });
